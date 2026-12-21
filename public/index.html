@@ -37,10 +37,17 @@ footer{text-align:center;padding:28px 16px 40px}.social{display:flex;gap:18px;ju
 .stars button{font-size:26px;background:none;border:0;cursor:pointer;color:#cbd5e1}.stars button.on{color:var(--gold)}
 .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}.letter{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;cursor:pointer;font-size:22px;font-weight:800}
 table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:8px;text-align:right}
+pre{background:#0d1526;color:#dbeafe;border-radius:12px;padding:12px;overflow:auto;direction:ltr;text-align:left;font-size:13px}
+.card{overflow-wrap:anywhere}.card a{color:var(--accent);font-weight:700}
+details.card{margin:10px 0}summary{cursor:pointer;font-weight:800;font-family:Cairo}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#0891b2,#2dd4bf)}
+.pulse{animation:pulse 1.8s infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.btn{width:100%;max-width:420px}.letters{grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<button id="menuBtn" onclick="go('#/index')" aria-label="فهرس الموقع" style="position:fixed;top:14px;inset-inline-end:14px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#0d1526cc;color:#fff;font-size:22px;cursor:pointer">⋮</button>
 <button id="assistantBtn" onclick="toggleChat()">🤖 مساعد الموقع</button>
 <div id="chat">
   <strong>مساعد الموقع</strong>
