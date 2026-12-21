@@ -1,0 +1,167 @@
+// موقع أدوات الذكاء الاصطناعي — تحت إدارة عبدالله مصلح
+// خادم Node بلا إطار: يخدم الواجهة وواجهة API، ويتصل بـ Supabase Postgres عبر DATABASE_URL.
+// بدون DATABASE_URL يعمل بوضع العرض من data/tools.json (للتجربة المحلية فقط).
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+const PORT = process.env.PORT || 3000;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'tools.json'), 'utf8'));
+
+let pool = null;
+if (process.env.DATABASE_URL) {
+  const { Pool } = require('pg');
+  pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
+    max: 5,
+  });
+}
+
+async function initDb() {
+  if (!pool) { console.log('وضع العرض: لا DATABASE_URL، الأدوات من data/tools.json'); return; }
+  const schema = fs.readFileSync(path.join(__dirname, 'supabase', 'schema.sql'), 'utf8');
+  await pool.query(schema);
+  const { rows } = await pool.query('select count(*)::int as n from public.tools');
+  if (rows[0].n === 0) {
+    const seedSql = fs.readFileSync(path.join(__dirname, 'supabase', 'seed-tools.sql'), 'utf8');
+    await pool.query(seedSql);
+    console.log('زُرعت الأدوات الـ90 في قاعدة البيانات');
+  }
+  console.log('قاعدة البيانات جاهزة');
+}
+
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+
+function sendJson(res, code, obj) {
+  const body = JSON.stringify(obj);
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(body);
+}
+function readBody(req) {
+  return new Promise((resolve) => {
+    let data = '';
+    req.on('data', (c) => { data += c; if (data.length > 1e6) req.destroy(); });
+    req.on('end', () => { try { resolve(JSON.parse(data || '{}')); } catch { resolve({}); } });
+  });
+}
+const clean = (v, max = 2000) => String(v == null ? '' : v).slice(0, max).trim();
+
+async function listTools() {
+  if (!pool) return seed.tools.map((t) => ({ ...t, clickCount: 0, ratingAvg: 0, ratingCount: 0, commentCount: 0 }));
+  const { rows } = await pool.query(`
+    select t.id, t.category, t.name, t.company, t.description, t.pricing, t.arabic,
+      t.has_free as "hasFree", t.strong_arabic as "strongArabic", t.url,
+      t.extra_links as "extraLinks", t.click_count as "clickCount",
+      coalesce(round(avg(r.rating)::numeric,1),0)::float as "ratingAvg",
+      count(r.id)::int as "ratingCount",
+      count(r.id) filter (where r.comment <> '')::int as "commentCount"
+    from public.tools t left join public.ratings r on r.tool_id = t.id
+    group by t.id order by t.category, t.id`);
+  return rows;
+}
+
+async function api(req, res, url) {
+  const p = url.pathname;
+  try {
+    if (p === '/api/tools' && req.method === 'GET') {
+      return sendJson(res, 200, { categories: seed.categories, tools: await listTools(), db: !!pool });
+    }
+    if (p === '/api/tools' && req.method === 'POST') {
+      if (!pool) return sendJson(res, 400, { error: 'الإضافة تحتاج قاعدة بيانات مربوطة' });
+      if (!ADMIN_PASSWORD || req.headers['x-admin-password'] !== ADMIN_PASSWORD)
+        return sendJson(res, 401, { error: 'كلمة مرور صاحب الموقع غير صحيحة' });
+      const b = await readBody(req);
+      if (!clean(b.name) || !clean(b.category)) return sendJson(res, 400, { error: 'الاسم والفئة مطلوبان' });
+      const { rows } = await pool.query(
+        `insert into public.tools (category,name,company,description,pricing,arabic,has_free,strong_arabic,url)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
+        [clean(b.category, 40), clean(b.name, 120), clean(b.company, 120), clean(b.description), clean(b.pricing, 300), clean(b.arabic, 300), !!b.hasFree, !!b.strongArabic, clean(b.url, 500)]);
+      return sendJson(res, 201, { id: rows[0].id });
+    }
+    if (p === '/api/comments' && req.method === 'GET') {
+      if (!pool) return sendJson(res, 200, { comments: [] });
+      const toolId = parseInt(url.searchParams.get('toolId') || '0', 10);
+      const { rows } = await pool.query(
+        `select rating, comment, created_at as "createdAt" from public.ratings
+         where tool_id=$1 and comment <> '' order by created_at desc limit 50`, [toolId]);
+      return sendJson(res, 200, { comments: rows });
+    }
+    if (p === '/api/rate' && req.method === 'POST') {
+      if (!pool) return sendJson(res, 400, { error: 'التقييم يحتاج قاعدة بيانات مربوطة' });
+      const b = await readBody(req);
+      const rating = Math.min(5, Math.max(1, parseInt(b.rating, 10) || 0));
+      if (!b.toolId || !rating || !clean(b.visitorId, 80)) return sendJson(res, 400, { error: 'بيانات ناقصة' });
+      await pool.query(
+        `insert into public.ratings (tool_id, visitor_id, rating, comment) values ($1,$2,$3,$4)
+         on conflict (tool_id, visitor_id) do update set rating=excluded.rating, comment=excluded.comment`,
+        [b.toolId, clean(b.visitorId, 80), rating, clean(b.comment, 500)]);
+      return sendJson(res, 200, { ok: true });
+    }
+    if (p === '/api/click' && req.method === 'POST') {
+      const b = await readBody(req);
+      if (pool && b.toolId) await pool.query('update public.tools set click_count = click_count + 1 where id=$1', [b.toolId]);
+      return sendJson(res, 200, { ok: true });
+    }
+    if (p === '/api/visit' && req.method === 'POST') {
+      const b = await readBody(req);
+      if (pool) await pool.query('insert into public.visits (visitor_id) values ($1)', [clean(b.visitorId, 80) || null]);
+      return sendJson(res, 200, { ok: true });
+    }
+    if (p === '/api/subscribe' && req.method === 'POST') {
+      if (!pool) return sendJson(res, 400, { error: 'الاشتراك يحتاج قاعدة بيانات مربوطة' });
+      const b = await readBody(req);
+      const email = clean(b.email, 200).toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return sendJson(res, 400, { error: 'بريد غير صحيح' });
+      await pool.query('insert into public.subscribers (email) values ($1) on conflict (email) do nothing', [email]);
+      return sendJson(res, 200, { ok: true });
+    }
+    if (p === '/api/stats' && req.method === 'GET') {
+      if (!pool) return sendJson(res, 200, { db: false, tools: seed.tools.length });
+      const { rows } = await pool.query(`
+        select (select count(*)::int from public.visits) as visits,
+               (select count(distinct visitor_id)::int from public.visits) as "uniqueVisitors",
+               (select count(*)::int from public.visits where created_at::date = current_date) as "visitsToday",
+               (select coalesce(sum(click_count),0)::int from public.tools) as clicks,
+               (select count(*)::int from public.subscribers) as subscribers,
+               (select count(*)::int from public.ratings) as ratings,
+               (select count(*)::int from public.tools) as tools`);
+      return sendJson(res, 200, { db: true, ...rows[0] });
+    }
+    if (p === '/api/news' && req.method === 'GET') {
+      if (!pool) return sendJson(res, 200, { news: [] });
+      const { rows } = await pool.query(
+        `select id,title,summary,source,url,category,published_at as "publishedAt"
+         from public.news_items order by coalesce(published_at,created_at) desc limit 30`);
+      return sendJson(res, 200, { news: rows });
+    }
+    return sendJson(res, 404, { error: 'غير موجود' });
+  } catch (e) {
+    console.error(e);
+    return sendJson(res, 500, { error: 'خطأ في الخادم' });
+  }
+}
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
+  if (url.pathname.startsWith('/api/')) return api(req, res, url);
+  let file = url.pathname === '/' ? '/index.html' : url.pathname;
+  const full = path.join(__dirname, 'public', path.normalize(file));
+  if (!full.startsWith(path.join(__dirname, 'public'))) { res.writeHead(403); return res.end(); }
+  fs.readFile(full, (err, data) => {
+    if (err) {
+      return fs.readFile(path.join(__dirname, 'public', 'index.html'), (e2, d2) => {
+        res.writeHead(e2 ? 404 : 200, { 'Content-Type': MIME['.html'] });
+        res.end(e2 ? 'غير موجود' : d2);
+      });
+    }
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(full)] || 'application/octet-stream' });
+    res.end(data);
+  });
+});
+
+initDb()
+  .catch((e) => console.error('تعذر تهيئة قاعدة البيانات:', e.message))
+  .finally(() => server.listen(PORT, () => console.log('الموقع يعمل على المنفذ ' + PORT)));
