@@ -49,7 +49,9 @@ function readBody(req) {
 const clean = (v, max = 2000) => String(v == null ? '' : v).slice(0, max).trim();
 
 async function listTools() {
-  if (!pool) return seed.tools.map((t) => ({ ...t, clickCount: 0, ratingAvg: 0, ratingCount: 0, commentCount: 0 }));
+  const fallback = () => seed.tools.map((t) => ({ ...t, clickCount: 0, ratingAvg: 0, ratingCount: 0, commentCount: 0 }));
+  if (!pool) return fallback();
+  try {
   const { rows } = await pool.query(`
     select t.id, t.category, t.name, t.company, t.description, t.pricing, t.arabic,
       t.has_free as "hasFree", t.strong_arabic as "strongArabic", t.url,
@@ -60,6 +62,7 @@ async function listTools() {
     from public.tools t left join public.ratings r on r.tool_id = t.id
     group by t.id order by t.category, t.id`);
   return rows;
+  } catch (e) { console.error('تعذر جلب الأدوات من قاعدة البيانات، عرض النسخة المدمجة:', e.message); return fallback(); }
 }
 
 async function api(req, res, url) {
