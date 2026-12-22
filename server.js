@@ -71,6 +71,12 @@ async function api(req, res, url) {
     if (p === '/api/tools' && req.method === 'GET') {
       return sendJson(res, 200, { categories: seed.categories, tools: await listTools(), db: !!pool });
     }
+    if (p === '/api/admin/verify' && req.method === 'POST') {
+      if (!ADMIN_PASSWORD) return sendJson(res, 503, { error: 'لم تُضبط كلمة مرور صاحب الموقع على الخادم' });
+      const b = await readBody(req);
+      if (clean(b.password, 300) !== ADMIN_PASSWORD) return sendJson(res, 401, { error: 'كلمة المرور غير صحيحة' });
+      return sendJson(res, 200, { ok: true });
+    }
     if (p === '/api/tools' && req.method === 'POST') {
       if (!pool) return sendJson(res, 400, { error: 'الإضافة تحتاج قاعدة بيانات مربوطة' });
       if (!ADMIN_PASSWORD || req.headers['x-admin-password'] !== ADMIN_PASSWORD)
