@@ -12,11 +12,11 @@ function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.datase
 function go(h){location.hash=h}
 function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  app.innerHTML=`<header class="hero">
- <div class="hero-top"><div class="avatar">ع</div><div class="hero-brand"><b>الذكاء الاصطناعي</b><span>تحت إدارة عبدالله مصلح</span></div><button class="theme-pill" onclick="toggleTheme()">ليلي 🌙</button></div>
+ <div class="hero-top"><img src="/logo.webp" alt="الذكاء الاصطناعي" onclick="go('#/ai')" style="width:56px;height:56px;border-radius:50%;object-fit:cover;cursor:pointer;border:2px solid gold"><div class="hero-brand"><b>الذكاء الاصطناعي</b><span>تحت إدارة عبدالله مصلح</span></div><button class="theme-pill" onclick="toggleTheme()">ليلي 🌙</button></div>
  <div class="hero-badge">✨ موقعك العربي لعالم التقنية والذكاء الاصطناعي</div>
  <h1><span class="w">الذكاء</span><span class="g">الاصطناعي</span></h1>
  <div dir="ltr" style="font-size:20px;font-weight:800;letter-spacing:1px">Artificial Intelligence</div>
- <div class="admin">تحت إدارة عبدالله مصلح</div>
+ <div class="admin">تحت إدارة عبدالله مصلح</div><button class="box" onclick="go('#/ai')" style="display:block;width:min(92%,560px);margin:16px auto;padding:18px;font-size:22px;font-weight:900;cursor:pointer;border:2px solid gold">🤖 ما هو الذكاء الاصطناعي؟ ✨<div class="muted" style="font-size:15px;font-weight:400">اضغط هنا واكتشف معناه وأنواعه وكيف يتعلم</div></button>
  <div class="box" style="max-width:560px;margin:18px auto;text-align:center"><div>✨ لحظة دهشة</div><div id="typeBox" style="min-height:64px;font-size:22px;font-weight:800;line-height:1.8"></div><div class="muted">أسئلة تُكتب أمامك حرفاً حرفاً… اضغط الزر واكتشف الجواب</div></div>
  <button class="hero-btn goldline" onclick="go('#/programming')">💻 ما هي البرمجة؟ ←</button>
  <div class="hero-cap">اضغط الزر وافتح صفحة تشرح لك البرمجة وأدواتها من الصفر</div>
