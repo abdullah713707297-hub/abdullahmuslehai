@@ -43,12 +43,59 @@ details.card{margin:10px 0}summary{cursor:pointer;font-weight:800;font-family:Ca
 .progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#0891b2,#2dd4bf)}
 .pulse{animation:pulse 1.8s infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.btn{width:100%;max-width:420px}.letters{grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}}
+
+/* ===== مطابقة بصرية مع النسخة الأصلية (فيديو عبدالله) ===== */
+body{background:#edf2f8}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:22px 18px 44px;background:radial-gradient(560px 340px at 85% -5%,#0f766e66,transparent 65%),radial-gradient(500px 320px at 8% 30%,#164e6355,transparent 65%),linear-gradient(180deg,#04121d,#06202b 55%,#04141f)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#5eead422 1.2px,transparent 1.3px);background-size:24px 24px;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero-top{width:min(680px,100%);display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2dd4bf,#0d9488);color:#04202b;font-family:Cairo;font-weight:900;font-size:22px;box-shadow:0 0 0 3px #2dd4bf33}
+.hero-brand{text-align:right;line-height:1.35}
+.hero-brand b{font-family:Cairo;font-size:17px;color:#f2f8ff}
+.hero-brand span{display:block;font-size:12px;color:#9fc3cf}
+.theme-pill{margin-inline-start:auto;background:#ffffff10;border:1px solid #ffffff33;color:#e8f6f8;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.hero-badge{margin-top:44px;border:1px solid #2dd4bf66;background:#0d94881f;color:#99f6e4;border-radius:999px;padding:9px 20px;font-weight:700;font-size:15px}
+.hero h1{font-size:clamp(46px,13vw,76px);line-height:1.3;margin:26px 0 6px;font-weight:900}
+.hero h1 .w{color:#f6fbff;display:block}
+.hero h1 .g{display:block;background:linear-gradient(180deg,#fde68a,#f5b544 55%,#d97706);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .admin{display:flex;align-items:center;gap:14px;color:#f5c86b;font-size:17px;margin:14px 0 30px}
+.hero .admin::before,.hero .admin::after{content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,#f5b54488)}
+.hero .admin::after{background:linear-gradient(90deg,#f5b54488,transparent)}
+.hero-btn{display:block;width:min(92vw,440px);border-radius:999px;padding:18px 24px;font-family:Cairo;font-size:21px;font-weight:900;cursor:pointer;margin:0 auto}
+.hero-btn.goldline{background:#f5b54414;border:1.5px solid #f5b544;color:#fbbf24}
+.hero-btn.teal{background:linear-gradient(135deg,#2dd4bf,#14b8a6);border:0;color:#04202b;box-shadow:0 12px 32px #14b8a655}
+.hero-cap{color:#9fc3cf;font-size:13.5px;margin:10px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(92vw,470px);margin:6px 0 26px}
+.stats .stat{background:#ffffff0d;border:1px solid #ffffff24;border-radius:20px;padding:18px 6px 14px}
+.stats .stat b{display:block;font-family:Cairo;font-size:34px;color:#fff;line-height:1.1}
+.stats .stat span{font-size:12.5px;color:#b8d4de}
+.credit{color:#cfe6ee;font-size:15px;margin-top:auto;padding-top:18px}
+.btn{border-radius:999px}
+.card{border-radius:24px;padding:22px;border-color:#e3ebf4;box-shadow:0 8px 24px #0d2b4512}
+.card h3{font-size:21px;margin:0 0 8px}
+.sec-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:29px;margin-bottom:16px;color:#fff}
+.open-link{display:block;text-align:end;font-weight:800;font-size:15px;margin-top:14px}
+.explore{background:linear-gradient(160deg,#06202b,#04141f);color:#eaf6f8;border-radius:26px;padding:26px 22px;margin:22px 0;text-align:right}
+.explore h3{margin:0 0 6px;font-size:24px}
+.explore p{color:#9fc3cf;margin:0 0 18px}
+.explore .btn{display:block;width:fit-content;margin:10px 0;background:linear-gradient(135deg,#2dd4bf,#14b8a6);color:#04202b}
+.explore .btn.ghost{background:transparent;color:#eaf6f8;border:1px solid #ffffff44}
+footer{background:#050f1a;padding:34px 16px 96px;margin-top:34px}
+footer .muted{color:#8fb0bf}
+.social{gap:22px}
+.social a{width:62px;height:62px;background:#0c1c2c;border:1.5px solid #ffffff2e}
+#assistantBtn{left:18px;inset-inline-start:auto;width:66px;height:66px;border-radius:50%;padding:0;font-size:31px;background:linear-gradient(135deg,#2dd4bf,#0d9488);box-shadow:0 10px 28px #0d948866}
+#chat{left:14px;inset-inline-start:auto}
+.boxes .box{border-radius:999px;padding:11px 18px}
+.topbar h2{font-size:24px}
+@media(max-width:640px){.grid{gap:16px}.hero-badge{margin-top:34px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <button id="menuBtn" onclick="go('#/index')" aria-label="فهرس الموقع" style="position:fixed;top:14px;inset-inline-end:14px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#0d1526cc;color:#fff;font-size:22px;cursor:pointer">⋮</button>
-<button id="assistantBtn" onclick="toggleChat()">🤖 مساعد الموقع</button>
+<button id="assistantBtn" onclick="toggleChat()" aria-label="مساعد الموقع" title="مساعد الموقع">🤖</button>
 <div id="chat">
   <strong>مساعد الموقع</strong>
   <div id="chatLog"><div class="msg">أهلاً بك 👋 اسألني عن أداة أو لغة برمجة أو قسم، مثل: أداة تعليق صوتي بالعربية</div></div>
@@ -57,9 +104,9 @@ details.card{margin:10px 0}summary{cursor:pointer;font-weight:800;font-family:Ca
 </div>
 <footer>
   <div class="social">
-    <a href="https://www.youtube.com/@MathaLawB" target="_blank" rel="noopener" aria-label="يوتيوب">▶️</a>
-    <a href="https://facebook.com/abdullahmusloh" target="_blank" rel="noopener" aria-label="فيسبوك">📘</a>
-    <a href="https://wa.me/966535264774" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+    <a href="https://www.youtube.com/@MathaLawB" target="_blank" rel="noopener" aria-label="يوتيوب"><svg width="34" height="34" viewBox="0 0 48 48"><rect x="3" y="10" width="42" height="28" rx="8" fill="#ff0033"/><polygon points="20,17 33,24 20,31" fill="#fff"/></svg></a>
+    <a href="https://facebook.com/abdullahmusloh" target="_blank" rel="noopener" aria-label="فيسبوك"><svg width="34" height="34" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#1877f2"/><text x="24" y="37" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="30" fill="#fff">f</text></svg></a>
+    <a href="https://wa.me/966535264774" target="_blank" rel="noopener" aria-label="واتساب"><svg width="34" height="34" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#25d366"/><text x="24" y="35" text-anchor="middle" font-size="24" fill="#fff">✆</text></svg></a>
   </div>
   <p class="muted">أدوات الذكاء الاصطناعي — تحت إدارة عبدالله مصلح</p>
 </footer>

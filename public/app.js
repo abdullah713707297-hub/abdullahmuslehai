@@ -11,11 +11,18 @@ function topbar(title){return `<div class="wrap topbar"><button class="btn ghost
 function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'':'dark'}
 function go(h){location.hash=h}
 function home(){const free=TOOLS.filter(t=>t.hasFree).length;
- app.innerHTML=`<header class="hero"><div>🤖</div><h1>أدوات الذكاء الاصطناعي</h1><div class="admin">تحت إدارة عبدالله مصلح</div>
- <div class="stats"><span>${TOOLS.length} أداة ذكاء اصطناعي</span><span>${CATS.length} فئة</span><span>${free} أداة فيها مجاني</span></div>
- <button class="btn gold" onclick="go('#/programming')">💻 ما هي البرمجة؟</button><br>
- <button class="btn pulse" onclick="go('#/index')">🚪 الدخول إلى الموقع</button></header>
- <div class="wrap"><h2>فهرس الموقع</h2>${indexCards()}</div>`;window.scrollTo(0,0)}
+ app.innerHTML=`<header class="hero">
+ <div class="hero-top"><div class="avatar">ع</div><div class="hero-brand"><b>أدوات الذكاء الاصطناعي</b><span>تحت إدارة عبدالله مصلح</span></div><button class="theme-pill" onclick="toggleTheme()">ليلي 🌙</button></div>
+ <div class="hero-badge">✨ موقعك العربي لعالم التقنية والذكاء الاصطناعي</div>
+ <h1><span class="w">أدوات الذكاء</span><span class="g">الاصطناعي</span></h1>
+ <div class="admin">تحت إدارة عبدالله مصلح</div>
+ <button class="hero-btn goldline" onclick="go('#/programming')">💻 ما هي البرمجة؟ ←</button>
+ <div class="hero-cap">اضغط الزر وافتح صفحة تشرح لك البرمجة وأدواتها من الصفر</div>
+ <button class="hero-btn teal" onclick="go('#/index')">الدخول إلى الموقع ←</button>
+ <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div>
+ <div class="stats"><div class="stat"><b>${TOOLS.length}</b><span>أداة ذكاء اصطناعي</span></div><div class="stat"><b>${CATS.length}</b><span>فئة مصنفة</span></div><div class="stat"><b>${free}</b><span>فيها نسخة مجانية</span></div></div>
+ <div class="credit">إعداد وإدارة: عبدالله مصلح</div></header>
+ <div class="wrap"><h2>فهرس الموقع</h2>${indexCards()}${exploreCard()}</div>`;window.scrollTo(0,0)}
 const SECTIONS=[
  ['#/tools','🤖 أدوات الذكاء الاصطناعي','90 أداة في 11 فئة: بحث ومربعات فئات وصفحات تفاصيل ومفضلة ومقارنة وتقييم'],
  ['#/news','📰 أخبار الذكاء الاصطناعي','أحدث العناوين العربية بمصدر كل خبر وتاريخه ورابطه'],
@@ -29,7 +36,10 @@ const SECTIONS=[
  ['#/digital','🌐 المجال الرقمي كاملاً','13 مجالاً تقنياً: شرح وفروع وخارطة تعلم وفرص عمل'],
  ['#/cyber','🔐 الأمن السيبراني','كامل من الصفر من الألف إلى الياء في 8 أقسام'],
  ['#/modern','🛠️ الأدوات الحديثة للمبرمج','18 أداة: شرحها ومؤسسها وطريقة العمل بها وفائدتها']];
-function indexCards(){return `<div class="grid">${SECTIONS.map(s=>`<div class="card" onclick="go('${s[0]}')"><h3>${s[1]}</h3><p class="muted">${s[2]}</p></div>`).join('')}</div>`}
+const SEC_COLORS=['linear-gradient(135deg,#0d9488,#14b8a6)','linear-gradient(135deg,#2563eb,#38bdf8)','linear-gradient(135deg,#65a30d,#a3e635)','linear-gradient(135deg,#ca8a04,#eab308)','linear-gradient(135deg,#4338ca,#6366f1)','linear-gradient(135deg,#a21caf,#d946ef)','linear-gradient(135deg,#6d28d9,#8b5cf6)','linear-gradient(135deg,#b45309,#f59e0b)','linear-gradient(135deg,#047857,#10b981)','linear-gradient(135deg,#0369a1,#0ea5e9)','linear-gradient(135deg,#b91c1c,#f97316)','linear-gradient(135deg,#0f766e,#2dd4bf)'];
+const SEC_LINK=['#0d9488','#2563eb','#65a30d','#ca8a04','#4338ca','#a21caf','#6d28d9','#b45309','#047857','#0369a1','#b91c1c','#0f766e'];
+function indexCards(){return `<div class="grid">${SECTIONS.map((s,i)=>{const sp=s[1].indexOf(' ');const icon=s[1].slice(0,sp),title=s[1].slice(sp+1);return `<div class="card" onclick="go('${s[0]}')"><div class="sec-icon" style="background:${SEC_COLORS[i%12]}">${icon}</div><h3>${title}</h3><p class="muted">${s[2]}</p><span class="open-link" style="color:${SEC_LINK[i%12]}">افتح القسم ←</span></div>`}).join('')}</div>`}
+function exploreCard(){return `<div class="explore"><h3>🚀 أكمل الاستكشاف</h3><p>أقسام أخرى في الموقع تكمل ما قرأته هنا:</p><button class="btn" onclick="go('#/tools')">🤖 جرّب أدوات الذكاء الاصطناعي ←</button><button class="btn" onclick="go('#/languages')">💻 تعلّم البرمجة وبايثون ←</button><button class="btn ghost" onclick="go('#/index')">📋 فهرس الموقع</button></div>`}
 function indexPage(){app.innerHTML=topbar('فهرس الموقع')+`<div class="wrap">${indexCards()}
  <h3>اشترك بتنبيه الأدوات الجديدة</h3><input id="subEmail" placeholder="بريدك الإلكتروني"><button class="btn" onclick="subscribe()">اشترك</button><p id="subMsg"></p></div>`}
 async function subscribe(){const email=document.getElementById('subEmail').value;const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});const d=await r.json();document.getElementById('subMsg').textContent=r.ok?'تم الاشتراك ✅':(d.error||'حدث خطأ')}
@@ -127,7 +137,7 @@ function ask(){const inp=document.getElementById('chatIn');const q=inp.value.tri
  else if(/برمج|لغه|لغة|بايثون/.test(q))ans='ابدأ بـ HTML ثم CSS ثم JavaScript، وقسم تعلّم البرمجة يشرح 18 لغة. <button class="box" onclick="go(\'#/languages\')">افتحه</button>';
  else if(scored.length)ans='أنسب الأدوات من موقعنا:<br>'+scored.map(x=>`<button class="box" onclick="go('#/tool/${x.t.id}')">${esc(x.t.name)}</button>`).join(' ');
  log.innerHTML+=`<div class="msg">${ans}</div>`;log.scrollTop=log.scrollHeight}
-function route(){const h=location.hash||'#/';
+function route(){const h=location.hash||'#/';const mb=document.getElementById('menuBtn');if(mb)mb.style.display=(h==='#/'||h==='#')?'none':'block';
  if(h==='#/'||h==='#')home();
  else if(h==='#/index')indexPage();
  else if(h==='#/tools')toolsPage();
