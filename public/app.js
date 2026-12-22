@@ -1,6 +1,7 @@
 try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}
 const app=document.getElementById('app');
 let CATS=[],TOOLS=[],cat='all',query='',favOnly=false,compare=[];
+let ownerPassword='';
 const visitorId=localStorage.getItem('vid')||(()=>{const v='v'+Math.random().toString(36).slice(2);localStorage.setItem('vid',v);return v})();
 const favs=new Set(JSON.parse(localStorage.getItem('favs')||'[]'));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -63,7 +64,7 @@ function toolsPage(){app.innerHTML=topbar('أدوات الذكاء الاصطن�
  <textarea id="ntDesc" placeholder="وصف الأداة"></textarea><input id="ntPrice" placeholder="السعر / المجاني">
  <input id="ntArabic" placeholder="دعم العربية"><input id="ntUrl" placeholder="رابط الموقع الرسمي">
  <input id="ntPass" type="password" hidden aria-hidden="true">
- <button class="btn" onclick="addTool()">أضف أداة</button><p id="addMsg"></p></div></div>`;renderTools();if(sessionStorage.getItem("ownerMode")==="1")document.getElementById("ownerAdd").style.display="block"}
+ <button class="btn" onclick="addTool()">أضف أداة</button><p id="addMsg"></p></div></div>`;renderTools();if(ownerPassword)document.getElementById("ownerAdd").style.display="block"}
 function visibleTools(){return TOOLS.filter(t=>(cat==='all'||t.category===cat)&&(!favOnly||favs.has(t.id))&&(!query||(t.name+' '+t.company+' '+t.description).toLowerCase().includes(query.toLowerCase())))}
 function renderTools(){const list=visibleTools();const g=document.getElementById('toolGrid');if(!g)return;
  g.innerHTML=`<p class="muted">يظهر الآن ${list.length} من ${TOOLS.length} أداة</p><div class="grid">${list.map(t=>`
@@ -81,7 +82,7 @@ function renderCompare(){const b=document.getElementById('compareBox');if(!b)ret
  b.innerHTML=`<h3>المقارنة</h3><table><tr><th></th><th>${esc(a.name)}</th><th>${esc(c.name)}</th></tr>
  ${[['الشركة','company'],['الوصف','description'],['السعر','pricing'],['العربية','arabic']].map(([l,k])=>`<tr><td>${l}</td><td>${esc(a[k])}</td><td>${esc(c[k])}</td></tr>`).join('')}</table>`}
 function clickTool(id){fetch('/api/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({toolId:id})}).catch(()=>{})}
-async function unlockOwner(){const field=document.getElementById('ownerGatePass');const msg=document.getElementById('ownerGateMsg');if(!field||!field.value.trim())return;if(msg)msg.textContent='جارٍ التحقق...';try{const r=await fetch('/api/admin/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:field.value})});const d=await r.json();if(!r.ok||!d.ok){if(msg)msg.textContent=d.error||'كلمة المرور غير صحيحة';return;}sessionStorage.setItem('ownerMode','1');const addPassword=document.getElementById('ntPass');if(addPassword)addPassword.value=field.value;const panel=document.getElementById('ownerAdd');if(panel)panel.style.display='block';if(msg)msg.textContent='تم التحقق. أهلاً بك.';}catch(e){if(msg)msg.textContent='تعذر التحقق من الخادم.';}}
+async function unlockOwner(){const field=document.getElementById('ownerGatePass');const msg=document.getElementById('ownerGateMsg');if(!field||!field.value.trim())return;if(msg)msg.textContent='جارٍ التحقق...';try{const r=await fetch('/api/admin/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:field.value})});const d=await r.json();if(!r.ok||!d.ok){if(msg)msg.textContent=d.error||'كلمة المرور غير صحيحة';return;}ownerPassword=field.value;const addPassword=document.getElementById('ntPass');if(addPassword)addPassword.value=ownerPassword;const panel=document.getElementById('ownerAdd');if(panel)panel.style.display='block';if(msg)msg.textContent='تم التحقق. أهلاً بك.';}catch(e){if(msg)msg.textContent='تعذر التحقق من الخادم.';}}
 async function addTool(){const body={name:ntName.value,company:ntCompany.value,category:ntCat.value,description:ntDesc.value,pricing:ntPrice.value,arabic:ntArabic.value,url:ntUrl.value,hasFree:/مجاني/.test(ntPrice.value)};
  const r=await fetch('/api/tools',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':ntPass.value},body:JSON.stringify(body)});
  const d=await r.json();addMsg.textContent=r.ok?'أُضيفت الأداة ✅ حدّث الصفحة':(d.error||'حدث خطأ')}
