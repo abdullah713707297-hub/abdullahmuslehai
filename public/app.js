@@ -11,31 +11,22 @@ async function load(){const r=await fetch('/api/tools');const d=await r.json();C
 function topbar(title){return `<div class="pagehead"><button class="homebtn" onclick="go('#/')" aria-label="الرئيسية">🏠</button><h2>${title}</h2><button class="homebtn" onclick="toggleTheme()" aria-label="الوضع الليلي">🌙</button></div>`}
 function toggleTheme(){const h=document.documentElement;const next=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}document.querySelectorAll('.theme-pill,.homebtn').forEach(b=>{if(b.textContent.includes('🌙')||b.textContent.includes('☀️'))b.textContent=next==='light'?'نهاري ☀️':'ليلي 🌙'});}
 function go(h){location.hash=h}
-function home(){const free=TOOLS.filter(t=>t.hasFree).length;
- app.innerHTML=`<header class="hero"><style>.modern-card{border-radius:26px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(0,255,200,.35);transition:.25s;text-align:center}.modern-card:hover{transform:translateY(-5px);border-color:gold}</style>
- <div class="hero-top"><img src="/logo.webp" alt="الذكاء الاصطناعي" onclick="go('#/ai')" style="width:56px;height:56px;border-radius:50%;object-fit:cover;cursor:pointer;border:2px solid gold"><div class="hero-brand"><b>الذكاء الاصطناعي</b><span>تحت إدارة عبدالله مصلح</span></div><button class="theme-pill" onclick="toggleTheme()">ليلي 🌙</button></div>
- <div class="hero-badge">✨ موقعك العربي لعالم التقنية والذكاء الاصطناعي</div>
- <h1><span class="w">الذكاء</span><span class="g">الاصطناعي</span></h1>
- <div dir="ltr" style="font-size:20px;font-weight:800;letter-spacing:1px">Artificial Intelligence</div>
- <div class="admin">تحت إدارة عبدالله مصلح</div><button class="box" onclick="go('#/ai')" style="display:block;width:min(92%,560px);margin:16px auto;padding:18px;font-size:22px;font-weight:900;cursor:pointer;border:2px solid gold">🤖 ما هو الذكاء الاصطناعي؟ ✨<div class="muted" style="font-size:15px;font-weight:400">اضغط هنا واكتشف معناه وأنواعه وكيف يتعلم</div></button>
- <div class="box" style="max-width:560px;margin:18px auto;text-align:center"><div>✨ لحظة دهشة</div><div id="typeBox" style="min-height:64px;font-size:22px;font-weight:800;line-height:1.8"></div><div class="muted">أسئلة تُكتب أمامك حرفاً حرفاً… اضغط الزر واكتشف الجواب</div></div>
- <button class="hero-btn goldline" onclick="go('#/programming')">💻 ما هي البرمجة؟ ←</button>
- <div class="hero-cap">اضغط الزر وافتح صفحة تشرح لك البرمجة وأدواتها من الصفر</div>
- <button class="hero-btn teal" onclick="go('#/index')">الدخول إلى الموقع ←</button>
- <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div><img src="/hero.webp" alt="الذكاء الاصطناعي" style="width:min(96%,760px);border-radius:28px;border:1px solid rgba(0,255,200,.45);box-shadow:0 24px 60px rgba(0,0,0,.45);margin:14px auto;display:block"><div style="max-width:640px;margin:10px auto"><input placeholder="ابحث في الموقع عن أي شيء..." onkeydown="if(event.key==='Enter')go('#/tools')" style="width:100%;padding:16px 20px;border-radius:999px;border:1px solid rgba(0,255,200,.6);background:rgba(0,30,35,.75);color:#eafffb;font:inherit"></div><div class="chips"><button onclick="go('#/tools')">🤖 الأدوات</button><button onclick="go('#/news')">📰 الأخبار</button><button onclick="go('#/english')">🇬🇧 الإنجليزية</button><button onclick="go('#/cyber')">🛡️ الأمن السيبراني</button><button onclick="go('#/languages')">💻 البرمجة</button><button onclick="go('#/it')">🌐 تقنية المعلومات IT</button></div>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:900px;margin:20px auto;position:relative;z-index:2">
-<button class="modern-card" onclick="go('#/tools')" style="cursor:pointer;color:inherit;font:inherit">🎬<h3>صناعة المحتوى</h3><p class="muted">صور، فيديو، صوت</p></button>
-<button class="modern-card" onclick="go('#/languages')" style="cursor:pointer;color:inherit;font:inherit">&lt;/&gt;<h3>البرمجة والتطوير</h3><p class="muted">أكواد وأدوات المطورين</p></button>
-<button class="modern-card" onclick="go('#/it')" style="cursor:pointer;color:inherit;font:inherit">🚀<h3>المشاريع</h3><p class="muted">أفكار ومشاريع مميزة</p></button>
-<button class="modern-card" onclick="go('#/index')" style="cursor:pointer;color:inherit;font:inherit">👥<h3>المجتمع الرقمي</h3><p class="muted">شارك وتواصل</p></button>
-<button class="modern-card" onclick="go('#/ai')" style="cursor:pointer;color:inherit;font:inherit">🤖<h3>الذكاء الاصطناعي</h3><p class="muted">ChatGPT وGemini وغيرها</p></button>
-<button class="modern-card" onclick="go('#/tools')" style="cursor:pointer;color:inherit;font:inherit">🛠️<h3>الأدوات الرقمية</h3><p class="muted">أدوات مفيدة ومتنوعة</p></button>
-<button class="modern-card" onclick="go('#/english')" style="cursor:pointer;color:inherit;font:inherit">🎓<h3>التعليم الرقمي</h3><p class="muted">دورات وشروحات احترافية</p></button>
-<button class="modern-card" onclick="go('#/news')" style="cursor:pointer;color:inherit;font:inherit">📰<h3>أخبار التقنية</h3><p class="muted">آخر المستجدات والتحديثات</p></button></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:900px;margin:16px auto;position:relative;z-index:2">
-<div class="modern-card"><div>👑 مميز هذا الأسبوع</div><h2>ما هي البرمجة؟</h2><p>أشبع فضولك واكتشف عالم البرمجة المذهل!</p><button class="btn" onclick="go('#/programming')">اقرأ المزيد ←</button></div>
-<div class="modern-card"><h2>⚡ أحدث الأخبار</h2><p>Anthropic تطلق Claude Opus 5.6 وSonnet 5.6</p><p>OpenAI تفتح برنامج Voyager ونموذج GPT-Ada</p><p>Google تنقل Antigravity إلى الهاتف</p><button class="btn" onclick="go('#/news')">عرض الكل ←</button></div></div><div class="stats"><div class="stat"><b>${TOOLS.length}</b><span>أداة ذكاء اصطناعي</span></div><div class="stat"><b>${CATS.length}</b><span>فئة مصنفة</span></div><div class="stat"><b>${free}</b><span>فيها نسخة مجانية</span></div></div>
- <div class="credit">إعداد وإدارة: عبدالله مصلح</div></header>`;window.scrollTo(0,0);startTyping()}
+function home(){
+ const free=TOOLS.filter(t=>t.hasFree).length;
+ const sectionCards=SECTIONS.map((s)=>{const p=s[1].indexOf(' ');return '<button class="home-category" onclick="go(\''+s[0]+'\')"><span class="category-icon">'+s[1].slice(0,p)+'</span><span><b>'+s[1].slice(p+1)+'</b><small>'+s[2]+'</small></span><i>←</i></button>';}).join('');
+ app.innerHTML='<main class="home-shell">'+
+ '<header class="home-hero"><div class="home-brand"><img src="/logo.webp" alt="شعار الذكاء الاصطناعي" onclick="go(\'#/ai\')"><div><strong>الذكاء الاصطناعي</strong><span>Artificial Intelligence</span><small>تحت إدارة عبدالله مصلح</small></div><button class="theme-pill" onclick="toggleTheme()">ليلي 🌙</button></div>'+
+ '<div class="home-intro"><span class="eyebrow">منصة عربية لعالم التقنية</span><h1>اكتشف عالم <em>الذكاء الاصطناعي</em></h1><p>أدوات عملية، أخبار تقنية، ومسارات تعلّم تبدأ بك من الصفر.</p></div></header>'+
+ '<section class="home-search"><label for="homeSearch">ابحث عمّا تريد اكتشافه</label><div class="search-control"><input id="homeSearch" type="search" placeholder="ابحث عن أداة، خبر، قسم أو مصطلح..." onkeydown="if(event.key===\'Enter\')searchHome(this.value)"><button onclick="searchHome(document.getElementById(\'homeSearch\').value)" aria-label="بحث">⌕</button></div><div class="search-hints"><button onclick="searchHome(\'ChatGPT\')">ChatGPT</button><button onclick="searchHome(\'تصميم\')">التصميم</button><button onclick="searchHome(\'برمجة\')">البرمجة</button><button onclick="go(\'#/news\')">أخبار التقنية</button></div></section>'+
+ '<section class="home-section"><div class="section-heading"><div><span class="eyebrow">ابقَ على اطلاع</span><h2>أخبار التقنية</h2></div><a href="#/news">كل الأخبار ←</a></div><div id="homeNews" class="home-news-grid"><article class="news-skeleton">جارٍ تحميل آخر الأخبار...</article></div></section>'+
+ '<section class="featured-week"><div class="featured-copy"><span class="eyebrow">👑 مميز هذا الأسبوع</span><h2>ما هي البرمجة؟</h2><p>اكتشف كيف تتحول الأفكار إلى تطبيقات ومواقع، وتعرّف على أساسيات البرمجة وأدواتها من الصفر.</p><button class="btn gold" onclick="go(\'#/programming\')">ابدأ الاكتشاف ←</button></div><div class="featured-art" aria-hidden="true"><span>{ }</span><i>01</i><b>CODE</b></div></section>'+
+ '<section class="home-section"><div class="section-heading"><div><span class="eyebrow">تصفّح حسب اهتمامك</span><h2>اكتشف الأقسام</h2></div><a href="#/index">عرض الكل ←</a></div><div class="home-section-grid">'+sectionCards+'</div></section>'+
+ '<section class="home-section"><div class="section-heading"><div><span class="eyebrow">المعرفة في مكان واحد</span><h2>منصتك بالأرقام</h2></div></div><div class="home-stats"><div class="home-stat"><b>'+TOOLS.length+'</b><span>أداة ذكاء اصطناعي</span></div><div class="home-stat"><b>'+CATS.length+'</b><span>فئة متخصصة</span></div><div class="home-stat"><b>'+free+'</b><span>أداة لها خيار مجاني</span></div></div></section>'+
+ '<footer class="home-credit">الذكاء الاصطناعي · Artificial Intelligence<span>تحت إدارة عبدالله مصلح</span></footer></main>';
+ window.scrollTo(0,0);loadHomeNews();
+}
+function searchHome(value){query=String(value||'').trim();cat='all';favOnly=false;go('#/tools');}
+async function loadHomeNews(){const target=document.getElementById('homeNews');if(!target)return;try{const r=await fetch('/api/news');const d=await r.json();if(!document.getElementById('homeNews'))return;target.innerHTML=(d.news||[]).slice(0,3).map(n=>'<article class="home-news-card"><span class="news-source">'+esc(n.source||'أخبار تقنية')+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(n.summary||'')+'</p><div class="news-meta"><time>'+(n.publishedAt?new Date(n.publishedAt).toLocaleDateString('ar'):'حديثاً')+'</time>'+(n.url?'<a href="'+esc(n.url)+'" target="_blank" rel="noopener">المصدر ↗</a>':'')+'</div></article>').join('')||'<p class="muted">لا توجد أخبار متاحة حالياً.</p>';}catch(e){target.innerHTML='<p class="muted">تعذر تحميل الأخبار حالياً. حاول لاحقاً.</p>';}}
 let typeTimer=null;
 function startTyping(){const el=document.getElementById('typeBox');if(!el)return;const qs=['ما هي البرمجة؟ 💻','كيف نشأت البرمجة؟ ✨','ما هي التقنية؟ 🚀','ما هو المجال الرقمي؟ 🌐','ما هو الذكاء الاصطناعي؟ 🤖'];let qi=0,ci=0,del=false;clearInterval(typeTimer);typeTimer=setInterval(()=>{if(!document.body.contains(el)){clearInterval(typeTimer);return;}const q=qs[qi];ci+=del?-1:1;el.textContent=q.slice(0,ci)+'▌';if(!del&&ci>=q.length){del=true;ci=q.length+12;}else if(del&&ci<=0){del=false;qi=(qi+1)%qs.length;ci=0;}},del?40:90);}
 const SECTIONS=[
@@ -65,13 +56,14 @@ function toolsPage(){app.innerHTML=topbar('أدوات الذكاء الاصطن�
  ${CATS.map(c=>`<button class="box ${cat===c.id?'on':''}" onclick="cat='${c.id}';toolsPage()">${esc(c.title)} (${TOOLS.filter(t=>t.category===c.id).length})</button>`).join('')}
  <button class="box ${favOnly?'on':''}" onclick="favOnly=!favOnly;toolsPage()">⭐ مفضلتي (${favs.size})</button></div>
  <div id="compareBox"></div><div id="toolGrid"></div>
+ <section class="owner-gate"><h3>مساحة صاحب الموقع</h3><p class="muted">هذه المنطقة مخصصة لإدارة الموقع فقط.</p><input id="ownerGatePass" type="password" autocomplete="current-password" placeholder="كلمة مرور صاحب الموقع"><button class="btn" onclick="unlockOwner()">دخول المالك</button><p id="ownerGateMsg" role="status"></p></section>
  <div id="ownerAdd" style="display:none"><h3>أضف أداة جديدة (لصاحب الموقع فقط)</h3>
  <input id="ntName" placeholder="اسم الأداة"><input id="ntCompany" placeholder="الشركة">
  <select id="ntCat">${CATS.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>
  <textarea id="ntDesc" placeholder="وصف الأداة"></textarea><input id="ntPrice" placeholder="السعر / المجاني">
  <input id="ntArabic" placeholder="دعم العربية"><input id="ntUrl" placeholder="رابط الموقع الرسمي">
  <input id="ntPass" type="password" placeholder="كلمة مرور صاحب الموقع">
- <button class="btn" onclick="addTool()">أضف أداة</button><p id="addMsg"></p></div></div>`;renderTools();if(location.search.includes("owner=1"))document.getElementById("ownerAdd").style.display="block"}
+ <button class="btn" onclick="addTool()">أضف أداة</button><p id="addMsg"></p></div></div>`;renderTools();if(sessionStorage.getItem("ownerMode")==="1")document.getElementById("ownerAdd").style.display="block"}
 function visibleTools(){return TOOLS.filter(t=>(cat==='all'||t.category===cat)&&(!favOnly||favs.has(t.id))&&(!query||(t.name+' '+t.company+' '+t.description).toLowerCase().includes(query.toLowerCase())))}
 function renderTools(){const list=visibleTools();const g=document.getElementById('toolGrid');if(!g)return;
  g.innerHTML=`<p class="muted">يظهر الآن ${list.length} من ${TOOLS.length} أداة</p><div class="grid">${list.map(t=>`
@@ -89,6 +81,7 @@ function renderCompare(){const b=document.getElementById('compareBox');if(!b)ret
  b.innerHTML=`<h3>المقارنة</h3><table><tr><th></th><th>${esc(a.name)}</th><th>${esc(c.name)}</th></tr>
  ${[['الشركة','company'],['الوصف','description'],['السعر','pricing'],['العربية','arabic']].map(([l,k])=>`<tr><td>${l}</td><td>${esc(a[k])}</td><td>${esc(c[k])}</td></tr>`).join('')}</table>`}
 function clickTool(id){fetch('/api/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({toolId:id})}).catch(()=>{})}
+async function unlockOwner(){const field=document.getElementById('ownerGatePass');const msg=document.getElementById('ownerGateMsg');if(!field||!field.value.trim())return;if(msg)msg.textContent='جارٍ التحقق...';try{const r=await fetch('/api/admin/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:field.value})});const d=await r.json();if(!r.ok||!d.ok){if(msg)msg.textContent=d.error||'كلمة المرور غير صحيحة';return;}sessionStorage.setItem('ownerMode','1');const panel=document.getElementById('ownerAdd');if(panel)panel.style.display='block';if(msg)msg.textContent='تم التحقق. أهلاً بك.';}catch(e){if(msg)msg.textContent='تعذر التحقق من الخادم.';}}
 async function addTool(){const body={name:ntName.value,company:ntCompany.value,category:ntCat.value,description:ntDesc.value,pricing:ntPrice.value,arabic:ntArabic.value,url:ntUrl.value,hasFree:/مجاني/.test(ntPrice.value)};
  const r=await fetch('/api/tools',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':ntPass.value},body:JSON.stringify(body)});
  const d=await r.json();addMsg.textContent=r.ok?'أُضيفت الأداة ✅ حدّث الصفحة':(d.error||'حدث خطأ')}
@@ -154,10 +147,12 @@ function ask(){const inp=document.getElementById('chatIn');const q=inp.value.tri
  else if(/برمج|لغه|لغة|بايثون/.test(q))ans='ابدأ بـ HTML ثم CSS ثم JavaScript، وقسم تعلّم البرمجة يشرح 18 لغة. <button class="box" onclick="go(\'#/languages\')">افتحه</button>';
  else if(scored.length)ans='أنسب الأدوات من موقعنا:<br>'+scored.map(x=>`<button class="box" onclick="go('#/tool/${x.t.id}')">${esc(x.t.name)}</button>`).join(' ');
  log.innerHTML+=`<div class="msg">${ans}</div>`;log.scrollTop=log.scrollHeight}
+function favoritesPage(){cat='all';favOnly=true;toolsPage();}
 function route(){const h=location.hash||'#/';const mb=document.getElementById('menuBtn');if(mb)mb.style.display=(h==='#/'||h==='#')?'none':'block';
  if(h==='#/'||h==='#')home();
  else if(h==='#/index')indexPage();
  else if(h==='#/tools')toolsPage();
+ else if(h==='#/favorites')favoritesPage();
  else if(h.startsWith('#/tool/'))toolPage(parseInt(h.split('/')[2],10));
  else if(h==='#/languages')languagesPage();
  else if(h==='#/programming')programmingPage();
