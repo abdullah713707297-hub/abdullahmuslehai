@@ -196,3 +196,53 @@ const server = http.createServer((req, res) => {
 initDb()
   .catch((e) => console.error('تعذر تهيئة قاعدة البيانات:', e.message))
   .finally(() => server.listen(PORT, () => console.log('الموقع يعمل على المنفذ ' + PORT)));
+
+
+// إشعار المشتركين بالأدوات المضافة مباشرة في قاعدة البيانات (خارج POST /api/tools).
+// جدول notified_tools يمنع التكرار عند إعادة التشغيل؛ الأدوات حتى 90 تُزرع كمُشعَر بها
+// عند إنشاء الجدول فقط، حتى لا تصل إعلانات قديمة، بينما تُشعَر الأدوات الأحدث مرة واحدة.
+let notifiedCheckRunning = false;
+async function checkUnnotifiedTools() {
+  if (!pool || notifiedCheckRunning) return;
+  notifiedCheckRunning = true;
+  try {
+    await pool.query('create table if not exists public.notified_tools (tool_id int primary key, notified_at timestamptz default now())');
+    const { rows: existing } = await pool.query('select count(*)::int as n from public.notified_tools');
+    if (existing[0].n === 0) {
+      await pool.query('insert into public.notified_tools (tool_id) select id from public.tools where id <= 90 on conflict (tool_id) do nothing');
+    }
+    const { rows: tools } = await pool.query('select t.id, t.name, t.url from public.tools t left join public.notified_tools n on n.tool_id = t.id where t.id > 90 and n.tool_id is null order by t.id');
+    if (!tools.length) return;
+    const { rows: subs } = await pool.query('select email from public.subscribers order by created_at');
+    const emails = subs.map((s) => s.email).filter(Boolean);
+    const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    for (const tool of tools) {
+      if (emails.length) {
+        if (!process.env.RESEND_API_KEY) { console.error('لا RESEND_API_KEY: تأجيل إشعار الأداة', tool.id); return; }
+        const name = esc(clean(tool.name, 120));
+        const link = esc(clean(tool.url, 500));
+        const html = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif"><h2>🚀 جديد في موقع عبدالله مصلح!</h2><p>أُضيفت أداة جديدة: <b>' + name + '</b></p>' + (link ? '<p>رابط الأداة: <a href="' + link + '">' + link + '</a></p>' : '') + '<p><a href="https://abdullahmuslehai.onrender.com/#/tools">تصفح الأدوات</a></p></div>';
+        let sent = false;
+        for (let i = 0; i < emails.length; i += 50) {
+          const batch = emails.slice(i, i + 50);
+          const r = await fetch('https://api.resend.com/emails/batch', {
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify(batch.map((to) => ({ from: process.env.MAIL_FROM || 'onboarding@resend.dev', to, subject: '🚀 جديد موقع عبدالله مصلح!', html }))),
+          });
+          if (!r.ok) { console.error('فشل إرسال إشعار الأداة', tool.id, r.status, await r.text().catch(() => '')); break; }
+          if (i + 50 >= emails.length) sent = true;
+        }
+        if (!sent) return;
+      }
+      await pool.query('insert into public.notified_tools (tool_id) values ($1) on conflict (tool_id) do nothing', [tool.id]);
+      console.log('سُجّلت الأداة كمُشعَر بها للمشتركين', tool.id, clean(tool.name, 120));
+    }
+  } catch (e) {
+    console.error('خطأ في فحص إشعارات الأدوات الجديدة:', e.message);
+  } finally {
+    notifiedCheckRunning = false;
+  }
+}
+setInterval(checkUnnotifiedTools, 60000);
+setTimeout(checkUnnotifiedTools, 10000);
