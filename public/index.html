@@ -222,6 +222,15 @@ html,body{overflow-x:hidden!important;max-width:100vw}
 </style><style>@media(max-width:640px){.hero div[style*='grid-template-columns:1fr 1fr']{grid-template-columns:1fr!important}}</style><style>
 @keyframes slideCards{0%,45%{transform:translateX(0)}55%,100%{transform:translateX(52%)}}
 @media(max-width:640px){.hero div[style*='grid-template-columns:1fr 1fr']{grid-template-columns:1fr 1fr!important;width:190%!important;animation:slideCards 7s ease-in-out infinite alternate}}
+</style><style>
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;justify-content:space-around;background:rgba(3,25,32,.96);border-top:1px solid #0e5a4d;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav a{color:#dff;text-decoration:none;text-align:center;font-size:12px}
+.bottom-nav a b{display:block;font-size:20px}
+body{padding-bottom:76px}
+@media(max-width:640px){
+.hero div[style*='grid-template-columns:repeat(auto-fit,minmax(150px']{grid-template-columns:1fr 1fr!important;gap:10px!important}
+.modern-card h3{font-size:16px!important}.modern-card p{font-size:12px!important}
+}
 </style></head>
 <body>
 <div id="app"></div>
@@ -242,5 +251,7 @@ html,body{overflow-x:hidden!important;max-width:100vw}
   <p class="muted">أدوات الذكاء الاصطناعي — تحت إدارة عبدالله مصلح</p>
 </footer>
 <script src="/app.js"></script>
-</body>
+<nav class="bottom-nav"><a href="#/"><b>🏠</b>الرئيسية</a><a href="#/index"><b>▦</b>الأقسام</a><a href="#/tools"><b>🧭</b>اكتشف</a><a href="#/tools"><b>⭐</b>المفضلة</a><a href="#/index"><b>👤</b>حسابي</a></nav><script>
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.textContent.includes('حسابي')){e.preventDefault();let name=localStorage.getItem('userName');if(name){if(confirm('مرحباً '+name+'\nتسجيل الخروج؟'))localStorage.removeItem('userName')}else{let n=prompt('تسجيل الدخول\nاكتب اسمك:');if(n){localStorage.setItem('userName',n);alert('أهلاً بك '+n+' في موقع الذكاء الاصطناعي')}}}});
+</script></body>
 </html>
