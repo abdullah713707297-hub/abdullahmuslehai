@@ -113,11 +113,10 @@ async function api(req, res, url) {
       return sendJson(res, 200, { ok: true });
     }
     if (p === '/api/subscribe' && req.method === 'POST') {
-      if (!pool) return sendJson(res, 400, { error: 'الاشتراك يحتاج قاعدة بيانات مربوطة' });
       const b = await readBody(req);
       const email = clean(b.email, 200).toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return sendJson(res, 400, { error: 'بريد غير صحيح' });
-      await pool.query('insert into public.subscribers (email) values ($1) on conflict (email) do nothing', [email]);
+      if(pool) await pool.query('insert into public.subscribers (email) values ($1) on conflict (email) do nothing', [email]);
       return sendJson(res, 200, { ok: true });
     }
     if (p === '/api/stats' && req.method === 'GET') {
