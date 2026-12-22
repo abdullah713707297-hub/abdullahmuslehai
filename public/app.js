@@ -12,10 +12,10 @@ function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.datase
 function go(h){location.hash=h}
 function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  app.innerHTML=`<header class="hero">
- <div class="hero-top"><div class="avatar">ع</div><div class="hero-brand"><b>أدوات الذكاء الاصطناعي</b><span>تحت إدارة عبدالله مصلح</span></div><button class="theme-pill" onclick="toggleTheme()">ليلي 🌙</button></div>
+ <div class="hero-top"><div class="avatar">ع</div><div class="hero-brand"><b>الذكاء الاصطناعي</b><span>تحت إدارة عبدالله مصلح</span></div><button class="theme-pill" onclick="toggleTheme()">ليلي 🌙</button></div>
  <div class="hero-badge">✨ موقعك العربي لعالم التقنية والذكاء الاصطناعي</div>
- <h1><span class="w">أدوات الذكاء</span><span class="g">الاصطناعي</span></h1>
- <div dir="ltr" style="font-size:20px;font-weight:800;letter-spacing:1px">Artificial Intelligence Tools</div>
+ <h1><span class="w">الذكاء</span><span class="g">الاصطناعي</span></h1>
+ <div dir="ltr" style="font-size:20px;font-weight:800;letter-spacing:1px">Artificial Intelligence</div>
  <div class="admin">تحت إدارة عبدالله مصلح</div>
  <div class="box" style="max-width:560px;margin:18px auto;text-align:center"><div>✨ لحظة دهشة</div><div id="typeBox" style="min-height:64px;font-size:22px;font-weight:800;line-height:1.8"></div><div class="muted">أسئلة تُكتب أمامك حرفاً حرفاً… اضغط الزر واكتشف الجواب</div></div>
  <button class="hero-btn goldline" onclick="go('#/programming')">💻 ما هي البرمجة؟ ←</button>
