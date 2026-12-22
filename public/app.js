@@ -16,12 +16,15 @@ function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  <div class="hero-badge">✨ موقعك العربي لعالم التقنية والذكاء الاصطناعي</div>
  <h1><span class="w">أدوات الذكاء</span><span class="g">الاصطناعي</span></h1>
  <div class="admin">تحت إدارة عبدالله مصلح</div>
+ <div class="box" style="max-width:560px;margin:18px auto;text-align:center"><div>✨ لحظة دهشة</div><div id="typeBox" style="min-height:64px;font-size:22px;font-weight:800;line-height:1.8"></div><div class="muted">أسئلة تُكتب أمامك حرفاً حرفاً… اضغط الزر واكتشف الجواب</div></div>
  <button class="hero-btn goldline" onclick="go('#/programming')">💻 ما هي البرمجة؟ ←</button>
  <div class="hero-cap">اضغط الزر وافتح صفحة تشرح لك البرمجة وأدواتها من الصفر</div>
  <button class="hero-btn teal" onclick="go('#/index')">الدخول إلى الموقع ←</button>
  <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div>
  <div class="stats"><div class="stat"><b>${TOOLS.length}</b><span>أداة ذكاء اصطناعي</span></div><div class="stat"><b>${CATS.length}</b><span>فئة مصنفة</span></div><div class="stat"><b>${free}</b><span>فيها نسخة مجانية</span></div></div>
- <div class="credit">إعداد وإدارة: عبدالله مصلح</div></header>`;window.scrollTo(0,0)}
+ <div class="credit">إعداد وإدارة: عبدالله مصلح</div></header>`;window.scrollTo(0,0);startTyping()}
+let typeTimer=null;
+function startTyping(){const el=document.getElementById('typeBox');if(!el)return;const qs=['ما هي البرمجة؟ 💻','كيف نشأت البرمجة؟ ✨','ما هي التقنية؟ 🚀','ما هو المجال الرقمي؟ 🌐','ما هو الذكاء الاصطناعي؟ 🤖'];let qi=0,ci=0,del=false;clearInterval(typeTimer);typeTimer=setInterval(()=>{if(!document.body.contains(el)){clearInterval(typeTimer);return;}const q=qs[qi];ci+=del?-1:1;el.textContent=q.slice(0,ci)+'▌';if(!del&&ci>=q.length){del=true;ci=q.length+12;}else if(del&&ci<=0){del=false;qi=(qi+1)%qs.length;ci=0;}},del?40:90);}
 const SECTIONS=[
  ['#/tools','🤖 أدوات الذكاء الاصطناعي','90 أداة مصنفة حسب الاستخدام: اسمها وشركتها ووصفها وسعرها ودعمها للعربية ورابطها الرسمي.'],
  ['#/news','📰 أخبار الذكاء الاصطناعي','آخر أخبار الذكاء الاصطناعي بالعربية: نماذج وأدوات جديدة وإعلانات الشركات، مع رابط المصدر، وتتحدث تلقائياً.'],
