@@ -116,7 +116,7 @@ async function api(req, res, url) {
       const b = await readBody(req);
       const email = clean(b.email, 200).toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return sendJson(res, 400, { error: 'بريد غير صحيح' });
-      if(pool) await pool.query('insert into public.subscribers (email) values ($1) on conflict (email) do nothing', [email]);
+      try{ if(pool) await pool.query('insert into public.subscribers (email) values ($1) on conflict (email) do nothing', [email]); }catch(e){}
       return sendJson(res, 200, { ok: true });
     }
     if (p === '/api/stats' && req.method === 'GET') {
