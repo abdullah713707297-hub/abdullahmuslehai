@@ -46,7 +46,23 @@ function readBody(req) {
     req.on('end', () => { try { resolve(JSON.parse(data || '{}')); } catch { resolve({}); } });
   });
 }
-const clean = (v, max = 2000) => String(v == null ? '' : v).slice(0, max).trim();
+const clean = (v, max = 2000) => String(v == null ? '' : v).slice(0, max).trim(); function toolAnnouncement(rawName) { const toolName = clean(rawName, 120).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); const announcementSubject = '🚀 جديد موقع عبدالله مصلح!'; const announcementHtml = `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.9;color:#1f2937;text-align:right"><p>🚀 جديد موقع عبدالله مصلح!</p><p>يسرّنا الإعلان عن إضافة أداة جديدة إلى موقع عبدالله مصلح 🎉</p><p>أداة جديدة: <strong>${toolName}</strong></p><p>نعمل باستمرار على تطوير الموقع وإضافة أدوات ذكية ومميزة لتقديم تجربة أفضل لكم، وتسهيل الوصول إلى أحدث التقنيات والخدمات في عالم الذكاء الاصطناعي.</p><p>✨ أداة جديدة، تجربة أفضل، وإمكانيات أكبر!</p><p>ندعوكم لزيارة الموقع وتجربة الأداة الجديدة، وننتظر آراءكم واقتراحاتكم لتطوير المزيد.</p><p>افتح الموقع <a href="https://abdullahmuslehai.onrender.com/#/tools">https://abdullahmuslehai.onrender.com/#/tools</a></p><p>شكرًا لثقتكم ودعمكم المستمر ❤️</p><p>عبدالله مصلح | التقنية والذكاء الاصطناعي نحو مستقبل أفضل</p></div>`; const announcementText = `🚀 جديد موقع عبدالله مصلح!
+
+يسرّنا الإعلان عن إضافة أداة جديدة إلى موقع عبدالله مصلح 🎉
+
+أداة جديدة: ${clean(rawName, 120)}
+
+نعمل باستمرار على تطوير الموقع وإضافة أدوات ذكية ومميزة لتقديم تجربة أفضل لكم، وتسهيل الوصول إلى أحدث التقنيات والخدمات في عالم الذكاء الاصطناعي.
+
+✨ أداة جديدة، تجربة أفضل، وإمكانيات أكبر!
+
+ندعوكم لزيارة الموقع وتجربة الأداة الجديدة، وننتظر آراءكم واقتراحاتكم لتطوير المزيد.
+
+افتح الموقع https://abdullahmuslehai.onrender.com/#/tools
+
+شكرًا لثقتكم ودعمكم المستمر ❤️
+
+عبدالله مصلح | التقنية والذكاء الاصطناعي نحو مستقبل أفضل`; return { subject: announcementSubject, html: announcementHtml, text: announcementText }; }
 
 async function listTools() {
   const fallback = () => seed.tools.map((t) => ({ ...t, clickCount: 0, ratingAvg: 0, ratingCount: 0, commentCount: 0 }));
@@ -81,7 +97,7 @@ async function api(req, res, url) {
         `insert into public.tools (category,name,company,description,pricing,arabic,has_free,strong_arabic,url)
          values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
         [clean(b.category, 40), clean(b.name, 120), clean(b.company, 120), clean(b.description), clean(b.pricing, 300), clean(b.arabic, 300), !!b.hasFree, !!b.strongArabic, clean(b.url, 500)]);
-      try { if (process.env.RESEND_API_KEY) { const { rows: subs } = await pool.query('select email from public.subscribers order by created_at'); const from = process.env.MAIL_FROM || 'onboarding@resend.dev'; const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); const toolName = esc(clean(b.name, 120)); const subject = '🚀 جديد موقع عبدالله مصلح!'; const html = `<div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.9;color:#222"><p>يسرّنا الإعلان عن إضافة أداة جديدة إلى موقع عبدالله مصلح 🎉</p><p><strong>${toolName}</strong></p><p>نعمل باستمرار على تطوير الموقع وإضافة أدوات ذكية ومميزة لتقديم تجربة أفضل لكم، وتسهيل الوصول إلى أحدث التقنيات والخدمات في عالم الذكاء الاصطناعي.</p><p>✨ أداة جديدة، تجربة أفضل، وإمكانيات أكبر!</p><p>ندعوكم لزيارة الموقع وتجربة الأداة الجديدة، وننتظر آراءكم واقتراحاتكم لتطوير المزيد.</p><p><a href="https://abdullahmuslehai.onrender.com/#/tools">https://abdullahmuslehai.onrender.com/#/tools</a></p><p>شكرًا لثقتكم ودعمكم المستمر ❤️</p><p>عبدالله مصلح | التقنية والذكاء الاصطناعي نحو مستقبل أفضل.</p></div>`; const text = `يسرّنا الإعلان عن إضافة أداة جديدة إلى موقع عبدالله مصلح 🎉
+      try { if (process.env.RESEND_API_KEY) { const { rows: subs } = await pool.query('select email from public.subscribers order by created_at'); const from = process.env.MAIL_FROM || 'onboarding@resend.dev'; const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); const toolName = esc(clean(b.name, 120)); const { subject, html, text } = toolAnnouncement(b.name); const announcementSubject = '🚀 جديد موقع عبدالله مصلح!'; const announcementHtml = `<div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.9;color:#222"><p>يسرّنا الإعلان عن إضافة أداة جديدة إلى موقع عبدالله مصلح 🎉</p><p><strong>${clean(b.name, 120)}</strong></p><p>نعمل باستمرار على تطوير الموقع وإضافة أدوات ذكية ومميزة لتقديم تجربة أفضل لكم، وتسهيل الوصول إلى أحدث التقنيات والخدمات في عالم الذكاء الاصطناعي.</p><p>✨ أداة جديدة، تجربة أفضل، وإمكانيات أكبر!</p><p>ندعوكم لزيارة الموقع وتجربة الأداة الجديدة، وننتظر آراءكم واقتراحاتكم لتطوير المزيد.</p><p><a href="https://abdullahmuslehai.onrender.com/#/tools">https://abdullahmuslehai.onrender.com/#/tools</a></p><p>شكرًا لثقتكم ودعمكم المستمر ❤️</p><p>عبدالله مصلح | التقنية والذكاء الاصطناعي نحو مستقبل أفضل.</p></div>`; const announcementText = `يسرّنا الإعلان عن إضافة أداة جديدة إلى موقع عبدالله مصلح 🎉
 
 ${clean(b.name, 120)}
 
@@ -219,16 +235,16 @@ async function checkUnnotifiedTools() {
     for (const tool of tools) {
       if (emails.length) {
         if (!process.env.RESEND_API_KEY) { console.error('لا RESEND_API_KEY: تأجيل إشعار الأداة', tool.id); return; }
-        const name = esc(clean(tool.name, 120));
+        const name = esc(clean(tool.name, 120)); const { subject, html, text } = toolAnnouncement(tool.name);
         const link = esc(clean(tool.url, 500));
-        const html = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif"><h2>🚀 جديد في موقع عبدالله مصلح!</h2><p>أُضيفت أداة جديدة: <b>' + name + '</b></p>' + (link ? '<p>رابط الأداة: <a href="' + link + '">' + link + '</a></p>' : '') + '<p><a href="https://abdullahmuslehai.onrender.com/#/tools">تصفح الأدوات</a></p></div>';
+        const oldBackgroundHtml = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif"><h2>🚀 جديد في موقع عبدالله مصلح!</h2><p>أُضيفت أداة جديدة: <b>' + clean(tool.name, 120) + '</b></p>' + (link ? '<p>رابط الأداة: <a href="' + link + '">' + link + '</a></p>' : '') + '<p><a href="https://abdullahmuslehai.onrender.com/#/tools">تصفح الأدوات</a></p></div>';
         let sent = false;
         for (let i = 0; i < emails.length; i += 1) {
           const batch = emails.slice(i, i + 1);
           const r = await fetch('https://api.resend.com/emails/batch', {
             method: 'POST',
             headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-            body: JSON.stringify(batch.map((to) => ({ from: process.env.MAIL_FROM || 'onboarding@resend.dev', to: [to], subject: '🚀 جديد موقع عبدالله مصلح!', html }))),
+            body: JSON.stringify(batch.map((to) => ({ from: process.env.MAIL_FROM || 'onboarding@resend.dev', to: [to], subject, html, text }))),
           });
           if (!r.ok) { console.error('فشل إرسال إشعار الأداة', tool.id, r.status, await r.text().catch(() => '')); continue; } sent = true; console.log('أُرسل إشعار الأداة', tool.id, r.status);
            
