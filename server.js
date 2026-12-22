@@ -117,6 +117,7 @@ async function api(req, res, url) {
       const email = clean(b.email, 200).toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return sendJson(res, 400, { error: 'بريد غير صحيح' });
       try{ if(pool) await pool.query('insert into public.subscribers (email) values ($1) on conflict (email) do nothing', [email]); }catch(e){}
+      try{ if(process.env.RESEND_API_KEY) await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.MAIL_FROM||'onboarding@resend.dev',to:[email],subject:'أهلاً بك في موقع الذكاء الاصطناعي',html:'<h2>تم اشتراكك ✅</h2><p>سنرسل لك إشعاراً عند إضافة أدوات جديدة في موقع عبدالله مصلح.</p><p><a href="https://abdullahmuslehai.onrender.com">افتح الموقع</a></p>'})}); }catch(e){}
       return sendJson(res, 200, { ok: true });
     }
     if (p === '/api/stats' && req.method === 'GET') {
