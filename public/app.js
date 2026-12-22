@@ -65,13 +65,13 @@ function toolsPage(){app.innerHTML=topbar('أدوات الذكاء الاصطن�
  ${CATS.map(c=>`<button class="box ${cat===c.id?'on':''}" onclick="cat='${c.id}';toolsPage()">${esc(c.title)} (${TOOLS.filter(t=>t.category===c.id).length})</button>`).join('')}
  <button class="box ${favOnly?'on':''}" onclick="favOnly=!favOnly;toolsPage()">⭐ مفضلتي (${favs.size})</button></div>
  <div id="compareBox"></div><div id="toolGrid"></div>
- <h3>أضف أداة جديدة (لصاحب الموقع فقط)</h3>
+ <div id="ownerAdd" style="display:none"><h3>أضف أداة جديدة (لصاحب الموقع فقط)</h3>
  <input id="ntName" placeholder="اسم الأداة"><input id="ntCompany" placeholder="الشركة">
  <select id="ntCat">${CATS.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>
  <textarea id="ntDesc" placeholder="وصف الأداة"></textarea><input id="ntPrice" placeholder="السعر / المجاني">
  <input id="ntArabic" placeholder="دعم العربية"><input id="ntUrl" placeholder="رابط الموقع الرسمي">
  <input id="ntPass" type="password" placeholder="كلمة مرور صاحب الموقع">
- <button class="btn" onclick="addTool()">أضف أداة</button><p id="addMsg"></p></div>`;renderTools()}
+ <button class="btn" onclick="addTool()">أضف أداة</button><p id="addMsg"></p></div></div>`;renderTools();if(location.search.includes("owner=1"))document.getElementById("ownerAdd").style.display="block"}
 function visibleTools(){return TOOLS.filter(t=>(cat==='all'||t.category===cat)&&(!favOnly||favs.has(t.id))&&(!query||(t.name+' '+t.company+' '+t.description).toLowerCase().includes(query.toLowerCase())))}
 function renderTools(){const list=visibleTools();const g=document.getElementById('toolGrid');if(!g)return;
  g.innerHTML=`<p class="muted">يظهر الآن ${list.length} من ${TOOLS.length} أداة</p><div class="grid">${list.map(t=>`
