@@ -48,7 +48,7 @@ const SECTIONS=[
  ['#/about-programming','🌱 تعرّف عن البرمجة','تاريخها وأنواعها ومهنها وكيف تبدأ'],
  ['#/digital','🌐 المجال الرقمي كاملاً','كل التقنية في مكان واحد: أمن سيبراني، تطوير ويب وتطبيقات، بيانات وسحابة، شبكات، تصميم، تسويق، عمل حر، أجهزة، ألعاب، بلوكتشين، روبوتات وواقع افتراضي.'],
  ['#/cyber','🛡️ الأمن السيبراني','ما هو الأمن السيبراني وكيف تدرسه ولغاته وأدواته ومختبراته وشهاداته، كاملاً من الصفر من الألف إلى الياء.'],
- ['#/modern','🛠️ الأدوات الحديثة للمبرمج','18 أداة: شرحها ومؤسسها وطريقة العمل بها وفائدتها']];
+ ['#/modern','🛠️ الأدوات الحديثة للمبرمج','18 أداة: شرحها ومؤسسها وطريقة العمل بها وفائدتها'],['#/github','🐙 GitHub كاملاً','ما هو GitHub وكيف يعمل وأقسامه وكيف تستخدمه من الصفر: المستودعات والفروع وطلبات الدمج وكل شيء.']];
 const SEC_COLORS=['linear-gradient(135deg,#0f766e,#2dd4bf)','linear-gradient(135deg,#c2410c,#f59e0b)','linear-gradient(135deg,#1e3a8a,#4f46e5)','linear-gradient(135deg,#0e7490,#22d3ee)','linear-gradient(135deg,#1d4ed8,#38bdf8)','linear-gradient(135deg,#86198f,#d946ef)','linear-gradient(135deg,#581c87,#9333ea)','linear-gradient(135deg,#4d7c0f,#eab308)','linear-gradient(135deg,#166534,#22c55e)','linear-gradient(135deg,#0f766e,#14b8a6)','linear-gradient(135deg,#991b1b,#ea580c)','linear-gradient(135deg,#334155,#0ea5e9)'];
 const SEC_LINK=['#0d9488','#c2410c','#3730a3','#0e7490','#1d4ed8','#a21caf','#7e22ce','#65a30d','#16a34a','#0d9488','#b91c1c','#0369a1'];
 function indexCards(){return `<div class="grid">${SECTIONS.map((s,i)=>{const sp=s[1].indexOf(' ');const icon=s[1].slice(0,sp),title=s[1].slice(sp+1);return `<div class="card" onclick="go('${s[0]}')"><div class="sec-icon" style="background:${SEC_COLORS[i%12]}">${icon}</div><h3>${title}</h3><p class="muted">${s[2]}</p><span class="open-link" style="color:${SEC_LINK[i%12]}">افتح القسم ←</span></div>`}).join('')}</div>`}
@@ -151,6 +151,38 @@ function ask(){const inp=document.getElementById('chatIn');const q=inp.value.tri
  else if(/برمج|لغه|لغة|بايثون/.test(q))ans='ابدأ بـ HTML ثم CSS ثم JavaScript، وقسم تعلّم البرمجة يشرح 18 لغة. <button class="box" onclick="go(\'#/languages\')">افتحه</button>';
  else if(scored.length)ans='أنسب الأدوات من موقعنا:<br>'+scored.map(x=>`<button class="box" onclick="go('#/tool/${x.t.id}')">${esc(x.t.name)}</button>`).join(' ');
  log.innerHTML+=`<div class="msg">${ans}</div>`;log.scrollTop=log.scrollHeight}
+
+function githubPage(){page('🐙 GitHub كاملاً',`
+<p><b>GitHub</b> (غيت هَب) موقع لحفظ مشاريع البرمجة على الإنترنت والعمل عليها مع الآخرين. فكرته: ملفات مشروعك محفوظة بنسخ متتابعة، كل تعديل له سجل، فتقدر ترجع لأي نسخة قديمة وتتعاون دون أن تضيع الشغل.</p>
+<h3>كيف يعمل؟</h3><p>يعتمد على أداة <b>Git</b> (غيت) التي تسجل كل تغيير في ملفاتك. ترفع نسختك إلى GitHub، فيراها فريقك، يقترحون تعديلات، وتُدمج بعد مراجعتها. موقع عبدالله نفسه محفوظ في GitHub ويُنشر منه تلقائياً.</p>
+<h3>أقسامه الأساسية</h3>
+<div class="grid">
+<div class="card"><h3>📁 Repository المستودع</h3><p>مجلد المشروع كاملاً: ملفاته وسجل تعديلاته. لكل مشروع مستودع.</p></div>
+<div class="card"><h3>🌿 Branch الفرع</h3><p>نسخة جانبية تجرب فيها تعديلاً دون لمس النسخة الأساسية main.</p></div>
+<div class="card"><h3>✅ Commit الالتزام</h3><p>حفظ تعديل مع رسالة تشرح ماذا غيّرت، مثل نقطة حفظ في لعبة.</p></div>
+<div class="card"><h3>🔀 Pull Request طلب الدمج</h3><p>طلب إدخال تعديلات فرعك إلى الأساسي بعد مراجعتها والموافقة عليها.</p></div>
+<div class="card"><h3>🐛 Issues القضايا</h3><p>قائمة المهام والأخطاء والأفكار التي تناقشها مع فريقك.</p></div>
+<div class="card"><h3>⚙️ Actions الإجراءات</h3><p>أتمتة: اختبار ونشر تلقائي كلما رفعت تعديلاً.</p></div>
+<div class="card"><h3>📄 README ملف التعريف</h3><p>واجهة المشروع التي تشرح ما هو وكيف يُشغّل.</p></div>
+<div class="card"><h3>⭐ Star وFork</h3><p>النجمة إعجاب وحفظ، والنسخ Fork أخذ نسخة من مشروع غيرك لتطويرها.</p></div>
+</div>
+<h3>كيف تستخدمه من الصفر؟</h3><ol>
+<li>أنشئ حساباً مجانياً في github.com</li>
+<li>أنشئ مستودعاً جديداً باسم مشروعك</li>
+<li>ارفع ملفاتك من زر Upload أو بأوامر Git</li>
+<li>عدّل واعمل Commit لكل تغيير برسالة واضحة</li>
+<li>للتجربة الآمنة اعمل Branch ثم Pull Request</li>
+<li>شارك رابط المستودع مع من تريد</li></ol>
+<h3>أهم أوامر Git</h3>
+<pre>git clone رابط-المستودع
+git add .
+git commit -m "رسالة التعديل"
+git push
+git pull</pre>
+<p>Clone نسخ المشروع لجهازك، وAdd تجهيز التعديلات، وCommit حفظها، وPush رفعها، وPull جلب أحدث نسخة.</p>
+<h3>لماذا هو مهم؟</h3><p>معرض أعمالك كمبمج، ونسخة احتياطية لمشاريعك، وباب للعمل الجماعي والوظائف، ومكتبة ضخمة لمشاريع مفتوحة المصدر تتعلم منها.</p>
+<p><a class="btn" href="https://github.com" target="_blank" rel="noopener">افتح GitHub الرسمي</a></p>`)}
+
 function route(){const h=location.hash||'#/';const mb=document.getElementById('menuBtn');if(mb)mb.style.display=(h==='#/'||h==='#')?'none':'block';
  if(h==='#/'||h==='#')home();
  else if(h==='#/index')indexPage();
@@ -167,6 +199,7 @@ function route(){const h=location.hash||'#/';const mb=document.getElementById('m
  else if(h==='#/dictionary')dictionaryPage();
  else if(h==='#/cyber')cyberPage();
  else if(h==='#/modern')modernPage();
+ else if(h==='#/github')githubPage();
  else if(h==='#/about-programming')aboutProgrammingPage();
  else if(typeof englishRoute==='function'&&englishRoute(h)){}
  else if(h.startsWith('#/cyber/')&&typeof cyberRoute==='function'){cyberRoute(h)}
