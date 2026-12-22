@@ -231,6 +231,14 @@ body{padding-bottom:76px}
 .hero div[style*='grid-template-columns:repeat(auto-fit,minmax(150px']{grid-template-columns:1fr 1fr!important;gap:10px!important}
 .modern-card h3{font-size:16px!important}.modern-card p{font-size:12px!important}
 }
+</style><style>
+@media(max-width:640px){
+.hero div[style*='grid-template-columns:1fr 1fr']{grid-template-columns:1fr!important;width:100%!important;animation:none!important}
+.stats{grid-template-columns:repeat(3,1fr)!important}
+.stat b{font-size:20px!important}.stat span{font-size:10px!important}
+.bottom-nav{padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}
+.bottom-nav a{font-size:11px!important}
+}
 </style></head>
 <body>
 <div id="app"></div>
