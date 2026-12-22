@@ -214,7 +214,7 @@ async function checkUnnotifiedTools() {
     const { rows: tools } = await pool.query('select t.id, t.name, t.url from public.tools t left join public.notified_tools n on n.tool_id = t.id where t.id > 90 and n.tool_id is null order by t.id');
     if (!tools.length) return;
     const { rows: subs } = await pool.query('select email from public.subscribers order by created_at');
-    const emails = subs.map((s) => s.email).filter(Boolean);
+    const emails = [...new Set(subs.map((s) => String(s.email || '').trim().toLowerCase()).filter((e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && !/@(example\.(com|org|net)|test\.com)$/.test(e)))];
     const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     for (const tool of tools) {
       if (emails.length) {
@@ -223,15 +223,15 @@ async function checkUnnotifiedTools() {
         const link = esc(clean(tool.url, 500));
         const html = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif"><h2>🚀 جديد في موقع عبدالله مصلح!</h2><p>أُضيفت أداة جديدة: <b>' + name + '</b></p>' + (link ? '<p>رابط الأداة: <a href="' + link + '">' + link + '</a></p>' : '') + '<p><a href="https://abdullahmuslehai.onrender.com/#/tools">تصفح الأدوات</a></p></div>';
         let sent = false;
-        for (let i = 0; i < emails.length; i += 50) {
-          const batch = emails.slice(i, i + 50);
+        for (let i = 0; i < emails.length; i += 1) {
+          const batch = emails.slice(i, i + 1);
           const r = await fetch('https://api.resend.com/emails/batch', {
             method: 'POST',
             headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-            body: JSON.stringify(batch.map((to) => ({ from: process.env.MAIL_FROM || 'onboarding@resend.dev', to, subject: '🚀 جديد موقع عبدالله مصلح!', html }))),
+            body: JSON.stringify(batch.map((to) => ({ from: process.env.MAIL_FROM || 'onboarding@resend.dev', to: [to], subject: '🚀 جديد موقع عبدالله مصلح!', html }))),
           });
-          if (!r.ok) { console.error('فشل إرسال إشعار الأداة', tool.id, r.status, await r.text().catch(() => '')); break; }
-          if (i + 50 >= emails.length) sent = true;
+          if (!r.ok) { console.error('فشل إرسال إشعار الأداة', tool.id, r.status, await r.text().catch(() => '')); continue; } sent = true; console.log('أُرسل إشعار الأداة', tool.id, r.status);
+           
         }
         if (!sent) return;
       }
