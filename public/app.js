@@ -7,7 +7,7 @@ const catName=id=>(CATS.find(c=>c.id===id)||{}).title||id;
 async function load(){const r=await fetch('/api/tools');const d=await r.json();CATS=d.categories;TOOLS=d.tools;
  fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId})}).catch(()=>{});
  route();}
-function topbar(title){return `<div class="wrap topbar"><button class="btn ghost" onclick="go('#/')">🏠 الرئيسية</button><h2>${title}</h2><button class="btn ghost" onclick="toggleTheme()">🌙</button></div>`}
+function topbar(title){return `<div class="pagehead"><button class="homebtn" onclick="go('#/')" aria-label="الرئيسية">🏠</button><h2>${title}</h2><button class="homebtn" onclick="toggleTheme()" aria-label="الوضع الليلي">🌙</button></div>`}
 function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'':'dark'}
 function go(h){location.hash=h}
 function home(){const free=TOOLS.filter(t=>t.hasFree).length;
@@ -21,23 +21,22 @@ function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  <button class="hero-btn teal" onclick="go('#/index')">الدخول إلى الموقع ←</button>
  <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div>
  <div class="stats"><div class="stat"><b>${TOOLS.length}</b><span>أداة ذكاء اصطناعي</span></div><div class="stat"><b>${CATS.length}</b><span>فئة مصنفة</span></div><div class="stat"><b>${free}</b><span>فيها نسخة مجانية</span></div></div>
- <div class="credit">إعداد وإدارة: عبدالله مصلح</div></header>
- <div class="wrap"><h2>فهرس الموقع</h2>${indexCards()}${exploreCard()}</div>`;window.scrollTo(0,0)}
+ <div class="credit">إعداد وإدارة: عبدالله مصلح</div></header>`;window.scrollTo(0,0)}
 const SECTIONS=[
- ['#/tools','🤖 أدوات الذكاء الاصطناعي','90 أداة في 11 فئة: بحث ومربعات فئات وصفحات تفاصيل ومفضلة ومقارنة وتقييم'],
- ['#/news','📰 أخبار الذكاء الاصطناعي','أحدث العناوين العربية بمصدر كل خبر وتاريخه ورابطه'],
- ['#/english','🇬🇧 اللغة الإنجليزية','مدرسة من الصفر: حروف وأصوات ومفردات وألعاب، ومسار سنة A1 إلى B2'],
+ ['#/tools','🤖 أدوات الذكاء الاصطناعي','90 أداة مصنفة حسب الاستخدام: اسمها وشركتها ووصفها وسعرها ودعمها للعربية ورابطها الرسمي.'],
+ ['#/news','📰 أخبار الذكاء الاصطناعي','آخر أخبار الذكاء الاصطناعي بالعربية: نماذج وأدوات جديدة وإعلانات الشركات، مع رابط المصدر، وتتحدث تلقائياً.'],
+ ['#/english','🇬🇧 اللغة الإنجليزية','من الصفر تماماً كطالب أول ابتدائي: الحروف كباراً وصغاراً والأصوات والمفردات والألعاب، كل قسم في صفحته، ومسار سنة كاملة إلى B2.'],
  ['#/dictionary','📖 قاموس المصطلحات التقنية','مصطلحات عربي إنجليزي مع النطق والشرح والبحث'],
  ['#/languages','💻 تعلّم البرمجة','18 لغة: شرح كل لغة وعملها ومؤسسها وسنة ظهورها ومثال كود'],
- ['#/ai','🧠 تعلّم الذكاء الاصطناعي','من الصفر إلى بناء النماذج والتطبيقات'],
- ['#/cs','🖥️ علوم الحاسوب','كيف يعمل الحاسوب والإنترنت والخوارزميات'],
+ ['#/ai','🧠 تعلّم الذكاء الاصطناعي','ما هو الذكاء الاصطناعي وكيف يتعلم، وفروعه، وخارطة طريق عملية تبدأ بها من الصفر.'],
+ ['#/cs','🖥️ علوم الحاسوب','العلم الذي يقف خلف كل برنامج: الخوارزميات وهياكل البيانات والأمن وغيرها.'],
  ['#/programming','❓ ما هي البرمجة؟','ما هي البرمجة وكيف نشأت وما هي أدواتها'],
  ['#/about-programming','🌱 تعرّف عن البرمجة','تاريخها وأنواعها ومهنها وكيف تبدأ'],
- ['#/digital','🌐 المجال الرقمي كاملاً','13 مجالاً تقنياً: شرح وفروع وخارطة تعلم وفرص عمل'],
- ['#/cyber','🔐 الأمن السيبراني','كامل من الصفر من الألف إلى الياء في 8 أقسام'],
+ ['#/digital','🌐 المجال الرقمي كاملاً','كل التقنية في مكان واحد: أمن سيبراني، تطوير ويب وتطبيقات، بيانات وسحابة، شبكات، تصميم، تسويق، عمل حر، أجهزة، ألعاب، بلوكتشين، روبوتات وواقع افتراضي.'],
+ ['#/cyber','🛡️ الأمن السيبراني','ما هو الأمن السيبراني وكيف تدرسه ولغاته وأدواته ومختبراته وشهاداته، كاملاً من الصفر من الألف إلى الياء.'],
  ['#/modern','🛠️ الأدوات الحديثة للمبرمج','18 أداة: شرحها ومؤسسها وطريقة العمل بها وفائدتها']];
-const SEC_COLORS=['linear-gradient(135deg,#0d9488,#14b8a6)','linear-gradient(135deg,#2563eb,#38bdf8)','linear-gradient(135deg,#65a30d,#a3e635)','linear-gradient(135deg,#ca8a04,#eab308)','linear-gradient(135deg,#4338ca,#6366f1)','linear-gradient(135deg,#a21caf,#d946ef)','linear-gradient(135deg,#6d28d9,#8b5cf6)','linear-gradient(135deg,#b45309,#f59e0b)','linear-gradient(135deg,#047857,#10b981)','linear-gradient(135deg,#0369a1,#0ea5e9)','linear-gradient(135deg,#b91c1c,#f97316)','linear-gradient(135deg,#0f766e,#2dd4bf)'];
-const SEC_LINK=['#0d9488','#2563eb','#65a30d','#ca8a04','#4338ca','#a21caf','#6d28d9','#b45309','#047857','#0369a1','#b91c1c','#0f766e'];
+const SEC_COLORS=['linear-gradient(135deg,#0f766e,#2dd4bf)','linear-gradient(135deg,#c2410c,#f59e0b)','linear-gradient(135deg,#1e3a8a,#4f46e5)','linear-gradient(135deg,#0e7490,#22d3ee)','linear-gradient(135deg,#1d4ed8,#38bdf8)','linear-gradient(135deg,#86198f,#d946ef)','linear-gradient(135deg,#581c87,#9333ea)','linear-gradient(135deg,#4d7c0f,#eab308)','linear-gradient(135deg,#166534,#22c55e)','linear-gradient(135deg,#0f766e,#14b8a6)','linear-gradient(135deg,#991b1b,#ea580c)','linear-gradient(135deg,#334155,#0ea5e9)'];
+const SEC_LINK=['#0d9488','#c2410c','#3730a3','#0e7490','#1d4ed8','#a21caf','#7e22ce','#65a30d','#16a34a','#0d9488','#b91c1c','#0369a1'];
 function indexCards(){return `<div class="grid">${SECTIONS.map((s,i)=>{const sp=s[1].indexOf(' ');const icon=s[1].slice(0,sp),title=s[1].slice(sp+1);return `<div class="card" onclick="go('${s[0]}')"><div class="sec-icon" style="background:${SEC_COLORS[i%12]}">${icon}</div><h3>${title}</h3><p class="muted">${s[2]}</p><span class="open-link" style="color:${SEC_LINK[i%12]}">افتح القسم ←</span></div>`}).join('')}</div>`}
 function exploreCard(){return `<div class="explore"><h3>🚀 أكمل الاستكشاف</h3><p>أقسام أخرى في الموقع تكمل ما قرأته هنا:</p><button class="btn" onclick="go('#/tools')">🤖 جرّب أدوات الذكاء الاصطناعي ←</button><button class="btn" onclick="go('#/languages')">💻 تعلّم البرمجة وبايثون ←</button><button class="btn ghost" onclick="go('#/index')">📋 فهرس الموقع</button></div>`}
 function indexPage(){app.innerHTML=topbar('فهرس الموقع')+`<div class="wrap">${indexCards()}
