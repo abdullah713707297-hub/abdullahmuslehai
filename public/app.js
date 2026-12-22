@@ -72,7 +72,7 @@ function toolsPage(){app.innerHTML=topbar('أدوات الذكاء الاصطن�
 function visibleTools(){return TOOLS.filter(t=>(cat==='all'||t.category===cat)&&(!favOnly||favs.has(t.id))&&(!query||(t.name+' '+t.company+' '+t.description).toLowerCase().includes(query.toLowerCase())))}
 function renderTools(){const list=visibleTools();const g=document.getElementById('toolGrid');if(!g)return;
  g.innerHTML=`<p class="muted">يظهر الآن ${list.length} من ${TOOLS.length} أداة</p><div class="grid">${list.map(t=>`
- <div class="card tool"><h3 onclick="go('#/tool/${t.id}')">${esc(t.name)}</h3>
+ <div class="card tool"><div style="height:110px;border-radius:16px;margin-bottom:12px;background:linear-gradient(135deg,rgba(18,191,165,.75),rgba(245,197,66,.55)),url(/hero.webp) center/cover;display:flex;align-items:center;justify-content:center;font-size:42px">🤖</div><h3 onclick="go('#/tool/${t.id}')">${esc(t.name)}</h3>
  <span class="badge">${esc(catName(t.category))}</span>${t.hasFree?'<span class="badge">فيه مجاني</span>':''}${t.strongArabic?'<span class="badge">عربية قوية</span>':''}
  <p>${esc(t.description)}</p><p class="muted">${esc(t.company)} · ${esc(t.pricing)}</p>
  <button class="box" onclick="toggleFav(${t.id})">${favs.has(t.id)?'⭐ في المفضلة':'☆ مفضلة'}</button>
