@@ -22,7 +22,7 @@ function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  <button class="hero-btn goldline" onclick="go('#/programming')">💻 ما هي البرمجة؟ ←</button>
  <div class="hero-cap">اضغط الزر وافتح صفحة تشرح لك البرمجة وأدواتها من الصفر</div>
  <button class="hero-btn teal" onclick="go('#/index')">الدخول إلى الموقع ←</button>
- <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div>
+ <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div><div class="chips"><button onclick="go('#/tools')">🤖 الأدوات</button><button onclick="go('#/news')">📰 الأخبار</button><button onclick="go('#/english')">🇬🇧 الإنجليزية</button><button onclick="go('#/cyber')">🛡️ الأمن السيبراني</button><button onclick="go('#/languages')">💻 البرمجة</button></div>
  <div class="stats"><div class="stat"><b>${TOOLS.length}</b><span>أداة ذكاء اصطناعي</span></div><div class="stat"><b>${CATS.length}</b><span>فئة مصنفة</span></div><div class="stat"><b>${free}</b><span>فيها نسخة مجانية</span></div></div>
  <div class="credit">إعداد وإدارة: عبدالله مصلح</div></header>`;window.scrollTo(0,0);startTyping()}
 let typeTimer=null;

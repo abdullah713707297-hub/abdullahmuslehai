@@ -177,6 +177,21 @@ html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3,ht
 html[data-theme=light] .muted{color:#52707a!important}
 html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fff!important;color:#102a33!important;border-color:#bfe3dd!important}
 html[data-theme=light] .pagehead{background:#e6f4f2!important;color:#102a33!important}
+</style><style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 10%,rgba(0,255,200,.28),transparent 34%),radial-gradient(circle at 85% 15%,rgba(255,190,0,.22),transparent 30%),linear-gradient(160deg,#02141d,#06303a 55%,#02141d)!important}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.75;animation:floaty 7s ease-in-out infinite}
+.hero:before{width:190px;height:190px;inset-inline-start:-55px;top:110px;background:radial-gradient(circle,#00ffc8,transparent 68%)}
+.hero:after{width:230px;height:230px;inset-inline-end:-75px;bottom:35px;background:radial-gradient(circle,#ffbe00,transparent 68%);animation-delay:-3s}
+@keyframes floaty{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.08)}}
+.hero h1{animation:rise .9s ease both;text-shadow:0 12px 45px rgba(0,255,200,.25)}
+.hero-btn{transition:.25s;box-shadow:0 16px 38px rgba(0,0,0,.35)}
+.hero-btn:hover{transform:translateY(-4px) scale(1.02)}
+.stat{backdrop-filter:blur(12px);background:rgba(255,255,255,.08)!important;border:1px solid rgba(0,255,200,.35)!important;border-radius:24px!important;transition:.25s}
+.stat:hover{transform:translateY(-6px);border-color:gold!important}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:16px auto;max-width:620px;position:relative;z-index:2}
+.chips button{border:1px solid rgba(0,255,200,.45);background:rgba(255,255,255,.08);color:#eafffb;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
+.chips button:hover{transform:translateY(-3px);background:rgba(0,255,200,.22);border-color:gold}
 </style></head>
 <body>
 <div id="app"></div>
