@@ -1400,3 +1400,6 @@ try{const s=await(await fetch('/api/stats')).json();document.getElementById('rdS
 home=function(){origHome();enhance();};window.home=home;
 if(!location.hash||location.hash==='#/'||location.hash==='#')home();
 })();
+
+/* Fix homepage title contrast and live stats keys */
+(()=>{const s=document.createElement('style');s.textContent=".hero h1 .w{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}.hero h1 .g{color:#ffd94d!important;-webkit-text-fill-color:#ffd94d!important;background:none!important}.admin{text-align:center}.hero .box,.hero .box *{color:#eaf6ff}";document.head.appendChild(s);async function fix(){const el=document.getElementById('rdStats');if(!el)return;try{const x=await(await fetch('/api/stats')).json();const free=TOOLS.filter(t=>t.hasFree).length;el.innerHTML=[[x.tools,'أداة ذكية'],[CATS.length,'قسمًا'],[free,'أداة مجانية'],[x.uniqueVisitors,'زائر'],[x.visits,'زيارة'],[x.subscribers,'مشترك']].map(y=>`<div class="rd-card rd-stat"><b>${y[0]??'—'}</b><span>${y[1]}</span></div>`).join('');}catch(e){}}setTimeout(fix,1200);window.addEventListener('hashchange',()=>setTimeout(fix,1200));})();
