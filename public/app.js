@@ -1,3 +1,4 @@
+try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}
 const app=document.getElementById('app');
 let CATS=[],TOOLS=[],cat='all',query='',favOnly=false,compare=[];
 const visitorId=localStorage.getItem('vid')||(()=>{const v='v'+Math.random().toString(36).slice(2);localStorage.setItem('vid',v);return v})();
@@ -8,7 +9,7 @@ async function load(){const r=await fetch('/api/tools');const d=await r.json();C
  fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId})}).catch(()=>{});
  route();}
 function topbar(title){return `<div class="pagehead"><button class="homebtn" onclick="go('#/')" aria-label="الرئيسية">🏠</button><h2>${title}</h2><button class="homebtn" onclick="toggleTheme()" aria-label="الوضع الليلي">🌙</button></div>`}
-function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'':'dark'}
+function toggleTheme(){const h=document.documentElement;const next=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}document.querySelectorAll('.theme-pill,.homebtn').forEach(b=>{if(b.textContent.includes('🌙')||b.textContent.includes('☀️'))b.textContent=next==='light'?'نهاري ☀️':'ليلي 🌙'});}
 function go(h){location.hash=h}
 function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  app.innerHTML=`<header class="hero">
