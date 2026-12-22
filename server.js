@@ -81,7 +81,21 @@ async function api(req, res, url) {
         `insert into public.tools (category,name,company,description,pricing,arabic,has_free,strong_arabic,url)
          values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
         [clean(b.category, 40), clean(b.name, 120), clean(b.company, 120), clean(b.description), clean(b.pricing, 300), clean(b.arabic, 300), !!b.hasFree, !!b.strongArabic, clean(b.url, 500)]);
-      return sendJson(res, 201, { id: rows[0].id });
+      try { if (process.env.RESEND_API_KEY) { const { rows: subs } = await pool.query('select email from public.subscribers order by created_at'); const from = process.env.MAIL_FROM || 'onboarding@resend.dev'; const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); const toolName = esc(clean(b.name, 120)); const subject = '🚀 جديد موقع عبدالله مصلح!'; const html = `<div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.9;color:#222"><p>يسرّنا الإعلان عن إضافة أداة جديدة إلى موقع عبدالله مصلح 🎉</p><p><strong>${toolName}</strong></p><p>نعمل باستمرار على تطوير الموقع وإضافة أدوات ذكية ومميزة لتقديم تجربة أفضل لكم، وتسهيل الوصول إلى أحدث التقنيات والخدمات في عالم الذكاء الاصطناعي.</p><p>✨ أداة جديدة، تجربة أفضل، وإمكانيات أكبر!</p><p>ندعوكم لزيارة الموقع وتجربة الأداة الجديدة، وننتظر آراءكم واقتراحاتكم لتطوير المزيد.</p><p><a href="https://abdullahmuslehai.onrender.com/#/tools">https://abdullahmuslehai.onrender.com/#/tools</a></p><p>شكرًا لثقتكم ودعمكم المستمر ❤️</p><p>عبدالله مصلح | التقنية والذكاء الاصطناعي نحو مستقبل أفضل.</p></div>`; const text = `يسرّنا الإعلان عن إضافة أداة جديدة إلى موقع عبدالله مصلح 🎉
+
+${clean(b.name, 120)}
+
+نعمل باستمرار على تطوير الموقع وإضافة أدوات ذكية ومميزة لتقديم تجربة أفضل لكم، وتسهيل الوصول إلى أحدث التقنيات والخدمات في عالم الذكاء الاصطناعي.
+
+✨ أداة جديدة، تجربة أفضل، وإمكانيات أكبر!
+
+ندعوكم لزيارة الموقع وتجربة الأداة الجديدة، وننتظر آراءكم واقتراحاتكم لتطوير المزيد.
+
+https://abdullahmuslehai.onrender.com/#/tools
+
+شكرًا لثقتكم ودعمكم المستمر ❤️
+
+عبدالله مصلح | التقنية والذكاء الاصطناعي نحو مستقبل أفضل.`; for (let i = 0; i < subs.length; i += 50) { const batch = subs.slice(i, i + 50).map(s => s.email).filter(Boolean); if (!batch.length) continue; const r = await fetch('https://api.resend.com/emails/batch', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(batch.map(email => ({ from, to: [email], subject, html, text }))) }); if (!r.ok) console.error('Resend notify failed', r.status, await r.text().catch(() => '')); } } } catch (e) { console.error('Subscriber notification failed', e); } return sendJson(res, 201, { id: rows[0].id });
     }
     if (p === '/api/comments' && req.method === 'GET') {
       if (!pool) return sendJson(res, 200, { comments: [] });
