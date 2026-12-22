@@ -192,7 +192,7 @@ https://abdullahmuslehai.onrender.com/#/tools
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
+  if (url.pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); } if (url.pathname === '/robots.txt') { res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end(['User-agent: *', 'Allow: /', 'Sitemap: https://abdullahmuslehai.onrender.com/sitemap.xml', ''].join(String.fromCharCode(10))); } if (url.pathname === '/sitemap.xml') { const base = 'https://abdullahmuslehai.onrender.com/'; const sections = ['', '#/index', '#/stats', '#/tools', '#/news', '#/english', '#/dictionary', '#/languages', '#/it', '#/ai', '#/cs', '#/programming', '#/about-programming', '#/digital', '#/cyber', '#/modern', '#/github']; return (async () => { let ids = (seed.tools || []).map((t) => t.id); try { if (pool) { const { rows } = await pool.query('select id from public.tools order by id'); if (rows.length) ids = rows.map((r) => r.id); } } catch (e) {} const urls = sections.concat(ids.map((id) => '#/tool/' + id)).map((h) => '<url><loc>' + base + h + '</loc></url>').join(''); res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' }); res.end('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + '</urlset>'); })(); }
   if (url.pathname.startsWith('/api/')) return api(req, res, url);
   let file = url.pathname === '/' ? '/index.html' : url.pathname;
   const full = path.join(__dirname, 'public', path.normalize(file));
