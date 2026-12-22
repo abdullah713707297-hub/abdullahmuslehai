@@ -22,7 +22,7 @@ function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  <button class="hero-btn goldline" onclick="go('#/programming')">💻 ما هي البرمجة؟ ←</button>
  <div class="hero-cap">اضغط الزر وافتح صفحة تشرح لك البرمجة وأدواتها من الصفر</div>
  <button class="hero-btn teal" onclick="go('#/index')">الدخول إلى الموقع ←</button>
- <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div><div class="chips"><button onclick="go('#/tools')">🤖 الأدوات</button><button onclick="go('#/news')">📰 الأخبار</button><button onclick="go('#/english')">🇬🇧 الإنجليزية</button><button onclick="go('#/cyber')">🛡️ الأمن السيبراني</button><button onclick="go('#/languages')">💻 البرمجة</button></div>
+ <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div><div class="chips"><button onclick="go('#/tools')">🤖 الأدوات</button><button onclick="go('#/news')">📰 الأخبار</button><button onclick="go('#/english')">🇬🇧 الإنجليزية</button><button onclick="go('#/cyber')">🛡️ الأمن السيبراني</button><button onclick="go('#/languages')">💻 البرمجة</button><button onclick="go('#/it')">🌐 تقنية المعلومات IT</button></div>
  <div class="stats"><div class="stat"><b>${TOOLS.length}</b><span>أداة ذكاء اصطناعي</span></div><div class="stat"><b>${CATS.length}</b><span>فئة مصنفة</span></div><div class="stat"><b>${free}</b><span>فيها نسخة مجانية</span></div></div>
  <div class="credit">إعداد وإدارة: عبدالله مصلح</div></header>`;window.scrollTo(0,0);startTyping()}
 let typeTimer=null;
@@ -33,6 +33,7 @@ const SECTIONS=[
  ['#/english','🇬🇧 اللغة الإنجليزية','من الصفر تماماً كطالب أول ابتدائي: الحروف كباراً وصغاراً والأصوات والمفردات والألعاب، كل قسم في صفحته، ومسار سنة كاملة إلى B2.'],
  ['#/dictionary','📖 قاموس المصطلحات التقنية','مصطلحات عربي إنجليزي مع النطق والشرح والبحث'],
  ['#/languages','💻 تعلّم البرمجة','18 لغة: شرح كل لغة وعملها ومؤسسها وسنة ظهورها ومثال كود'],
+ ['#/it','💻 تقنية المعلومات IT','تخصص تقنية المعلومات من الألف إلى الياء: فروعه ومهاراته ووظائفه وخارطة تعلمه.'],
  ['#/ai','🧠 تعلّم الذكاء الاصطناعي','ما هو الذكاء الاصطناعي وكيف يتعلم، وفروعه، وخارطة طريق عملية تبدأ بها من الصفر.'],
  ['#/cs','🖥️ علوم الحاسوب','العلم الذي يقف خلف كل برنامج: الخوارزميات وهياكل البيانات والأمن وغيرها.'],
  ['#/programming','❓ ما هي البرمجة؟','ما هي البرمجة وكيف نشأت وما هي أدواتها'],
@@ -150,6 +151,7 @@ function route(){const h=location.hash||'#/';const mb=document.getElementById('m
  else if(h==='#/languages')languagesPage();
  else if(h==='#/programming')programmingPage();
  else if(h==='#/digital')digitalPage();
+ else if(h==='#/it')itPage();
  else if(h==='#/ai')aiPage();
  else if(h==='#/cs')csPage();
  else if(h==='#/news')newsPage();
@@ -1029,6 +1031,21 @@ function aiPage(){
   page("تعلّم الذكاء الاصطناعي",html);startAiTyping();
 }
 function startAiTyping(){var el=document.getElementById("aiType");if(!el)return;var qs=["ما هو الذكاء الاصطناعي؟ 🤖","برامج تتعلم من البيانات…","تفهم وتكتب وتصمم وتبرمج ✨","وكيف يتعلم الإنسان الآلة؟","ابدأ من الصفر مرحلة مرحلة 🚀"];var qi=0,ci=0,del=false;clearInterval(window._aiTimer);window._aiTimer=setInterval(function(){if(!document.body.contains(el)){clearInterval(window._aiTimer);return;}var q=qs[qi];ci+=del?-1:1;el.textContent=q.slice(0,ci)+"▌";if(!del&&ci>=q.length){del=true;ci=q.length+14;}else if(del&&ci<=0){del=false;qi=(qi+1)%qs.length;ci=0;}},90);}
+
+
+function itPage(){
+ var fields=[["💻 البرمجة وتطوير البرمجيات","بناء المواقع والتطبيقات والأنظمة بلغات مثل Python وJavaScript وJava."],["🌐 الشبكات","ربط الأجهزة والإنترنت والسيرفرات، وفهم IP وDNS والراوترات."],["🛡️ الأمن السيبراني","حماية الحسابات والبيانات والشبكات من الاختراق والفيروسات."],["🗄️ قواعد البيانات","حفظ البيانات وتنظيمها واسترجاعها بـSQL وMySQL وPostgreSQL."],["☁️ الحوسبة السحابية","تشغيل المواقع والخدمات على AWS وGoogle Cloud وAzure بدل جهاز واحد."],["🤖 الذكاء الاصطناعي والبيانات","تحليل البيانات وبناء نماذج تتعلم وتتنبأ وتولّد المحتوى."],["🖥️ الدعم الفني والأنظمة","إصلاح الأجهزة وتثبيت الأنظمة ومساعدة المستخدمين وحل المشاكل."],["🎨 تصميم تجربة المستخدم UX/UI","تصميم شكل التطبيقات وسهولة استخدامها قبل برمجتها."]];
+ var roadmap=["أساسيات الكمبيوتر والإنترنت وكيف يعمل الويب","لغة برمجة أولى: Python أو JavaScript","HTML وCSS وبناء أول موقع","قواعد البيانات وSQL","الشبكات وأساسيات الأمن السيبراني","Git وGitHub وحفظ المشاريع","مشروع كامل تنشره على الإنترنت","اختر تخصصك: برمجة أو شبكات أو أمن أو بيانات أو سحابة"];
+ var jobs=["مبرمج مواقع وتطبيقات","مهندس شبكات","مختص أمن سيبراني","محلل بيانات","مدير قواعد بيانات","مهندس سحابة","دعم فني IT","مصمم UX/UI"];
+ var html='<style>.modern{border-radius:28px;padding:22px;background:linear-gradient(135deg,rgba(0,255,200,.16),rgba(0,140,255,.12),rgba(255,200,0,.10));border:1px solid rgba(0,255,200,.45);box-shadow:0 18px 45px rgba(0,0,0,.35)}.modern-card{border-radius:26px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(0,255,200,.35);transition:.25s}.modern-card:hover{transform:translateY(-5px);border-color:gold}</style>'
+ +'<div class="modern"><img src="/logo.webp" alt="تقنية المعلومات" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid gold;display:block;margin:auto"><div style="text-align:center">🌐 تخصص تقنية المعلومات IT</div><div id="itType" style="min-height:76px;font-size:24px;font-weight:900;line-height:1.9;text-align:center"></div><p class="muted" style="text-align:center">IT = Information Technology = تقنية المعلومات: كل ما يتعلق بالكمبيوتر والبرمجة والشبكات والبيانات والإنترنت.</p></div>'
+ +'<h3>فروع التخصص من الألف إلى الياء</h3><div class="grid">'+fields.map(function(f){return '<div class="modern-card"><h4>'+f[0]+'</h4><p>'+f[1]+'</p></div>'}).join('')+'</div>'
+ +'<div class="modern" style="margin-top:16px"><h3>خارطة تعلم IT خطوة خطوة</h3><ol>'+roadmap.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ol></div>'
+ +'<h3>وظائف تقنية المعلومات</h3><div class="grid">'+jobs.map(function(j){return '<div class="modern-card"><h4>💼 '+j+'</h4></div>'}).join('')+'</div>'
+ +'<div class="modern" style="margin-top:16px"><h3>كيف تبدأ؟</h3><p>ابدأ بساعة يومياً: أساسيات، ثم لغة برمجة، ثم مشروع صغير. لا تتعلم كل الفروع دفعة واحدة؛ جرّب، ثم اختر فرعاً واحداً وتعمق فيه، ووثّق مشاريعك على GitHub.</p><button class="btn" onclick="go(\'#/languages\')">ابدأ تعلّم البرمجة ←</button> <button class="btn" onclick="go(\'#/cyber\')">الأمن السيبراني ←</button></div>';
+ page('تقنية المعلومات IT',html);startItTyping();
+}
+function startItTyping(){var el=document.getElementById('itType');if(!el)return;var qs=['ما هو تخصص IT؟ 💻','تقنية المعلومات من الألف إلى الياء 🌐','برمجة وشبكات وأمن وبيانات ✨','اختر فرعك وابدأ رحلتك 🚀'];var qi=0,ci=0,del=false;clearInterval(window._itTimer);window._itTimer=setInterval(function(){if(!document.body.contains(el)){clearInterval(window._itTimer);return;}var q=qs[qi];ci+=del?-1:1;el.textContent=q.slice(0,ci)+'▌';if(!del&&ci>=q.length){del=true;ci=q.length+14;}else if(del&&ci<=0){del=false;qi=(qi+1)%qs.length;ci=0;}},90);}
 
 /* ================= علوم الحاسوب ================= */
 function csPage(){
