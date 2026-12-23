@@ -44,7 +44,7 @@ function card(p,i){const[ar,en,dom,site,vid,series,str,price,best]=p;return `<di
 function guide(t,items){return `<div class="box" style="text-align:right"><h3>${t}</h3><ul style="line-height:2;padding-inline-start:22px">${items.map(i=>'<li>'+i+'</li>').join('')}</ul></div>`}
 window.phonesPage=function(){page('📱 الهواتف المحمولة | Mobile Phones',`
 <div id="phonesPage" dir="rtl">
-<div class="box" style="text-align:right;border:2px solid #d4af37"><h2>🎬 فيديو مميز — يشتغل تلقائيًا بصمت</h2>
+<div class="box" style="text-align:right;border:2px solid #d4af37;border-radius:24px"><h2>🎬 فيديو مميز — يشتغل تلقائيًا بصمت</h2>
 <div style="position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000;max-width:900px;margin:0 auto">
 <div id="featuredVid" data-vid="TNhX1uR2vO8" style="position:absolute;inset:0"></div>
 <button type="button" id="featuredSound" class="btn" style="position:absolute;bottom:12px;inset-inline-start:12px;z-index:2">🔊 اضغط للصوت</button></div>
@@ -67,7 +67,7 @@ ${guide('✅ قارن بذكاء',['قارن <b>نفس الفئة السعرية
 ${guide('📖 مصطلحات مهمة ببساطة',['<b>المعالج SoC:</b> عقل الهاتف. <b>RAM:</b> تعدد المهام (8GB جيدة، 12GB مريحة). <b>التخزين:</b> 128GB حد أدنى.','<b>AMOLED/OLED:</b> تباين ممتاز. <b>Hz:</b> نعومة الشاشة. <b>mAh:</b> سعة البطارية. <b>W:</b> سرعة الشحن.','<b>OIS:</b> تثبيت بصري. <b>IP68:</b> مقاومة ماء وغبار. <b>eSIM:</b> شريحة إلكترونية. <b>5G:</b> تأكد من ترددات مشغّلك.'])}
 </div>
 <div class="box" style="text-align:right;margin-top:18px"><h3>🎬 عن الفيديوهات والصور</h3><p>الفيديو المميز في الأعلى يشتغل تلقائيًا بصمت ويتكرر، والصوت عند الضغط فقط. فيديوهات الشركات تُشغَّل داخل الصفحة عند الضغط عليها، وهي من القنوات الرسمية على يوتيوب.</p></div>
-<div id="specModal" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:0">
+<div id="specModal" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;padding:0">
 <div role="dialog" aria-modal="true" aria-labelledby="specTitle" style="background:var(--card,#141c26);color:inherit;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;text-align:right">
 <button type="button" id="specClose" class="btn" style="float:left">✖ إغلاق</button>
 <div id="specBody"></div></div></div>
