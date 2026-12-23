@@ -361,5 +361,61 @@ new MutationObserver(markLogo).observe(document.body,{childList:true,subtree:tru
 markLogo();
 })();
 </script>
+</script>
+  <style>
+#aboutOwner{background:rgba(1,10,16,.84);backdrop-filter:blur(6px);padding:12px;box-sizing:border-box}
+#aboutOwner .about-card{background:linear-gradient(165deg,#06202b,#04141f 58%,#03202a);color:#eef7fa;border:1.5px solid #f5b544;border-radius:28px;max-width:min(460px,calc(100vw - 24px));max-height:94svh;overflow:auto;padding:26px 18px 22px;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 4px rgba(45,212,191,.13);text-align:center;scrollbar-width:thin}
+#aboutOwner .about-photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 30%;border:3px solid #f5b544;box-shadow:0 0 0 5px rgba(45,212,191,.2),0 12px 30px rgba(0,0,0,.5);animation:none}
+#aboutOwner .about-name{font-size:30px;line-height:1.4;margin:14px 0 2px;color:#fff;background:none;-webkit-text-fill-color:#fff;animation:none}
+#aboutOwner .about-place{color:#99f6e4;font-weight:700;margin:2px 0;font-size:17px}
+#aboutOwner .about-role{display:inline-block;color:#f5c86b;border:1px solid rgba(245,181,68,.55);background:rgba(245,181,68,.08);border-radius:999px;padding:5px 18px;font-weight:800;margin:8px 0 2px}
+#aboutOwner .about-short{color:#c7dde6;line-height:1.9;margin:8px 4px 16px;font-size:16px}
+#aboutOwner .about-grid{display:grid;gap:12px;text-align:right}
+#aboutOwner .about-item{background:linear-gradient(160deg,#0a3a42,#07303c);border:1px solid rgba(245,181,68,.48);border-radius:20px;padding:16px 18px;box-shadow:inset 0 1px 0 rgba(45,212,191,.2)}
+#aboutOwner .about-item h3{margin:0 0 8px;font-size:20px;color:#f5c86b;background:none;-webkit-text-fill-color:#f5c86b;animation:none}
+#aboutOwner .about-item p{margin:0;color:#e6f4f6;line-height:1.95;font-size:16px;text-align:right}
+#aboutOwner .about-item ul{list-style:none;margin:6px 0 0;padding:0}
+#aboutOwner .about-item li{line-height:1.95;color:#e6f4f6;font-size:16px}
+#aboutOwner .about-motto{border-top:2px solid #f5b544;color:#f5c86b;font-size:21px;font-weight:900;margin:18px 4px 4px;padding-top:14px;text-align:center}
+#aboutOwner .about-links{margin-top:14px;gap:10px}
+#aboutOwner .about-links a{flex:1 1 0;justify-content:center;min-height:48px;border-radius:14px;font-weight:800;color:#fff;border:1px solid rgba(245,181,68,.45)}
+#aboutOwner .about-links a.yt{background:#c81e1e}
+#aboutOwner .about-links a.fb{background:#1877f2}
+#aboutOwner .about-links a.wa{background:#128c4a}
+#aboutOwner .about-close{background:#07303c;color:#f5c86b;border:1px solid rgba(245,181,68,.6);z-index:2}
+.about-nav-link{display:inline-flex;align-items:center;white-space:nowrap;color:#f5c86b!important;background:rgba(7,48,60,.85);border:1px solid rgba(245,181,68,.6);border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;text-decoration:none;line-height:1.4}
+.about-nav-link:hover{background:#0a3a42}
+footer .about-foot-link{display:inline-block;margin:16px 0 4px;color:#f5c86b;font-weight:800;text-decoration:none;border:1px solid rgba(245,181,68,.55);border-radius:999px;padding:8px 20px;background:rgba(7,48,60,.6)}
+@media(max-width:640px){#aboutOwner .about-card{padding:22px 14px 18px;border-radius:24px}#aboutOwner .about-photo{width:96px;height:96px}#aboutOwner .about-name{font-size:26px}#aboutOwner .about-item{padding:14px 16px;border-radius:18px}#aboutOwner .about-item p,#aboutOwner .about-item li{font-size:15.5px}#aboutOwner .about-links a{padding:10px 6px;font-size:15px}.about-nav-link{font-size:13px;padding:7px 9px}}
+</style>
+<script>
+(function(){
+var m=document.getElementById('aboutOwner');if(!m||m.dataset.v2)return;m.dataset.v2='1';
+var c=m.querySelector('.about-card');
+c.innerHTML='<button type="button" class="about-close" aria-label="إغلاق">×</button>'
++'<img class="about-photo" src="/favicon.jpg" alt="صورة عبدالله مصلح">'
++'<h2 id="aboutOwnerTitle" class="about-name">عبدالله مصلح</h2>'
++'<p class="about-place">📍 من صنعاء، اليمن 🇾🇪</p>'
++'<span class="about-role">صانع محتوى تقني</span>'
++'<p class="about-short">مهتم بأدوات الذكاء الاصطناعي والتطوير والتكنولوجيا.</p>'
++'<div class="about-grid">'
++'<section class="about-item"><h3>🎓 التعليم واللغة</h3><p>التعليم: ثانوي.<br>الإنجليزية: جيدة جدًا، وهي اللي فتحت لي باب أتعلم من مصادر العالم كلها.</p></section>'
++'<section class="about-item"><h3>🌱 قصتي</h3><p>بدأت من الصفر، بدون شهادات جامعية ولا إمكانيات كبيرة، بس بإصرار وفضول.</p></section>'
++'<section class="about-item"><h3>🎯 هدف الموقع</h3><p>وجهة عربية تجمع في مكان واحد:</p><ul><li>✅ أدوات ذكاء اصطناعي تسهّل شغلك</li><li>✅ تعليم برمجة وإنجليزية وأمن سيبراني من الصفر</li><li>✅ أحدث الجوالات واللابتوبات بالمواصفات والفيديوهات</li></ul></section>'
++'<section class="about-item"><h3>🌹 رسالتي</h3><p>أشارك المعرفة بأسلوب سهل يفهمه الكل، عشان أي واحد يقدر يبدأ، حتى لو ما عنده غير جواله وإصراره.</p></section>'
++'</div>'
++'<p class="about-motto">إذا أنا قدرت، أنت تقدر 👊</p>'
++'<div class="about-links"><a class="yt" href="https://www.youtube.com/@MathaLawB" target="_blank" rel="noopener">▶ يوتيوب</a><a class="fb" href="https://facebook.com/abdullahmusloh" target="_blank" rel="noopener">فيسبوك</a><a class="wa" href="https://wa.me/966535264774" target="_blank" rel="noopener">واتساب</a></div>';
+function openAbout(e){if(e)e.preventDefault();m.classList.add('open');document.body.style.overflow='hidden';var b=m.querySelector('.about-close');if(b)b.focus();}
+function closeAbout(){m.classList.remove('open');document.body.style.overflow='';if(location.hash==='#about')history.replaceState(null,'',location.pathname+location.search);}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#about"]');if(a){openAbout(e);return;}if(e.target===m||(e.target.closest&&e.target.closest('.about-close')))closeAbout();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAbout();});
+function addLinks(){document.querySelectorAll('.hero-top,.pagehead').forEach(function(h){if(h.querySelector('.about-nav-link'))return;var a=document.createElement('a');a.href='#about';a.className='about-nav-link';a.textContent='👤 من أنا';var t=h.querySelector('.theme-pill,.lang-switcher');if(t)h.insertBefore(a,t);else h.appendChild(a);});var f=document.querySelector('footer');if(f&&!f.querySelector('.about-foot-link')){var a=document.createElement('a');a.href='#about';a.className='about-foot-link';a.textContent='👤 من أنا';var mu=f.querySelector('.muted');if(mu)f.insertBefore(a,mu);else f.appendChild(a);}}
+new MutationObserver(addLinks).observe(document.body,{childList:true,subtree:true});
+addLinks();
+window.addEventListener('hashchange',function(){if(location.hash==='#about')openAbout();});
+if(location.hash==='#about')openAbout();
+})();
+</script>
 </body>
 </html>
