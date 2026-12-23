@@ -101,6 +101,6 @@ function inject(){const h=location.hash;
   a.innerHTML='<img src="https://i.ytimg.com/vi/TNhX1uR2vO8/hqdefault.jpg" alt="الهواتف المحمولة — صورة من فيديو ترويجي رسمي" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px"><h3>📱 الهواتف المحمولة</h3><p>Apple وSamsung وXiaomi وكل الشركات الكبرى: أحدث الطرازات ومواصفاتها الكاملة وفيديو مميز يشتغل بالصوت ودليل شراء.</p><span class="btn">افتح قسم الهواتف ▶</span>';
   if(grid&&h==='#/index')grid.prepend(a);else{const hd=[...document.querySelectorAll('h2')].find(x=>x.textContent.includes('قسم الأدوات'));if(hd){a.style.maxWidth='760px';a.style.margin='18px auto';hd.before(a)}else if(grid)grid.prepend(a)}
   if(h===''||h==='#/'){const idx=[...document.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').includes('#/index'));
-   if(idx&&!document.getElementById('phonesHero')){const b=document.createElement('button');b.id='phonesHero';b.className='hero-btn';b.textContent='📱 قسم الهواتف المحمولة — كل الشركات والفيديوهات الرسمية';b.onclick=()=>{location.hash='#/phones'};idx.after(b)}}}}
+   }}}
 setInterval(inject,600);inject();
 })();
