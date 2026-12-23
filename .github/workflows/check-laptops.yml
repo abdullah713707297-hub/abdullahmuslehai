@@ -1,0 +1,8 @@
+name: check-laptops
+on: [push, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check public/laptops.js && node --check public/phones.js && echo SYNTAX_OK
