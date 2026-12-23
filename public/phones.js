@@ -44,11 +44,11 @@ function card(p,i){const[ar,en,dom,site,vid,series,str,price,best]=p;return `<di
 function guide(t,items){return `<div class="box" style="text-align:right"><h3>${t}</h3><ul style="line-height:2;padding-inline-start:22px">${items.map(i=>'<li>'+i+'</li>').join('')}</ul></div>`}
 window.phonesPage=function(){page('📱 الهواتف المحمولة | Mobile Phones',`
 <div id="phonesPage" dir="rtl">
-<div class="box" style="text-align:right;border:2px solid #d4af37;border-radius:24px"><h2>🎬 فيديو مميز — يشتغل تلقائيًا بصمت</h2>
+<div class="box" style="text-align:right;border:2px solid #d4af37;border-radius:24px"><h2>🎬 فيديو مميز — يشتغل تلقائيًا بالصوت</h2>
 <div style="position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000;max-width:900px;margin:0 auto">
 <div id="featuredVid" data-vid="TNhX1uR2vO8" style="position:absolute;inset:0"></div>
 <button type="button" id="featuredSound" class="btn" style="position:absolute;bottom:12px;inset-inline-start:12px;z-index:2">🔊 اضغط للصوت</button></div>
-<p><small>يبدأ الفيديو صامتًا (muted) وبدون صوت حتى تضغط زر الصوت. إذا فعّلت تقليل الحركة أو توفير البيانات في جهازك، تظهر صورة مصغّرة بدل التشغيل التلقائي توفيرًا لبياناتك.</small></p></div>
+<p><small>يبدأ الفيديو تلقائيًا بالصوت؛ إذا حظر المتصفح الصوت فسيعمل تلقائيًا عند أول لمس أو نقرة في أي مكان بالصفحة. إذا فعّلت تقليل الحركة أو توفير البيانات في جهازك، تظهر صورة مصغّرة بدل التشغيل التلقائي توفيرًا لبياناتك.</small></p></div>
 <div class="box" style="text-align:right;margin-top:18px"><h2>📱 دليل الهواتف المحمولة الشامل</h2>
 <p>كل الشركات الكبرى في مكان واحد: السلاسل، نقاط القوة، <b>أحدث الطرازات الرئيسية حتى ديسمبر 2026</b> (اضغط اسم أي طراز لعرض مواصفاته الكاملة)، نطاق السعر التقريبي، ولمن يناسب كل هاتف — مع <b>فيديو ترويجي رسمي</b> لكل شركة ورابط الموقع الرسمي.</p>
 <p>⚠️ المواصفات والأسعار <b>عامة وتقريبية</b>؛ تختلف حسب البلد والنسخة والضرائب والعروض. تحقق دائمًا من المواصفات والسعر والضمان عند البائع أو الموقع الرسمي قبل الشراء.</p>
@@ -66,21 +66,21 @@ ${guide('🔋 للبطارية والشحن',['بطارية 5000mAh فأكثر �
 ${guide('✅ قارن بذكاء',['قارن <b>نفس الفئة السعرية</b> ونفس التخزين والرام.','سنوات <b>التحديثات</b> تصنع فرقًا كبيرًا في عمر الهاتف.','تحقق من <b>الضمان المحلي</b> وقطع الغيار، وانتبه للفروق الإقليمية في المعالج والكاميرات.'])}
 ${guide('📖 مصطلحات مهمة ببساطة',['<b>المعالج SoC:</b> عقل الهاتف. <b>RAM:</b> تعدد المهام (8GB جيدة، 12GB مريحة). <b>التخزين:</b> 128GB حد أدنى.','<b>AMOLED/OLED:</b> تباين ممتاز. <b>Hz:</b> نعومة الشاشة. <b>mAh:</b> سعة البطارية. <b>W:</b> سرعة الشحن.','<b>OIS:</b> تثبيت بصري. <b>IP68:</b> مقاومة ماء وغبار. <b>eSIM:</b> شريحة إلكترونية. <b>5G:</b> تأكد من ترددات مشغّلك.'])}
 </div>
-<div class="box" style="text-align:right;margin-top:18px"><h3>🎬 عن الفيديوهات والصور</h3><p>الفيديو المميز في الأعلى يشتغل تلقائيًا بصمت ويتكرر، والصوت عند الضغط فقط. فيديوهات الشركات تُشغَّل داخل الصفحة عند الضغط عليها، وهي من القنوات الرسمية على يوتيوب.</p></div>
+<div class="box" style="text-align:right;margin-top:18px"><h3>🎬 عن الفيديوهات والصور</h3><p>الفيديو المميز في الأعلى يشتغل تلقائيًا بالصوت ويتكرر، والصوت عند الضغط فقط. فيديوهات الشركات تُشغَّل داخل الصفحة عند الضغط عليها، وهي من القنوات الرسمية على يوتيوب.</p></div>
 <div id="specModal" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;padding:0">
 <div role="dialog" aria-modal="true" aria-labelledby="specTitle" style="background:var(--card,#141c26);color:inherit;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;text-align:right">
 <button type="button" id="specClose" class="btn" style="float:left">✖ إغلاق</button>
 <div id="specBody"></div></div></div>
 </div>`);
- const yt=(id,sound)=>'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+(sound?0:1)+'&loop=1&playlist='+id+'&playsinline=1&rel=0&controls=1';
+ const yt=(id,sound)=>'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+(sound?0:1)+'&loop=1&playlist='+id+'&playsinline=1&enablejsapi=1&rel=0&controls=1';
  const frame=(id,sound)=>'<iframe src="'+yt(id,sound)+'" title="فيديو ترويجي رسمي" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen playsinline style="width:100%;height:100%;border:0;display:block"></iframe>';
  const fv=document.getElementById('featuredVid'),fs=document.getElementById('featuredSound');
  const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  const saver=!!(navigator.connection&&navigator.connection.saveData);
  if(fv){const id=fv.dataset.vid;
   if(calm||saver){fv.innerHTML='<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="صورة الفيديو الترويجي المميز" style="width:100%;height:100%;object-fit:cover;display:block">';if(fs)fs.textContent='▶ تشغيل الفيديو';}
-  else fv.innerHTML=frame(id,false);
-  if(fs)fs.addEventListener('click',()=>{fv.innerHTML=frame(id,true);fs.textContent='🔊 الصوت يعمل الآن';});}
+  else fv.innerHTML=frame(id,true);
+  let soundOn=false,unlocked=false;const showBtn=()=>{if(fs&&!soundOn&&!unlocked){fs.textContent=(calm||saver)?'▶️ تشغيل بالصوت':'🔊 الصوت';fs.style.cssText='position:absolute;bottom:10px;inset-inline-start:10px;z-index:2;font-size:13px;padding:6px 10px;border-radius:999px';}};const hideBtn=()=>{if(fs)fs.style.display='none';};hideBtn();const arm=()=>{const f=fv.querySelector('iframe');if(f)f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'featuredVid'}),'*');f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),'*');}catch(_){}});};arm();window.addEventListener('message',e=>{try{const d=typeof e.data==='string'?JSON.parse(e.data):e.data,info=d&&d.info;if(info&&info.playerState===1){if(info.muted===false){soundOn=true;hideBtn();}else if(info.muted===true)showBtn();}}catch(_){}});const unlock=()=>{if(soundOn||unlocked)return;unlocked=true;fv.innerHTML=frame(id,true);hideBtn();arm();};if(calm||saver)showBtn();else{setTimeout(showBtn,3500);['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{once:true,capture:true}));}if(fs)fs.addEventListener('click',unlock);}
  document.querySelectorAll('.phone-vid').forEach(v=>{const play=()=>{v.innerHTML=frame(v.dataset.vid,true)};v.addEventListener('click',play);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}})});
  const modal=document.getElementById('specModal'),body=document.getElementById('specBody');
  const close=()=>{modal.hidden=true;modal.style.display='none';document.body.style.overflow=''};
