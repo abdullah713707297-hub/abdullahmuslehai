@@ -9,11 +9,11 @@ async function load(){const r=await fetch('/api/tools');const d=await r.json();C
  fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId})}).catch(()=>{});
  route();}
 function topbar(title){return `<div class="pagehead"><button class="homebtn" onclick="go('#/')" aria-label="الرئيسية">🏠</button><h2>${title}</h2><button class="homebtn" onclick="toggleTheme()" aria-label="الوضع الليلي">🌙</button></div>`}
-function toggleTheme(){const h=document.documentElement;const next=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}document.querySelectorAll('.theme-pill,.homebtn').forEach(b=>{if(b.textContent.includes('🌙')||b.textContent.includes('☀️'))b.textContent=next==='light'?'نهاري ☀️':'ليلي 🌙'});}
+function toggleTheme(){const h=document.documentElement;const next=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}document.querySelectorAll('.theme-pill,.homebtn').forEach(b=>{if(b.textContent.includes('🌙')||b.textContent.includes('☀️'))b.textContent=next==='light'?'☀️':'🌙'});}
 function go(h){location.hash=h}
 function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  app.innerHTML=`<header class="hero"><style>.modern-card{border-radius:26px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(0,255,200,.35);transition:.25s;text-align:center}.modern-card:hover{border-color:gold;box-shadow:0 0 0 1px rgba(245,197,66,.35),0 14px 35px rgba(0,0,0,.30)}</style>
- <div class="hero-top"><img src="/logo.webp" alt="الذكاء الاصطناعي" onclick="go('#/ai')" style="width:56px;height:56px;border-radius:50%;object-fit:cover;cursor:pointer;border:2px solid gold"><div class="hero-brand"><b>الذكاء الاصطناعي</b><span>تحت إدارة عبدالله مصلح</span></div><button class="theme-pill" onclick="toggleTheme()">ليلي 🌙</button></div>
+ <div class="hero-top"><img src="/logo.webp" alt="الذكاء الاصطناعي" onclick="go('#/ai')" style="width:56px;height:56px;border-radius:50%;object-fit:cover;cursor:pointer;border:2px solid gold"><div class="hero-brand"><b>الذكاء الاصطناعي</b><span>تحت إدارة عبدالله مصلح</span></div><button class="theme-pill" onclick="toggleTheme()" aria-label="المظهر الليلي / النهاري" title="المظهر الليلي / النهاري">🌙</button></div>
  <div class="hero-badge">✨ موقعك العربي لعالم التقنية والذكاء الاصطناعي</div>
  <h1><span class="w">الذكاء</span><span class="g">الاصطناعي</span></h1>
  <div dir="ltr" style="font-size:20px;font-weight:800;letter-spacing:1px">Artificial Intelligence</div>
