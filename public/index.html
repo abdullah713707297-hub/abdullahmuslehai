@@ -303,7 +303,7 @@ document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.textCo
 
 </script>
   <style>
-.avatar img{cursor:pointer;border-radius:50%;object-fit:cover;object-position:center 30%}
+.hero-top>img{cursor:pointer;border-radius:50%;object-fit:cover;object-position:center 30%}
 #aboutOwner{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(0,0,0,.72)}
 #aboutOwner.open{display:flex}@keyframes aboutPop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}@keyframes aboutFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .about-card{position:relative;width:100%;max-width:420px;box-sizing:border-box;text-align:center;padding:28px 22px;border-radius:24px;background:linear-gradient(160deg,#07303d,#041c26);color:#eafffb;border:2px solid rgba(245,197,66,.65);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:aboutPop .45s ease both}
@@ -318,8 +318,8 @@ document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.textCo
 html,body{overflow-x:hidden}
 .hero{padding:16px 12px!important;max-width:100%;box-sizing:border-box}
 .hero-top{flex-wrap:wrap!important;gap:10px!important;max-width:100%;box-sizing:border-box;padding-inline-end:0}
-.avatar img{width:52px!important;height:52px!important;flex:0 0 52px;animation:none!important}
-.hero-top .avatar{width:52px;height:52px;flex:0 0 52px;overflow:hidden;border-radius:50%;cursor:pointer}.hero-brand{flex:1 1 calc(100% - 62px);min-width:0}
+.hero-top>img{width:52px!important;height:52px!important;flex:0 0 52px;animation:none!important}
+.hero-top>img{width:52px;height:52px;flex:0 0 52px;overflow:hidden;border-radius:50%;cursor:pointer}.hero-brand{flex:1 1 calc(100% - 62px);min-width:0}
 .hero-brand b{font-size:19px;line-height:1.35}
 .hero-brand span{font-size:12px;line-height:1.6;overflow-wrap:break-word}
 .hero-top .theme-pill{margin-inline-start:auto;min-height:44px;padding:8px 14px;animation:none}
@@ -348,15 +348,15 @@ var m=document.getElementById('aboutOwner');
 function openAbout(){m.classList.add('open');var b=m.querySelector('.about-close');if(b)b.focus();}
 function closeAbout(){m.classList.remove('open');}
 document.addEventListener('click',function(e){
-var logo=e.target.closest&&e.target.closest('.hero-logo,.avatar');
+var logo=e.target.closest&&e.target.closest('.hero-top>img');
 if(logo){e.preventDefault();e.stopPropagation();openAbout();return;}
 if(e.target===m||(e.target.closest&&e.target.closest('.about-close')))closeAbout();
 },true);
 document.addEventListener('keydown',function(e){
 if(e.key==='Escape')closeAbout();
-if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.avatar')){e.preventDefault();openAbout();}
+if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.hero-top>img')){e.preventDefault();openAbout();}
 });
-function markLogo(){document.querySelectorAll('.avatar img').forEach(function(l){l.setAttribute('role','button');l.setAttribute('tabindex','0');l.setAttribute('aria-label','عن عبدالله مصلح');l.removeAttribute('onclick');if(!l.src.endsWith('/favicon.jpg'))l.src='/favicon.jpg';l.alt='صورة عبدالله مصلح';});}
+function markLogo(){document.querySelectorAll('.hero-top>img').forEach(function(l){l.setAttribute('role','button');l.setAttribute('tabindex','0');l.setAttribute('aria-label','عن عبدالله مصلح');l.removeAttribute('onclick');if(!l.src.endsWith('/favicon.jpg'))l.src='/favicon.jpg';l.alt='صورة عبدالله مصلح';});}
 new MutationObserver(markLogo).observe(document.body,{childList:true,subtree:true});
 markLogo();
 })();
