@@ -72,7 +72,7 @@ ${guide('📖 مصطلحات مهمة ببساطة',['<b>المعالج SoC:</b>
 <button type="button" id="specClose" class="btn" style="float:left">✖ إغلاق</button>
 <div id="specBody"></div></div></div>
 </div>`);
- const yt=(id,sound)=>'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+(sound?0:1)+'&loop=1&playlist='+id+'&playsinline=1&enablejsapi=1&rel=0&controls=1';
+ const yt=(id,sound)=>'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+(sound?0:1)+'&loop=1&playlist='+id+'&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&rel=0&controls=1';
  const frame=(id,sound)=>'<iframe src="'+yt(id,sound)+'" title="فيديو ترويجي رسمي" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen playsinline style="width:100%;height:100%;border:0;display:block"></iframe>';
  const fv=document.getElementById('featuredVid'),fs=document.getElementById('featuredSound');
  const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
