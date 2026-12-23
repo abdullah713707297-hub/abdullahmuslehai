@@ -383,9 +383,6 @@ markLogo();
 #aboutOwner .about-links a.fb{background:#1877f2}
 #aboutOwner .about-links a.wa{background:#128c4a}
 #aboutOwner .about-close{background:#07303c;color:#f5c86b;border:1px solid rgba(245,181,68,.6);z-index:2}
-.about-nav-link{display:inline-flex;align-items:center;white-space:nowrap;color:#f5c86b!important;background:rgba(7,48,60,.85);border:1px solid rgba(245,181,68,.6);border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;text-decoration:none;line-height:1.4}
-.about-nav-link:hover{background:#0a3a42}
-footer .about-foot-link{display:inline-block;margin:16px 0 4px;color:#f5c86b;font-weight:800;text-decoration:none;border:1px solid rgba(245,181,68,.55);border-radius:999px;padding:8px 20px;background:rgba(7,48,60,.6)}
 @media(max-width:640px){#aboutOwner .about-card{padding:22px 14px 18px;border-radius:24px}#aboutOwner .about-photo{width:96px;height:96px}#aboutOwner .about-name{font-size:26px}#aboutOwner .about-item{padding:14px 16px;border-radius:18px}#aboutOwner .about-item p,#aboutOwner .about-item li{font-size:15.5px}#aboutOwner .about-links a{padding:10px 6px;font-size:15px}.about-nav-link{font-size:13px;padding:7px 9px}}
 </style>
 <script>
@@ -410,10 +407,6 @@ function openAbout(e){if(e)e.preventDefault();m.classList.add('open');document.b
 function closeAbout(){m.classList.remove('open');document.body.style.overflow='';if(location.hash==='#about')history.replaceState(null,'',location.pathname+location.search);}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#about"]');if(a){openAbout(e);return;}if(e.target===m||(e.target.closest&&e.target.closest('.about-close')))closeAbout();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAbout();});
-function addLinks(){document.querySelectorAll('.hero-top,.pagehead').forEach(function(h){if(h.querySelector('.about-nav-link'))return;var a=document.createElement('a');a.href='#about';a.className='about-nav-link';a.textContent='👤 من أنا';var t=h.querySelector('.theme-pill,.lang-switcher');if(t)h.insertBefore(a,t);else h.appendChild(a);});var f=document.querySelector('footer');if(f&&!f.querySelector('.about-foot-link')){var a=document.createElement('a');a.href='#about';a.className='about-foot-link';a.textContent='👤 من أنا';var mu=f.querySelector('.muted');if(mu)f.insertBefore(a,mu);else f.appendChild(a);}}
-new MutationObserver(addLinks).observe(document.body,{childList:true,subtree:true});
-addLinks();
-window.addEventListener('hashchange',function(){if(location.hash==='#about')openAbout();});
 if(location.hash==='#about')openAbout();
 })();
 </script>
