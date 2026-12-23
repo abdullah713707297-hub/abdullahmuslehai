@@ -47,7 +47,7 @@ ${guide('📖 مصطلحات مهمة ببساطة',['<b>المعالج SoC:</b>
 <div class="box" style="text-align:right;margin-top:18px"><h3>🎬 عن الفيديوهات والصور</h3><p>الصور المصغّرة والفيديوهات من القنوات الرسمية للشركات على يوتيوب وتُشغَّل داخل الصفحة عند الضغط عليها، مع شعار كل شركة كصورة بديلة عند الحاجة. الروابط الرسمية تقود لمواقع الشركات نفسها.</p></div>
 </div>`);
  document.querySelectorAll('.phone-vid').forEach(v=>{const play=()=>{const id=v.dataset.vid;v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="فيديو ترويجي رسمي" loading="lazy" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe>'};v.addEventListener('click',play);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}})})};
-try{if(!SECTIONS.some(s=>s[0]==='#/phones'))SECTIONS.push(['#/phones','📱','الهواتف المحمولة','دليل الشركات والسلاسل والأسعار التقريبية مع فيديوهات رسمية ودليل شراء'])}catch(e){}
+try{if(!SECTIONS.some(s=>s[0]==='#/phones'))SECTIONS.push(['#/phones','الهواتف المحمولة','دليل الشركات والسلاسل والأسعار التقريبية مع فيديوهات رسمية ودليل شراء','📱'])}catch(e){}
 const oldRoute=route;route=function(){if(location.hash==='#/phones'){phonesPage();return}oldRoute()};
 function inject(){const h=location.hash;
  if(h==='#/phones'&&!document.getElementById('phonesPage'))phonesPage();
