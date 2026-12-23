@@ -310,7 +310,7 @@ document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.textCo
 [data-theme="light"] .about-card{background:#fff;color:#12303a}
 .about-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center;border:3px solid gold;animation:aboutFloat 3s ease-in-out infinite}
 .about-card h2{margin:14px 0 8px;font-size:26px;animation:none}
-.about-card p{line-height:1.9;margin:0 0 18px}
+.about-card{max-height:92svh;overflow:auto}.about-card p{line-height:1.9;margin:0 0 14px}.about-card h3{margin:18px 0 6px;font-size:20px;animation:none}.about-list{text-align:start;line-height:1.9;margin:0 0 14px;padding-inline-start:22px}
 .about-close{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:inherit;font-size:24px;cursor:pointer;animation:none}
 .about-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .about-links a{min-height:44px;display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;border:1px solid rgba(0,255,200,.55);color:inherit;text-decoration:none;font-weight:800}
@@ -332,9 +332,9 @@ html,body{overflow-x:hidden}
 <div class="about-card">
 <button type="button" class="about-close" aria-label="إغلاق">×</button>
 <img src="/logo.webp" alt="صورة عبدالله مصلح">
-<h2 id="aboutOwnerTitle">👑 عن عبدالله مصلح ✨</h2>
-<p>أنا عبدالله مصلح من اليمن، من صنعاء. مهتم بأدوات الذكاء الاصطناعي والتطوير والتكنولوجيا. التعليم: ثانوي. الإنجليزي: جيد جداً.</p> <p>رسالة هذا الموقع وقناته أن يجعلا التقنية والذكاء الاصطناعي قريبين من الجميع بالعربية: أدوات مفيدة، وشروحات مبسّطة، وخطوات عملية تساعد كل زائر على التعلّم والتطوّر بثقة، مهما كانت بدايته.</p>
-<p>✨ صانع محتوى تقني، أبني هذا الموقع ليكون وجهة عربية تجمع أدوات الذكاء الاصطناعي والتعليم والجوالات واللابتوبات في مكان واحد، وأشارك المعرفة ببساطة عشان توصل للجميع. 🚀🤖📱💻</p><div class="about-links">
+<h2 id="aboutOwnerTitle">👤 من أنا</h2><p>عبدالله مصلح، من صنعاء، اليمن 🇾🇪<br>صانع محتوى تقني، مهتم بأدوات الذكاء الاصطناعي والتطوير والتكنولوجيا.</p><h3>🎓 التعليم واللغة</h3><p>التعليم: ثانوي.<br>الإنجليزية: جيدة جدًا، وهي اللي فتحت لي باب أتعلم من مصادر العالم كلها.</p><h3>🌱 قصتي</h3><p>بدأت من الصفر، بدون شهادات جامعية ولا إمكانيات كبيرة، بس بإصرار وفضول.</p><h3>🎯 هدف الموقع</h3><p>وجهة عربية تجمع في مكان واحد:</p><ul class="about-list"><li>أدوات ذكاء اصطناعي تسهّل شغلك</li><li>تعليم برمجة وإنجليزية وأمن سيبراني من الصفر</li><li>أحدث الجوالات واللابتوبات بالمواصفات والفيديوهات</li></ul><h3>🌹 رسالتي</h3><p>أشارك المعرفة بأسلوب سهل يفهمه الكل، عشان أي واحد يقدر يبدأ، حتى لو ما عنده غير جواله وإصراره.</p>
+<!-- bio --> <p>رسالة هذا الموقع وقناته أن يجعلا التقنية والذكاء الاصطناعي قريبين من الجميع بالعربية: أدوات مفيدة، وشروحات مبسّطة، وخطوات عملية تساعد كل زائر على التعلّم والتطوّر بثقة، مهما كانت بدايته.</p>
+<!-- mission --><div class="about-links">
 <div class="about-links"><a href="https://www.youtube.com/@MathaLawB" target="_blank" rel="noopener">▶ قناة يوتيوب</a>
 <a href="https://facebook.com/abdullahmusloh" target="_blank" rel="noopener">فيسبوك</a>
 <a href="https://wa.me/966535264774" target="_blank" rel="noopener">واتساب</a>
