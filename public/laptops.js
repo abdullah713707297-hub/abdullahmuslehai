@@ -92,7 +92,7 @@ document.querySelectorAll('.laptop-model').forEach(b=>b.addEventListener('click'
 const rows=[['🖥️ الشاشة',m[1]],['⚙️ المعالج / كرت الشاشة',m[2]],['🧠 الرام / التخزين',m[3]],['🔌 المنافذ والاتصال',m[4]],['🔋 البطارية',m[5]],['💿 نظام التشغيل',m[6]],['⚖️ الوزن / الهيكل',m[7]],['💰 السعر التقريبي',m[8]+' (يختلف حسب البلد والنسخة)'],['⭐ المزايا',m[9]]];
 body.innerHTML=`<h2 id="specTitleL" style="margin:4px 0">💻 <span dir="ltr">${m[0]}</span></h2><p>${LAPTOPS[co][0]} <span dir="ltr">${LAPTOPS[co][1]}</span> — مواصفات عامة تقريبية حتى ديسمبر 2026، قد تختلف حسب البلد والنسخة.</p>`+rows.map(r=>`<p style="border-bottom:1px solid rgba(212,175,55,.25);padding:9px 0;margin:0;line-height:1.9"><b>${r[0]}:</b> ${r[1]}</p>`).join('')+`<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="${LAPTOPS[co][3]}" target="_blank" rel="noopener">🌐 الموقع الرسمي للشركة</a><a class="btn" href="https://www.youtube.com/watch?v=${LAPTOPS[co][4]}" target="_blank" rel="noopener">▶️ فيديو الشركة الرسمي</a></p>`;
 modal.hidden=false;modal.style.display='flex';document.body.style.overflow='hidden';body.scrollTop=0;document.getElementById('specCloseL').focus()}))};
-try{if(!SECTIONS.some(s=>s[0]==='#/laptops'))SECTIONS.push(['#/laptops','💻 اللابتوبات','دليل الشركات وأحدث الطرازات ومواصفاتها وفيديوهاتها الرسمية','💻'])}catch(e){}
+}try{if(!SECTIONS.some(s=>s[0]==='#/laptops'))SECTIONS.push(['#/laptops','💻 اللابتوبات','دليل الشركات وأحدث الطرازات ومواصفاتها وفيديوهاتها الرسمية','💻'])}catch(e){}
 const oldRouteL=route;route=function(){if(location.hash==='#/laptops'){laptopsPage();return}return oldRouteL()};
 function injectL(){const h=location.hash;
 const oldBtn=document.getElementById('phonesHero');if(oldBtn)oldBtn.remove();
