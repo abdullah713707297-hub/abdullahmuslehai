@@ -105,5 +105,5 @@ if(!ph)return;
 a=document.createElement('a');a.id='laptopsHome';a.href='#/laptops';a.className='box modern-card';a.style.cssText='display:block;text-align:right;text-decoration:none;color:inherit;border:2px solid #d4af37';
 a.innerHTML='<img src="https://i.ytimg.com/vi/URwVV5tTJIA/hqdefault.jpg" alt="اللابتوبات — صورة من فيديو ترويجي رسمي" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px"><h3>💻 اللابتوبات | Laptops</h3><p>Apple وDell وHP وLenovo وASUS وكل الشركات الكبرى: أحدث الطرازات ومواصفاتها الكاملة وفيديو مميز بالصوت.</p><span class="btn">افتح قسم اللابتوبات ◀</span>';
 if(h==='#/index'){ph.after(a)}else{a.style.maxWidth='760px';a.style.margin='18px auto';ph.after(a)}}}
-}setInterval(injectL,600);injectL();
+setInterval(injectL,600);injectL();
 })();
