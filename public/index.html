@@ -294,7 +294,7 @@ body{background-size:200% 200%;animation:shine 18s linear infinite}
   </div>
   <p class="muted">أدوات الذكاء الاصطناعي — تحت إدارة عبدالله مصلح</p>
 </footer>
-<script src="/app.js"></script><script src="/phones.js?v=20261223-laptops"></script><script src="/laptops.js?v=20261223c"></script><script src="/lang.js"></script>
+<script src="/app.js?v=20261224-header"></script><script src="/phones.js?v=20261223-laptops"></script><script src="/laptops.js?v=20261223c"></script><script src="/lang.js"></script>
 <div id="loginModal" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.7);align-items:center;justify-content:center"><div style="background:#062a36;border:1px solid #0e5a4d;border-radius:22px;padding:24px;width:88%;max-width:360px;text-align:center;color:#fff"><h3>تسجيل الدخول</h3><input id="loginName" placeholder="اكتب اسمك" style="width:100%;padding:13px;border-radius:14px;border:1px solid #0e5a4d;background:#03141f;color:#fff;text-align:center"><button onclick="doLogin()" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:#12bfa5;color:#fff;font-size:17px">دخول</button><button onclick="document.getElementById('loginModal').style.display='none'" style="width:100%;margin-top:8px;padding:11px;border:0;border-radius:14px;background:#123;color:#fff">إلغاء</button></div></div>
 <script>
 function doLogin(){let n=document.getElementById('loginName').value.trim();if(!n)return;localStorage.setItem('userName',n);document.getElementById('loginModal').style.display='none';alert('أهلاً بك '+n)}
@@ -310,21 +310,21 @@ document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.textCo
 [data-theme="light"] .about-card{background:#fff;color:#12303a}
 .about-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center 30%;border:3px solid gold;animation:aboutFloat 3s ease-in-out infinite}
 .about-card h2{margin:14px 0 8px;font-size:26px;animation:none}
-.about-card{max-height:92svh;overflow:auto}.about-card p{line-height:1.9;margin:0 0 14px}.about-card h3{margin:18px 0 6px;font-size:20px;animation:none}.about-list{text-align:start;line-height:1.9;margin:0 0 14px;padding-inline-start:22px}
+.about-card{max-height:92svh;overflow:auto;max-width:min(420px,calc(100vw - 32px))}.about-card p,.about-list,.about-list li{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Geeza Pro",system-ui,sans-serif;overflow-wrap:break-word}.about-card p{line-height:1.9;margin:0 0 14px}.about-card h3{margin:18px 0 6px;font-size:20px;animation:none}.about-list{text-align:start;line-height:1.9;margin:0 0 14px;padding-inline-start:22px}
 .about-close{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:inherit;font-size:24px;cursor:pointer;animation:none}
 .about-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .about-links a{min-height:44px;display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;border:1px solid rgba(0,255,200,.55);color:inherit;text-decoration:none;font-weight:800}
 @media(max-width:640px){
 html,body{overflow-x:hidden}
 .hero{padding:16px 12px!important;max-width:100%;box-sizing:border-box}
-.hero-top{flex-wrap:wrap!important;gap:10px!important;max-width:100%;box-sizing:border-box;padding-inline-end:0}
-.hero-top>img{width:52px!important;height:52px!important;flex:0 0 52px;animation:none!important}
+.hero-top{flex-wrap:nowrap!important;gap:6px!important;max-width:100%;box-sizing:border-box;padding-inline-end:0}.hero-brand{flex:1 1 auto!important;min-width:0!important}.hero-brand b{font-size:16px!important;white-space:nowrap}.hero-brand span{font-size:11px!important;white-space:nowrap}.hero-top>img{width:44px!important;height:44px!important;flex:0 0 44px!important}.hero-top .theme-pill{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;flex:0 0 auto;border-radius:50%!important;font-size:19px!important;line-height:1}.hero-top .lang-switcher{flex:0 0 auto!important}.hero-top .lang-globe-btn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important}
+.hero-top>img{width:44px!important;height:44px!important;flex:0 0 44px;animation:none!important}
 .hero-top>img{width:52px;height:52px;flex:0 0 52px;overflow:hidden;border-radius:50%;cursor:pointer}.hero-brand{flex:1 1 calc(100% - 62px);min-width:0}
-.hero-brand b{font-size:19px;line-height:1.35}
+.hero-brand b{font-size:16px;line-height:1.35;white-space:nowrap}
 .hero-brand span{font-size:12px;line-height:1.6;overflow-wrap:break-word}
-.hero-top .theme-pill{margin-inline-start:auto;min-height:44px;padding:8px 14px;animation:none}
+.hero-top .theme-pill{margin-inline-start:auto;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;font-size:19px;line-height:1;animation:none}
 .hero-top .lang-switcher{flex:0 0 auto}
-.hero-top .lang-globe-btn{width:44px!important;height:44px!important;min-width:44px;min-height:44px}
+.hero-top .lang-globe-btn{width:40px!important;height:40px!important;min-width:40px;min-height:40px;padding:0!important}
 .hero h1{font-size:18px!important;letter-spacing:0!important}
 }
 </style>
