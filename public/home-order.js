@@ -31,7 +31,7 @@
     #home-about-mini img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:0 0 58px}
     #home-about-mini b{display:block;font-size:19px;margin-bottom:4px}
     #home-about-mini span{opacity:.88;line-height:1.7}
-    .home-footer{padding-bottom:100px!important}
+    .exact-hacker-card{order:8!important;width:100%!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:14px!important;margin:0 0 18px!important;padding:16px 18px!important;border-radius:20px!important;border:1px solid rgba(212,175,55,.7)!important;background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(4,18,36,.82) 48%,rgba(0,157,192,.18))!important;box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,233,168,.35)!important;color:#fff!important;text-decoration:none!important;text-align:right!important}.exact-hacker-card .ehc-icon{width:52px!important;height:52px!important;flex:0 0 52px!important;display:grid!important;place-items:center!important;border-radius:16px!important;background:linear-gradient(145deg,#ffe9a8,#d4af37)!important;font-size:26px!important}.exact-hacker-card .ehc-text{flex:1!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:3px!important}.exact-hacker-card .ehc-text strong{font-size:18px!important;line-height:1.35!important;font-weight:900!important;color:#fff!important}.exact-hacker-card .ehc-text small{font-size:13px!important;line-height:1.55!important;color:#dbeafe!important}.exact-hacker-card .ehc-arrow{width:34px!important;height:34px!important;flex:0 0 34px!important;display:grid!important;place-items:center!important;border-radius:50%!important;border:1px solid rgba(212,175,55,.65)!important;color:#ffe9a8!important;font-size:18px!important;font-weight:900!important}.home-footer{padding-bottom:24px!important}
     .home-footer-line{border:0;border-top:1px solid rgba(212,175,55,.55);width:min(680px,90%);margin:18px auto}
     #typeBox,.hero .wonder-card #typeBox{height:64px!important;min-height:64px!important;max-height:64px!important;overflow:hidden!important;box-sizing:border-box!important;animation:none!important;transition:none!important;transform:none!important}@media(max-width:480px){.hero{padding-inline:16px!important}.hero .en,.home-en{letter-spacing:.2em!important}.hero-top{padding-inline:10px!important}}
   `;
@@ -59,7 +59,7 @@
     if (en && txt(en) !== 'ARTIFICIAL INTELLIGENCE') en.textContent = 'ARTIFICIAL INTELLIGENCE';
     const btns = [...document.querySelectorAll('.hero-btn')];
     const enter = btns.find(e => txt(e).includes(NEW));
-    const prog = btns.find(e => txt(e).includes('ما هي البرمجة'));
+    const prog = btns.find(e => txt(e).includes('ما هي البرمجة')); if (prog && !hero.querySelector('.exact-hacker-card')) { const hacker=document.createElement('a'); hacker.className='exact-hacker-card'; hacker.href='#/hacker'; hacker.setAttribute('aria-label','تعليم الهاكر الأخلاقي'); hacker.innerHTML="<span class='ehc-icon'>🛡️</span><span class='ehc-text'><strong>تعليم الهاكر الأخلاقي</strong><small>أساسيات الأمن السيبراني والاختراق الأخلاقي خطوة بخطوة</small></span><span class='ehc-arrow'>←</span>"; prog.after(hacker); }
     document.querySelectorAll('.hero-cap').forEach(e => e.remove());
     const staleBox=document.getElementById('home-hero-buttons');if(staleBox&&document.body.classList.contains('home-exact')&&!staleBox.children.length)staleBox.remove();if (enter && prog && !document.body.classList.contains('home-exact')) {
       enter.classList.add('home-enter'); prog.classList.add('home-prog');
