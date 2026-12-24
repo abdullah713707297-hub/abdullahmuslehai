@@ -48,7 +48,7 @@ function arrange(){
  addCss();
  
  var hero=document.querySelector('.hero');
- if(!hero){document.body.classList.remove('home-exact');return;}
+ if(!hero||document.body.classList.contains('digital-open')){document.body.classList.remove('home-exact');return;}
  document.body.classList.add('home-exact');
  var digital=document.getElementById('digital-world');
  var wonder=byText(hero,'button.box,button,a','ما هو الذكاء الاصطناعي');
