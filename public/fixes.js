@@ -7,12 +7,12 @@ style.textContent=`
 .hero-top>.hero-brand{order:1!important;flex:0 1 auto!important;min-width:0!important}
 .hero-top>img{order:2!important;position:static!important;transform:none!important;margin:0!important;left:auto!important;right:auto!important;flex:0 0 auto!important}
 .hero-top>*:not(.hero-brand):not(img){order:3!important}
-.hero-top .lang-globe,.hero-top #langGlobe{margin-inline-start:auto!important;display:grid!important;place-items:center;width:42px;height:42px;border-radius:50%;flex:0 0 42px}
+.hero-top .lang-globe,.hero-top #langGlobe{position:static!important;transform:none!important;left:auto!important;right:auto!important;margin-inline-start:auto!important;background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.5);color:#fff;font-size:20px;display:grid!important;place-items:center;width:42px;height:42px;border-radius:50%;flex:0 0 42px}
 .hero-top .theme-pill{display:none!important}
 .hero-badge{width:min(680px,100%)!important;max-width:100%!important;text-align:center;box-sizing:border-box}
 .fix-hero-logo{width:92px!important;height:92px!important;border-radius:50%!important;object-fit:cover;border:3px solid #d4af37;box-shadow:0 0 0 5px rgba(212,175,55,.18),0 10px 28px rgba(0,0,0,.35);margin:10px auto 4px;display:block}
 .fix-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px;width:min(680px,100%);margin:12px auto}
-.fix-actions>*{flex:1 1 0!important;min-width:0!important;white-space:normal!important;text-align:center}
+.fix-actions>*{flex:1 1 0!important;min-width:0!important;white-space:normal!important;text-align:center;font-size:16px!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}.fix-chips>*{background:rgba(10,35,55,.85)!important;color:#fff!important;border:1px solid rgba(212,175,55,.55)!important;border-radius:999px!important;padding:9px 6px!important;font-weight:800}
 .stats{flex-wrap:nowrap!important;width:min(680px,100%);margin-inline:auto}
 .stats>*{flex:1 1 0;min-width:0;text-align:center;white-space:normal}
 #assistantBtn{width:56px!important;height:56px!important;transition:transform .25s,opacity .25s}
