@@ -17,6 +17,7 @@
     '.digital-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px}',
     '.digital-back{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}',
     '.digital-title{margin:0;font-size:clamp(22px,5vw,34px);line-height:1.35}',
+   
     '#digital-world>*{max-width:100%;box-sizing:border-box}',
     '#digital-world img,#digital-world video,#digital-world iframe{max-width:100%}',
     'section.tool-day{display:block!important;position:relative;overflow:hidden;box-sizing:border-box;width:100%;max-width:680px;margin:22px auto 6px;padding:22px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#082f3a,#0d4f57 55%,#6d28d9);box-shadow:0 18px 45px rgba(0,0,0,.28);text-align:start}',
@@ -268,4 +269,23 @@
   if (window.MutationObserver) {
     new MutationObserver(build).observe(document.documentElement, { childList: true, subtree: true });
   }
+})();
+
+/* Digital World header: keep the back/title row fully below the fixed topbar. */
+(function () {
+  'use strict';
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  if (window.__dwHeaderSpacingV1) return;
+  window.__dwHeaderSpacingV1 = true;
+  var style = document.createElement('style');
+  style.id = 'dw-header-spacing-style';
+  style.textContent = [
+    'body.digital-open .hero{padding-top:0!important;padding-bottom:0!important}',
+    'body.digital-open #digital-world{padding-top:calc(84px + env(safe-area-inset-top,0px))!important;scroll-margin-top:84px}',
+    '.dw-head,.digital-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap!important;width:100%;box-sizing:border-box;margin-top:0!important}',
+    '.dw-back,.digital-back{flex:0 0 auto;white-space:nowrap;min-height:44px;box-sizing:border-box}',
+    '.dw-head-title,.digital-title{flex:1 1 auto;min-width:0;text-align:end;overflow-wrap:anywhere}',
+    '@media(max-width:640px){body.digital-open #digital-world{padding-top:calc(92px + env(safe-area-inset-top,0px))!important;padding-inline:16px}.dw-head,.digital-head{gap:10px}.dw-back,.digital-back{padding:9px 14px}.dw-head-title{font-size:17px}}'
+  ].join('\n');
+  document.head.appendChild(style);
 })();
