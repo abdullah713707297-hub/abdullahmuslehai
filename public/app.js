@@ -1,8 +1,8 @@
 try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}
 const app=document.getElementById('app');
-let CATS=[],TOOLS=[],cat='all',query='',favOnly=false,compare=[];
+let CATS=[],TOOLS=[],cat='all',query='',favOnly=false;
 const visitorId=localStorage.getItem('vid')||(()=>{const v='v'+Math.random().toString(36).slice(2);localStorage.setItem('vid',v);return v})();
-const favs=new Set(JSON.parse(localStorage.getItem('favs')||'[]'));
+const favs=new Set((JSON.parse(localStorage.getItem('favs')||'[]')).map(x=>String(x)));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const catName=id=>(CATS.find(c=>c.id===id)||{}).title||id;
 async function load(){const r=await fetch('/api/tools');const d=await r.json();CATS=d.categories;TOOLS=d.tools;
@@ -22,7 +22,7 @@ function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  <button class="hero-btn goldline" onclick="go('#/programming')">💻 ما هي البرمجة؟ ←</button>
  <div class="hero-cap">اضغط الزر وافتح صفحة تشرح لك البرمجة وأدواتها من الصفر</div>
  <button class="hero-btn teal" onclick="go('#/index')">الدخول إلى الموقع ←</button>
- <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div><img src="/hero.webp" alt="الذكاء الاصطناعي" style="width:min(96%,760px);border-radius:28px;border:1px solid rgba(0,255,200,.45);box-shadow:0 24px 60px rgba(0,0,0,.45);margin:14px auto;display:block"><div style="max-width:640px;margin:10px auto"><input placeholder="ابحث في الموقع عن أي شيء..." onkeydown="if(event.key==='Enter')go('#/tools')" style="width:100%;padding:16px 20px;border-radius:999px;border:1px solid rgba(0,255,200,.6);background:rgba(0,30,35,.75);color:#eafffb;font:inherit"></div><div class="chips"><button onclick="go('#/tools')">🤖 الأدوات</button><button onclick="go('#/news')">📰 الأخبار</button><button onclick="go('#/english')">🇬🇧 الإنجليزية</button><button onclick="go('#/cyber')">🛡️ الأمن السيبراني</button><button onclick="go('#/languages')">💻 البرمجة</button><button onclick="go('#/it')">🌐 تقنية المعلومات IT</button></div>
+ <div class="hero-cap">اضغط الزر ويفتح لك فهرس أقسام الموقع</div><p style="text-align:center;margin:10px 0"><a href="/?welcome=1" style="color:#8fd8ff">👋 صفحة الترحيب</a></p><img src="/hero.webp" alt="الذكاء الاصطناعي" style="width:min(96%,760px);border-radius:28px;border:1px solid rgba(0,255,200,.45);box-shadow:0 24px 60px rgba(0,0,0,.45);margin:14px auto;display:block"><div style="max-width:640px;margin:10px auto"><input placeholder="ابحث في الموقع عن أي شيء..." onkeydown="if(event.key==='Enter'){query=this.value.trim();cat='all';favOnly=false;go('#/tools')}" style="width:100%;padding:16px 20px;border-radius:999px;border:1px solid rgba(0,255,200,.6);background:rgba(0,30,35,.75);color:#eafffb;font:inherit"></div><div class="chips"><button onclick="go('#/tools')">🤖 الأدوات</button><button onclick="go('#/news')">📰 الأخبار</button><button onclick="go('#/english')">🇬🇧 الإنجليزية</button><button onclick="go('#/cyber')">🛡️ الأمن السيبراني</button><button onclick="go('#/languages')">💻 البرمجة</button><button onclick="go('#/it')">🌐 تقنية المعلومات IT</button></div>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:900px;margin:20px auto;position:relative;z-index:2">
 <button class="modern-card" onclick="go('#/tools')" style="cursor:pointer;color:inherit;font:inherit">🎬<h3>صناعة المحتوى</h3><p class="muted">صور، فيديو، صوت</p></button>
 <button class="modern-card" onclick="go('#/languages')" style="cursor:pointer;color:inherit;font:inherit">&lt;/&gt;<h3>البرمجة والتطوير</h3><p class="muted">أكواد وأدوات المطورين</p></button>
@@ -61,7 +61,7 @@ function toolsPage(){app.innerHTML=topbar('أدوات الذكاء الاصطن�
  <div class="boxes"><button class="box ${cat==='all'?'on':''}" onclick="cat='all';toolsPage()">كل الأدوات (${TOOLS.length})</button>
  ${CATS.map(c=>`<button class="box ${cat===c.id?'on':''}" onclick="cat='${c.id}';toolsPage()">${esc(c.title)} (${TOOLS.filter(t=>t.category===c.id).length})</button>`).join('')}
  <button class="box ${favOnly?'on':''}" onclick="favOnly=!favOnly;toolsPage()">⭐ مفضلتي (${favs.size})</button></div>
- <div id="compareBox"></div><div id="toolGrid"></div>
+ <div id="toolGrid"></div>
  <div id="ownerAdd" style="display:none"><h3>أضف أداة جديدة (لصاحب الموقع فقط)</h3>
  <input id="ntName" placeholder="اسم الأداة"><input id="ntCompany" placeholder="الشركة">
  <select id="ntCat">${CATS.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>
@@ -69,37 +69,25 @@ function toolsPage(){app.innerHTML=topbar('أدوات الذكاء الاصطن�
  <input id="ntArabic" placeholder="دعم العربية"><input id="ntUrl" placeholder="رابط الموقع الرسمي">
  <input id="ntPass" type="password" placeholder="كلمة مرور صاحب الموقع">
  <button class="btn" onclick="addTool()">أضف أداة</button><p id="addMsg"></p></div></div>`;renderTools();if(location.search.includes("owner=1"))document.getElementById("ownerAdd").style.display="block"}
-function visibleTools(){return TOOLS.filter(t=>(cat==='all'||t.category===cat)&&(!favOnly||favs.has(t.id))&&(!query||(t.name+' '+t.company+' '+t.description).toLowerCase().includes(query.toLowerCase())))}
+function visibleTools(){return TOOLS.filter(t=>(cat==='all'||t.category===cat)&&(!favOnly||favs.has(String(t.id)))&&(!query||(t.name+' '+t.company+' '+t.description).toLowerCase().includes(query.toLowerCase())))}
 function renderTools(){const list=visibleTools();const g=document.getElementById('toolGrid');if(!g)return;
  g.innerHTML=`<p class="muted">يظهر الآن ${list.length} من ${TOOLS.length} أداة</p><div class="grid">${list.map(t=>`
  <div class="card tool"><div style="height:110px;border-radius:16px;margin-bottom:12px;background:linear-gradient(135deg,#06303d,#0a5a4d);display:flex;align-items:center;justify-content:center"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(t.url).hostname)}&sz=128" alt="${esc(t.name)}" style="width:72px;height:72px;border-radius:18px;background:#fff;padding:8px;object-fit:contain" onerror="this.style.display='none'"></div><h3 onclick="go('#/tool/${t.id}')">${esc(t.name)}</h3>
  <span class="badge">${esc(catName(t.category))}</span>${t.hasFree?'<span class="badge">فيه مجاني</span>':''}${t.strongArabic?'<span class="badge">عربية قوية</span>':''}
  <p>${esc(t.description)}</p><p class="muted">${esc(t.company)} · ${esc(t.pricing)}</p>
- <button class="box" onclick="toggleFav(${t.id})">${favs.has(t.id)?'⭐ في المفضلة':'☆ مفضلة'}</button>
- <button class="box" onclick="toggleCompare(${t.id})">⚖️ قارن</button>
- <a class="box" style="text-decoration:none" href="${esc(t.url)}" target="_blank" rel="noopener" onclick="clickTool(${t.id})">الموقع الرسمي</a></div>`).join('')}</div>`;
- renderCompare()}
-function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem('favs',JSON.stringify([...favs]));toolsPage()}
-function toggleCompare(id){compare=compare.includes(id)?compare.filter(x=>x!==id):[...compare.slice(-1),id];renderCompare()}
-function renderCompare(){const b=document.getElementById('compareBox');if(!b)return;if(compare.length<2){b.innerHTML=compare.length?'<p class="muted">اختر أداة ثانية للمقارنة</p>':'';return}
- const[a,c]=compare.map(id=>TOOLS.find(t=>t.id===id));
- b.innerHTML=`<h3>المقارنة</h3><table><tr><th></th><th>${esc(a.name)}</th><th>${esc(c.name)}</th></tr>
- ${[['الشركة','company'],['الوصف','description'],['السعر','pricing'],['العربية','arabic']].map(([l,k])=>`<tr><td>${l}</td><td>${esc(a[k])}</td><td>${esc(c[k])}</td></tr>`).join('')}</table>`}
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="box" aria-pressed="${favs.has(String(t.id))}" style="flex:1 1 100%;${favs.has(String(t.id))?'background:#f5c542;color:#111;border-color:#f5c542;font-weight:800':''}" onclick="toggleFav('${t.id}')">${favs.has(String(t.id))?'⭐ في المفضلة ✓':'☆ مفضلة'}</button>
+ <button type="button" class="box" style="flex:1" onclick="go('#/tool/${t.id}')">📖 وصف الأداة</button>
+ <a class="box" style="flex:1;text-align:center;text-decoration:none" href="${esc(t.url)}" target="_blank" rel="noopener" onclick="clickTool(${t.id})">الموقع الرسمي</a></div></div>`).join('')}</div>`;
+ }
+function toggleFav(id){id=String(id);favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem('favs',JSON.stringify([...favs]));if(location.hash.startsWith('#/tool/'))toolPage(id);else toolsPage()}
 function clickTool(id){fetch('/api/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({toolId:id})}).catch(()=>{})}
 async function addTool(){const body={name:ntName.value,company:ntCompany.value,category:ntCat.value,description:ntDesc.value,pricing:ntPrice.value,arabic:ntArabic.value,url:ntUrl.value,hasFree:/مجاني/.test(ntPrice.value)};
  const r=await fetch('/api/tools',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':ntPass.value},body:JSON.stringify(body)});
  const d=await r.json();addMsg.textContent=r.ok?'أُضيفت الأداة ✅ حدّث الصفحة':(d.error||'حدث خطأ')}
 let myRating=0;
-async function toolPage(id){const t=TOOLS.find(x=>x.id===id);if(!t)return home();clickTool(id);
- const rel=TOOLS.filter(x=>x.category===t.category&&x.id!==id).slice(0,4);
- app.innerHTML=topbar(esc(t.name))+`<div class="wrap"><button class="btn ghost" onclick="go('#/tools')">رجوع إلى كل الأدوات</button>
- <h1>${esc(t.name)}</h1><p class="muted">${esc(t.company)} · ${esc(catName(t.category))}</p>
- <span class="badge">${t.hasFree?'فيه مجاني':'مدفوع'}</span><span class="badge">${esc(t.arabic)}</span>
- <h3>نبذة عن الأداة ومميزاتها</h3><p>${esc(t.description)}</p>
- <h3>كل المعلومات عنها</h3><p>السعر: ${esc(t.pricing)}</p>
- <a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">افتح الموقع الرسمي</a>
- ${(t.extraLinks||[]).map(l=>`<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
- <h3>قيّم الأداة</h3><div class="stars">${[1,2,3,4,5].map(n=>`<button onclick="myRating=${n};toolPage(${id})" class="${n<=myRating?'on':''}">★</button>`).join('')}</div>
+async function shareTool(id){const url=location.origin+location.pathname+'#/tool/'+encodeURIComponent(id);let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(_){}}const m=document.getElementById('shareMsg');if(m)m.textContent=ok?'تم نسخ الرابط ✓':url;} function toolDetailHTML(t){const fav=favs.has(String(t.id));const letter=(String(t.name||'?').trim()[0]||'?').toUpperCase();return `<div class="wrap" style="max-width:900px;padding-bottom:10px"><button class="btn ghost" onclick="go('#/tools')">↩️ رجوع إلى كل الأدوات</button><div class="card" style="margin-top:14px;text-align:center"><div style="width:84px;height:84px;margin:6px auto 12px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;background:linear-gradient(135deg,#06303d,#0a5a4d);border:2px solid gold">${esc(letter)}</div><h1 style="margin:6px 0">${esc(t.name)}</h1><p class="muted">${esc(t.company)} • ${esc(catName(t.category))}</p><p><span class="badge">${t.hasFree?'مجاني':'مدفوع'}</span> <span class="badge">${esc(catName(t.category))}</span> <span class="badge">${esc(t.arabic)}</span></p><button type="button" class="box" aria-pressed="${fav}" style="min-width:190px;${fav?'background:#f5c542;color:#111;border-color:#f5c542;font-weight:800':''}" onclick="toggleFav('${t.id}')">${fav?'⭐ في المفضلة ✓':'☆ مفضلة'}</button></div><section class="card" style="margin-top:14px"><h2>📖 وصف كامل</h2><p style="line-height:1.9">${esc(t.description)}</p><p style="line-height:1.9">${esc(t.name)} من ${esc(t.company)}، وهي ضمن قسم ${esc(catName(t.category))}. تساعدك على إنجاز مهامك في هذا المجال بسرعة أكبر، ويمكنك تجربتها مباشرة من موقعها الرسمي ثم حفظها في مفضلتك للرجوع إليها لاحقًا.</p></section><section class="card" style="margin-top:14px"><h2>✨ المميزات</h2><ul style="line-height:2"><li>${t.hasFree?'تتوفر خطة مجانية للبدء والتجربة':'خطة مدفوعة بمزايا متقدمة'}</li><li>دعم اللغة العربية: ${esc(t.arabic)}</li><li>مناسبة لأعمال ${esc(catName(t.category))}</li><li>مطوّرة من ${esc(t.company)} ومتاحة عبر الموقع الرسمي</li></ul></section><section class="card" style="margin-top:14px"><h2>🆓 الخطة المجانية والسعر</h2><p>${t.hasFree?'نعم، تتوفر خطة مجانية يمكنك البدء بها دون دفع.':'لا تتوفر خطة مجانية مؤكدة لهذه الأداة حاليًا.'}</p><p class="muted">${esc(t.pricing)}</p></section><section class="card" style="margin-top:14px"><h2>🚀 طريقة البدء</h2><ol style="line-height:2"><li>افتح الموقع الرسمي من الزر بالأسفل.</li><li>أنشئ حسابًا جديدًا أو سجّل دخولك إن كان لديك حساب.</li><li>اختر الخطة المناسبة وابدأ باستخدام ${esc(t.name)} في مهمتك الأولى.</li></ol></section><section class="card" style="margin-top:14px"><h2>💡 مثال استخدام</h2><p style="line-height:1.9">جرّب استخدام ${esc(t.name)} في مهمة صغيرة من مهام ${esc(catName(t.category))} أولًا، ولاحظ النتيجة مقارنة بطريقتك الحالية من حيث الوقت والجودة، ثم وسّع الاستخدام تدريجيًا في أعمالك اليومية.</p></section><a class="btn" style="display:block;text-align:center;margin-top:16px;padding:16px;font-size:19px" href="${esc(t.url)}" target="_blank" rel="noopener" onclick="clickTool('${t.id}')">🌐 الموقع الرسمي</a>${(t.extraLinks||[]).map(l=>`<a class="btn ghost" style="display:block;text-align:center;margin-top:10px" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}<button type="button" class="btn ghost" style="display:block;width:100%;margin-top:12px;padding:15px;font-size:17px" onclick="shareTool('${t.id}')">🔗 مشاركة الأداة</button><p id="shareMsg" class="muted" style="text-align:center;word-break:break-all"></p></div>`;} async function toolPage(id){id=String(id);const t=TOOLS.find(x=>String(x.id)===id);if(!t){app.innerHTML=topbar('وصف الأداة')+'<div class="wrap"><p>لم يتم العثور على الأداة.</p><button class="btn" onclick="go(\'#/tools\')">رجوع إلى كل الأدوات</button></div>';return}clickTool(id);
+ const rel=TOOLS.filter(x=>x.category===t.category&&String(x.id)!==id).slice(0,4);
+ app.innerHTML=topbar('وصف الأداة')+toolDetailHTML(t)+`<div class="wrap" style="max-width:900px"><h3>قيّم الأداة</h3><div class="stars">${[1,2,3,4,5].map(n=>`<button onclick="myRating=${n};toolPage(${id})" class="${n<=myRating?'on':''}">★</button>`).join('')}</div>
  <textarea id="comment" placeholder="تعليقك (اختياري)"></textarea><button class="btn" onclick="rate(${id})">انشر التقييم</button><p id="rateMsg"></p>
  <h3>التعليقات</h3><div id="comments">جارٍ التحميل...</div>
  <h3>أدوات من نفس الفئة</h3><div class="grid">${rel.map(x=>`<div class="card tool"><h3 onclick="go('#/tool/${x.id}')">${esc(x.name)}</h3><p>${esc(x.description)}</p></div>`).join('')}</div></div>`;
@@ -187,7 +175,7 @@ async function statsPage(){app.innerHTML=topbar('📊 إحصائيات المو�
  if(h==='#/'||h==='#')home();
  else if(h==='#/index')indexPage();else if(h==='#/stats')statsPage();
  else if(h==='#/tools')toolsPage();
- else if(h.startsWith('#/tool/'))toolPage(parseInt(h.split('/')[2],10));
+ else if(h.startsWith('#/tool/'))toolPage(decodeURIComponent(h.split('/')[2]||''));
  else if(h==='#/languages')languagesPage();
  else if(h==='#/programming')programmingPage();
  else if(h==='#/digital')digitalPage();

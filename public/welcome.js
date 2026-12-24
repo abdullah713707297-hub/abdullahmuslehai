@@ -20,14 +20,14 @@
     '.ws-owner strong{color:#facc15;font-weight:900;text-shadow:0 0 18px rgba(250,204,21,.45)}',
     '.ws-card{box-sizing:border-box;width:100%;margin-top:24px;padding:22px 22px 20px;border-radius:24px;border:1px solid rgba(94,234,212,.35);background:linear-gradient(160deg,rgba(8,74,86,.72),rgba(3,32,40,.78));box-shadow:0 24px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(8px)}',
     '.ws-card p{margin:0;font-size:1.06rem;line-height:2.05;color:#eefafa}',
-    '.ws-enter{margin-top:26px;width:100%;max-width:440px;padding:18px 28px;border:0;border-radius:999px;cursor:pointer;font-family:inherit;font-size:1.22rem;font-weight:900;color:#03262d;background:linear-gradient(90deg,#2dd4bf,#14b8a6 42%,#d4af37 115%);box-shadow:0 16px 42px rgba(20,184,166,.45),0 0 34px rgba(212,175,55,.28);transition:transform .18s ease,box-shadow .18s ease}',
+    '.ws-enter{margin-top:26px;width:100%;max-width:440px;padding:18px 16px;white-space:nowrap;font-size:clamp(.95rem,4.2vw,1.22rem);border:0;border-radius:999px;cursor:pointer;font-family:inherit;font-size:1.22rem;font-weight:900;color:#03262d;background:linear-gradient(90deg,#2dd4bf,#14b8a6 42%,#d4af37 115%);box-shadow:0 16px 42px rgba(20,184,166,.45),0 0 34px rgba(212,175,55,.28);transition:transform .18s ease,box-shadow .18s ease}',
     '.ws-enter:hover,.ws-enter:focus-visible{transform:translateY(-2px);box-shadow:0 20px 48px rgba(20,184,166,.58),0 0 44px rgba(212,175,55,.4);outline:none}',
     '.ws-footer{margin-top:28px;font-size:.82rem;color:rgba(204,251,241,.68)}',
     '@media (max-width:420px){.ws-inner{padding:26px 18px 22px}.ws-photo{width:118px;height:118px}.ws-card{padding:18px}.ws-card p{font-size:1rem;line-height:1.95}}'
   ].join('');
   (document.head || document.documentElement).appendChild(style);
 
-  function show() {
+  function show() {if(!style.isConnected)document.head.appendChild(style);if(splash.isConnected)return;
     if (!document.body || document.getElementById('welcome-splash')) return;
     var splash = document.createElement('div');
     splash.id = 'welcome-splash';
@@ -51,7 +51,7 @@
     var dismissed = false;
     function dismiss() {
       if (dismissed) return;
-      dismissed = true;
+      dismissed = true;try{window.localStorage.setItem('welcomeSeen','1');}catch(e){}
       window.removeEventListener('hashchange', onHash);
       document.documentElement.style.overflow = prevOverflow;
       splash.classList.add('leaving');
@@ -65,6 +65,6 @@
     document.getElementById('welcome-enter').addEventListener('click', dismiss);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
-  else show();
+  var forceWelcome=/[?&]welcome=1/.test(window.location.search)||window.location.hash==='#/welcome';window.showWelcomeSplash=show;if(forceWelcome||!window.localStorage.getItem('welcomeSeen')){if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
+  else show();}
 })();
