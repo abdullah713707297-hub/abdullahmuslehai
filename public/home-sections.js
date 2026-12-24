@@ -161,11 +161,11 @@ function arrange(){
       ev.preventDefault();ev.stopPropagation();
       arrange();
       document.body.classList.add('digital-open');
-      history.replaceState(null,'','#digital-world');
+      
       window.scrollTo({top:0,behavior:'smooth'});
     },true);
   }
-  if(location.hash==='#digital-world')document.body.classList.add('digital-open');
+  
 }
 fetch('/api/tools').then(function(r){return r.json();}).then(function(data){
   tools=Array.isArray(data)?data:(data.tools||data.data||[]);
