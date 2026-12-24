@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
-  if (window.__homeSectionsV8) return;
-  window.__homeSectionsV8 = true;
+  if (window.__homeSectionsV9) return;
+  window.__homeSectionsV9 = true;
 
   var style = document.createElement('style');
   style.id = 'home-sections-style';
@@ -111,7 +111,7 @@
   }
 
   function arrange() {
-    var main = document.querySelector('main');
+    var main = document.getElementById('app') || document.querySelector('main');
     if (!main) return;
     var hero = main.querySelector(':scope > .hero') || main.querySelector('.hero');
     if (!hero) { document.body.classList.remove('digital-open'); return; }
@@ -131,7 +131,7 @@
     if (hero.nextElementSibling !== digital) main.insertBefore(digital, hero.nextSibling);
 
     Array.prototype.slice.call(main.children).forEach(function (child) {
-      if (child !== hero && child !== digital && child.tagName !== 'FOOTER') digital.appendChild(child);
+      if (child !== hero && child !== digital && child.tagName !== 'FOOTER' && child.tagName !== 'STYLE' && child.tagName !== 'SCRIPT') digital.appendChild(child);
     });
     var wonder = hero.querySelector('.wonder-card');
     if (wonder) digital.appendChild(wonder);
