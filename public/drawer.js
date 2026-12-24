@@ -44,7 +44,7 @@ var css='
 #drBtn{display:grid!important;place-items:center}.hero-top{padding-left:78px!important}.hero-top .lang-switcher{display:none!important}.hero-top nav,.hero-top select,.theme-pill,.lang-switcher,.lang-sel,.pagehead .homebtn:last-child{display:none!important}
 ';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-var btn=document.createElement('button');btn.id='drBtn';btn.type='button';btn.setAttribute('aria-label','فتح القائمة');btn.setAttribute('aria-expanded','false');btn.textContent='☰';
+var btn=document.getElementById('drBtn')||document.createElement('button');btn.id='drBtn';btn.type='button';btn.setAttribute('aria-label','فتح القائمة');btn.setAttribute('aria-expanded','false');btn.textContent='☰';
 var back=document.createElement('div');back.id='drBack';
 var dr=document.createElement('aside');dr.id='dr';dr.setAttribute('aria-label','قائمة الموقع');dr.setAttribute('aria-hidden','true');
 var nav=items.map(function(i){return '<a href="'+i[2]+'" data-h="'+i[2]+'"><span class="ic">'+i[0]+'</span>'+i[1]+'<span class="ar">‹</span></a>';}).join('');
