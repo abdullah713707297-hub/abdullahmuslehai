@@ -13,8 +13,6 @@ var css=[
 '.fix10-globe .lang-globe-menu{position:absolute!important;top:calc(100% + 8px)!important;inset-inline-end:0!important;right:0!important;left:auto!important}',
 '.hero-top{padding-right:68px!important}',
 '#dr .x{position:sticky!important;top:12px!important;float:none!important;display:block!important;margin:0 auto 8px 0!important;z-index:50!important}',
-'.fix10-assistant{transition:opacity .3s,visibility .3s}','body.fix10-past-hero .fix10-assistant,body.fix10-past-hero #assistantBtn{display:grid!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}',
-'body:not(.fix10-past-hero) .fix10-assistant,body:not(.fix10-past-hero) #assistantBtn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}'
 ].join('\n');
 function addCss(){if(document.getElementById('fix10-css'))return;var s=document.createElement('style');s.id='fix10-css';s.textContent=css;(document.head||document.documentElement).appendChild(s);}
 addCss();
@@ -96,17 +94,9 @@ function fixOrder(){
  
  
 }
-/* ---------- assistant: reserved, hidden until past hero ---------- */
-function fixAssistant(){
- document.querySelectorAll('button').forEach(function(b){var t=(b.getAttribute('aria-label')||'')+' '+(b.textContent||'');if(/مساعد الموقع|Site assistant/.test(t))b.classList.add('fix10-assistant');});
- var hero=document.querySelector('.hero');
- var past=!hero||window.scrollY>(hero.offsetTop+hero.offsetHeight-120);
- document.body.classList.toggle('fix10-past-hero',!!past);
-}
 var busy=false,timer=null;
-function run(){if(busy||!document.body)return;busy=true;try{addCss();captureI18n();fixGlobe();fixOrder();fixAssistant();fixMeta();if(lang()==='en')translateEnglish();else if(lang()==='ar')restoreArabic();}catch(e){}busy=false;}
+function run(){if(busy||!document.body)return;busy=true;try{addCss();captureI18n();fixGlobe();fixOrder();fixMeta();if(lang()==='en')translateEnglish();else if(lang()==='ar')restoreArabic();}catch(e){}busy=false;}
 function schedule(){clearTimeout(timer);timer=setTimeout(run,120);}
-window.addEventListener('scroll',function(){fixAssistant();},{passive:true});
 window.addEventListener('hashchange',function(){schedule();setTimeout(run,400);});
 document.addEventListener('site-lang-change',function(ev){
  var next=(ev.detail&&ev.detail.lang)||lang();
