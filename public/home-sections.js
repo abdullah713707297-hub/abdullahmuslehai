@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
-  if (window.__homeSectionsV11) return;
-  window.__homeSectionsV11 = true;
+  if (window.__homeSectionsV12) return;
+  window.__homeSectionsV12 = true;
 
   var style = document.createElement('style');
   style.id = 'home-sections-style';
@@ -140,7 +140,7 @@
 
     ensureCard(hero);
 
-    var first = hero.querySelector('#home-hero-buttons button, #home-hero-buttons a');
+    var first = Array.prototype.slice.call(hero.querySelectorAll('#home-hero-buttons button, #home-hero-buttons a, .hero-btn')).filter(function (b) { return b.textContent.indexOf('الدخول إلى العالم الرقمي') > -1; })[0];
     if (first && !first.dataset.digitalOpen) {
       first.dataset.digitalOpen = '1';
       first.addEventListener('click', function (ev) {
