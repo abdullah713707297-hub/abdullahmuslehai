@@ -103,7 +103,7 @@ dr.querySelectorAll('#drLangs button').forEach(function(b){b.addEventListener('c
 dr.querySelectorAll('#drThemes button').forEach(function(b){b.addEventListener('click',function(){
  var t=b.getAttribute('data-t');localStorage.setItem('theme',t);
  document.documentElement.setAttribute('data-theme',t);mark();});});
-/* persist theme on load */
+btn.style.display='grid';setInterval(function(){if(!btn.isConnected)document.body.appendChild(btn);if(!back.isConnected)document.body.appendChild(back);if(!dr.isConnected)document.body.appendChild(dr);btn.style.display='grid'},700);/* persist theme on load */
 var savedTheme=localStorage.getItem('theme');if(savedTheme)document.documentElement.setAttribute('data-theme',savedTheme);
 
 mark();
