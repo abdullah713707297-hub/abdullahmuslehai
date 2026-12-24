@@ -4,7 +4,7 @@
 if(window.__fix10)return;window.__fix10=1;
 var css=[
 '.hero{padding-top:64px!important}',
-'.hero .badge{margin-top:0!important}',
+'.hero .badge,.hero-badge{margin-top:0!important}',
 '.hero h1,.hero h1 .gold,.hero h1 span{overflow:visible!important;line-height:1.3!important;padding-bottom:.22em!important}',
 '.fix-globe{display:none!important}',
 '.lang-switcher[data-fix10-ph]{display:none!important}',
@@ -94,7 +94,7 @@ function fixOrder(){
  if(seq.length<3)return;
  var ordered=true;for(var i=1;i<seq.length;i++){if(!(seq[i-1].compareDocumentPosition(seq[i])&Node.DOCUMENT_POSITION_FOLLOWING))ordered=false;}
  if(ordered&&seq[seq.length-1].compareDocumentPosition(footer)&Node.DOCUMENT_POSITION_FOLLOWING)return;
- seq.forEach(function(el){footer.parentElement.insertBefore(el,footer);});
+ var parent=(about&&about.parentElement)||(news&&news.parentElement)||footer.parentElement;var anchor=about?about.nextSibling:null;seq.forEach(function(el){parent.insertBefore(el,anchor);});
 }
 /* ---------- assistant: reserved, hidden until past hero ---------- */
 function fixAssistant(){
