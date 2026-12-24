@@ -55,7 +55,7 @@
   function apply() {
     document.querySelectorAll('button,a').forEach(el => { if (txt(el).includes(OLD)) replaceText(el, OLD, NEW); });
     const hero = document.querySelector('.hero');
-    if (!hero) return;
+    if (!hero) { const m = document.getElementById('home-about-mini'); if (m) m.remove(); return; } const adminEl = hero.querySelector('.admin'); if (adminEl && !adminEl.querySelector('.home-admin-text')) adminEl.innerHTML = '<span class="home-admin-text">' + txt(adminEl) + '</span>';
     const en = hero.querySelector('.en') || [...hero.querySelectorAll('*')].filter(e => /^Artificial Intelligence$/i.test(txt(e))).sort((a,b) => txt(a).length - txt(b).length)[0]; if (en) en.classList.add('home-en');
     if (en && txt(en) !== 'ARTIFICIAL INTELLIGENCE') en.textContent = 'ARTIFICIAL INTELLIGENCE';
     const btns = [...document.querySelectorAll('.hero-btn')];
@@ -89,7 +89,7 @@
       if (cta) replaceText(cta, 'افتح قسم الهواتف', 'استعرض قسم الهواتف');
       const chips = document.createElement('div');
       chips.className = 'home-company-chips';
-      ['Apple','Samsung','Xiaomi','Huawei','Honor'].forEach(c => {
+      ['Apple iPhone','Samsung','Xiaomi','Huawei','Honor'].forEach(c => {
         const sp = document.createElement('span'); sp.textContent = c; chips.appendChild(sp);
       });
       [heading, desc, img, chips, cta].forEach(n => { if (n) phones.appendChild(n); });
@@ -115,7 +115,7 @@
   let busy = false, timer = null;
   function run() { if (busy) return; busy = true; try { apply(); } catch (e) {} busy = false; }
   run();
-  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(run, 80); })
+  new MutationObserver(() => { if (!timer) timer = setTimeout(() => { timer = null; run(); }, 80); })
     .observe(document.body, { childList: true, subtree: true });
   [400, 1200, 3000].forEach(ms => setTimeout(run, ms));
 })();
