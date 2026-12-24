@@ -171,3 +171,101 @@
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
+
+
+/* Digital World: empty cinematic hero. Legacy content stays hidden;
+   .dw-page is a direct child of #digital-world. */
+(function () {
+  'use strict';
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  if (window.__dwHeroV1) return;
+  window.__dwHeroV1 = true;
+
+  var style = document.createElement('style');
+  style.id = 'dw-hero-style';
+  style.textContent = [
+    '#digital-world{--dw-bg:#04141f;--dw-surface:#0a2432;--dw-line:#1d4356;--dw-teal:#2dd4bf;--dw-soft:#5eead4;--dw-gold:#f5b544;--dw-ink:#eef7fa;--dw-muted:#a9c6d2;overflow-x:clip}',
+    'body.digital-open{background:#04141f}',
+    '#digital-world>.dw-legacy{display:none!important}',
+    'body.digital-open #digital-world.dw-ready>.dw-page{display:block!important}',
+    '.dw-page{width:100%;max-width:560px;margin:0 auto;box-sizing:border-box;color:var(--dw-ink)}',
+    '.dw-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}',
+    '.dw-back{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--dw-line);background:var(--dw-surface);color:var(--dw-ink);border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}',
+    '.dw-back:hover,.dw-back:focus-visible{border-color:var(--dw-teal);color:var(--dw-soft)}',
+    '.dw-head-title{margin:0;font-size:17px;font-weight:800;line-height:1.4;color:var(--dw-ink)}',
+    '.dw-hero{position:relative;overflow:hidden;box-sizing:border-box;width:100%;max-width:560px;margin:0 auto;padding:30px 22px 26px;border-radius:28px;text-align:center;color:var(--dw-ink);background:radial-gradient(420px 260px at 50% -60px,rgba(45,212,191,.22),rgba(45,212,191,0) 70%),linear-gradient(168deg,#0b2938,#061c28 55%,#04141f);border:1px solid rgba(45,212,191,.45);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(94,234,212,.18)}',
+    '.dw-emblem{position:relative;width:min(220px,72vw);aspect-ratio:1;margin:2px auto 18px}',
+    '.dw-ring{position:absolute;border-radius:50%;pointer-events:none}',
+    '.dw-ring-gold{inset:0;border:1.5px dashed rgba(245,181,68,.75);animation:dw-spin 46s linear infinite}',
+    '.dw-ring-teal{inset:15px;border:1.5px dashed rgba(45,212,191,.65);animation:dw-spin-rev 34s linear infinite}',
+    '.dw-ring-gold::after{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--dw-gold);box-shadow:0 0 12px rgba(245,181,68,.9)}',
+    '.dw-ring-teal::after{content:"";position:absolute;bottom:8px;right:22px;width:6px;height:6px;border-radius:50%;background:var(--dw-soft);box-shadow:0 0 12px rgba(94,234,212,.9)}',
+    '@keyframes dw-spin{to{transform:rotate(360deg)}}',
+    '@keyframes dw-spin-rev{to{transform:rotate(-360deg)}}',
+    '.dw-globe{position:absolute;top:50%;left:50%;width:148px;height:148px;max-width:68%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px rgba(45,212,191,.35))}',
+    '.dw-eyebrow{margin:0;direction:ltr;font-size:10.5px;font-weight:800;letter-spacing:.34em;text-indent:.34em;color:var(--dw-gold)}',
+    '.dw-title{margin:10px 0;font-family:Cairo,inherit;font-size:clamp(31px,9vw,37px);font-weight:900;line-height:1.35;background:linear-gradient(90deg,var(--dw-soft),var(--dw-teal));-webkit-background-clip:text;background-clip:text;color:transparent}',
+    '.dw-welcome{margin:0 auto;max-width:430px;font-size:15.5px;line-height:1.9;color:var(--dw-muted)}',
+    '.dw-divider{position:relative;width:64px;height:2px;margin:20px auto;border-radius:999px;background:linear-gradient(90deg,transparent,var(--dw-gold),transparent)}',
+    '.dw-soon{display:inline-flex;align-items:center;border:1px solid rgba(245,181,68,.55);background:rgba(245,181,68,.12);color:var(--dw-gold);border-radius:999px;padding:7px 18px;font-weight:800;line-height:1.5}',
+    '.dw-slot{box-sizing:border-box;min-height:96px;margin-top:22px;padding:16px;border:1.5px dashed var(--dw-line);border-radius:18px;background:rgba(10,36,50,.55);color:var(--dw-muted);display:flex;align-items:center;justify-content:center;line-height:1.8}',
+    '@media(max-width:560px){.dw-hero{padding:26px 18px 22px;border-radius:24px}.dw-head{margin-bottom:14px}}',
+    '@media(prefers-reduced-motion:reduce){.dw-ring{animation:none}}'
+  ].join('\n');
+  document.head.appendChild(style);
+
+  var globe =
+    '<svg class="dw-globe" viewBox="0 0 148 148" fill="none" aria-hidden="true" focusable="false">' +
+    '<circle cx="74" cy="74" r="70" stroke="#5eead4" stroke-width="1.5"/>' +
+    '<circle cx="74" cy="74" r="61" stroke="#1d4356" stroke-width="1"/>' +
+    '<ellipse cx="74" cy="74" rx="70" ry="26" stroke="#2dd4bf" stroke-width="1.2"/>' +
+    '<ellipse cx="74" cy="74" rx="70" ry="48" stroke="#1d4356" stroke-width="1"/>' +
+    '<ellipse cx="74" cy="74" rx="26" ry="70" stroke="#2dd4bf" stroke-width="1.2"/>' +
+    '<ellipse cx="74" cy="74" rx="48" ry="70" stroke="#1d4356" stroke-width="1"/>' +
+    '<path d="M4 74h140M74 4v140" stroke="#5eead4" stroke-width="1" opacity=".65"/>' +
+    '<path d="M22 38c18 10 86 10 104 0M22 110c18-10 86-10 104 0" stroke="#f5b544" stroke-width="1" opacity=".55"/>' +
+    '<circle cx="74" cy="74" r="4" fill="#f5b544"/>' +
+    '<circle cx="26" cy="48" r="3" fill="#5eead4"/><circle cx="122" cy="48" r="3" fill="#f5b544"/>' +
+    '<circle cx="26" cy="100" r="3" fill="#f5b544"/><circle cx="122" cy="100" r="3" fill="#5eead4"/>' +
+    '</svg>';
+
+  function build() {
+    var d = document.getElementById('digital-world');
+    if (!d || d.querySelector(':scope > .dw-page')) return;
+    var legacy = document.createElement('div');
+    legacy.className = 'dw-legacy';
+    legacy.hidden = true;
+    legacy.setAttribute('aria-hidden', 'true');
+    while (d.firstChild) legacy.appendChild(d.firstChild);
+    d.appendChild(legacy);
+    var page = document.createElement('section');
+    page.className = 'dw-page';
+    page.setAttribute('aria-label', 'العالم الرقمي');
+    page.innerHTML =
+      '<div class="dw-head"><button type="button" class="dw-back">→ رجوع</button>' +
+      '<h2 class="dw-head-title">العالم الرقمي</h2></div>' +
+      '<div class="dw-hero">' +
+      '<div class="dw-emblem" aria-hidden="true"><span class="dw-ring dw-ring-gold"></span>' +
+      '<span class="dw-ring dw-ring-teal"></span>' + globe + '</div>' +
+      '<p class="dw-eyebrow" lang="en">DIGITAL WORLD</p>' +
+      '<h3 class="dw-title">العالم الرقمي</h3>' +
+      '<p class="dw-welcome">هنا يبدأ عالمك الرقمي: بوابة واحدة تجمع كل ما يخص التقنية.</p>' +
+      '<div class="dw-divider" aria-hidden="true"></div>' +
+      '<span class="dw-soon">قريبًا</span>' +
+      '<div class="dw-slot">مساحة جاهزة لما نضيفه لاحقًا</div>' +
+      '</div>';
+    d.appendChild(page);
+    d.classList.add('dw-ready');
+    page.querySelector('.dw-back').addEventListener('click', function () {
+      window.__digitalOpen = false;
+      document.body.classList.remove('digital-open');
+      d.style.removeProperty('display');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  build();
+  if (window.MutationObserver) {
+    new MutationObserver(build).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
