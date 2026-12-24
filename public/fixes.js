@@ -79,3 +79,33 @@ addEventListener('hashchange',queue);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
 setTimeout(apply,400);setTimeout(apply,1200);
 })();
+
+/* Digital field pages (all 13): neat compact rectangular cards, like the site index */
+(()=>{
+const s=document.createElement('style');
+s.textContent=
+'.digital-cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin:10px 0}'+
+'.digital-cards-grid>.box{border-radius:12px!important;padding:12px 14px!important;margin:0!important;font-size:13px!important;line-height:1.65!important;text-align:start!important}'+
+'.digital-cards-grid>.box.wide{grid-column:1/-1}'+
+'.digital-cards-grid>.box h3{font-size:15px!important;margin:0 0 6px!important;line-height:1.4!important}'+
+'.digital-cards-grid>.box p,.digital-cards-grid>.box li{font-size:13px!important;line-height:1.65!important;margin:4px 0!important}'+
+'.digital-cards-grid>.box ul,.digital-cards-grid>.box ol{margin:4px 0!important;padding-inline-start:18px!important}'+
+'.digital-cards-grid>.box .chip{font-size:11px!important;padding:3px 8px!important;margin:2px!important}'+
+'@media(max-width:640px){.digital-cards-grid{grid-template-columns:1fr}}';
+document.head.appendChild(s);
+function arrange(){
+if(!/^#\/digital\/(1[0-2]|[0-9])\b/.test(location.hash))return;
+const app=document.querySelector('#app')||document.body;
+if(app.querySelector('.digital-cards-grid'))return;
+const boxes=[...app.querySelectorAll('section.box')].filter(b=>b.querySelector('h3'));
+if(boxes.length<3)return;
+const grid=document.createElement('div');grid.className='digital-cards-grid';
+boxes[0].parentNode.insertBefore(grid,boxes[0]);
+boxes.forEach((b,i)=>{if(i!==2&&i!==3)b.classList.add('wide');grid.appendChild(b);});
+}
+let q=false;const queue=()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;arrange();});}};
+new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener('hashchange',queue);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange);else arrange();
+setTimeout(arrange,400);setTimeout(arrange,1200);
+})();
