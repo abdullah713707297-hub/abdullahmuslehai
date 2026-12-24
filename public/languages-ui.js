@@ -54,8 +54,8 @@ function enhance(){
  var jobs=[];document.querySelectorAll('h3').forEach(function(h){
   var card=h;while(card.parentElement&&card.parentElement.querySelectorAll('h3').length===1&&card.parentElement.textContent.indexOf('نطق الاسم')>-1&&card.parentElement.textContent.length<3000&&!card.parentElement.querySelector('input')&&card.parentElement!==document.body)card=card.parentElement;
   if(card.dataset.langx||card.textContent.indexOf('نطق الاسم')<0||card.querySelector('input')||card.textContent.length>3000)return;jobs.push({h:h,card:card})});if(jobs.length&&jobs[0].card.parentElement&&jobs[0].card.parentElement.querySelector('input')){var grid=document.createElement('div');grid.className='langx-grid';jobs[0].card.parentNode.insertBefore(grid,jobs[0].card);jobs.forEach(function(j){grid.appendChild(j.card)})}jobs.forEach(function(job){var h=job.h,card=job.card;jobs.push({h:h,card:card})});if(jobs.length&&jobs[0].card.parentElement&&jobs[0].card.parentElement.querySelector('input')){var grid=document.createElement('div');grid.className='langx-grid';jobs[0].card.parentNode.insertBefore(grid,jobs[0].card);jobs.forEach(function(j){grid.appendChild(j.card)})}jobs.forEach(function(job){var h=job.h,card=job.card;card.dataset.langx='1';
-  var detail=card.innerHTML,title=h.textContent.trim();
-  var ps=card.querySelectorAll('p'),desc=ps.length?ps[0].textContent.trim():'';
+  var detail=card.__langDetail||card.innerHTML;card.__langDetail=detail;var title=h.textContent.trim();
+  var ps=card.querySelectorAll('p'),desc='';ps.forEach(function(p){if(p.textContent.trim().length>desc.length)desc=p.textContent.trim()});
   var txt=card.textContent,diff=(txt.match(/سهلة|متوسطة|صعبة/)||[''])[0],year=(txt.match(/(19|20)\d\d/)||[''])[0];
   var en=title.replace(/[^A-Za-z#+ ]/g,' ').trim(),ini=(en.split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2)||'<>').toUpperCase();
   if(card.parentElement&&!card.parentElement.querySelector('input'))card.parentElement.classList.add('langx-grid');
