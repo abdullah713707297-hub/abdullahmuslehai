@@ -11,7 +11,7 @@
   style.textContent = [
     'html,body{overflow-x:hidden;max-width:100%}',
     '#digital-world{display:none!important;width:100%;max-width:1100px;margin:0 auto;padding:10px 16px 30px;box-sizing:border-box}',
-    'body.digital-open #digital-world{display:block!important}',
+    'body.digital-open #digital-world{display:block!important}','body.digital-open .exact-hacker-card,body.digital-open #digital-world>*:not(.digital-head){display:none!important}',
     'body.digital-open .hero>*:not(.hero-top){display:none!important}',
     'body.digital-open .hero{min-height:0!important;padding-bottom:14px!important}','.hero-chips,.fix-chips{order:5!important}','#home-hero-buttons{order:6!important}','section.tool-day{order:7!important}',
     '.digital-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px}',
