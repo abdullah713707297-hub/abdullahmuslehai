@@ -6,8 +6,8 @@ if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
 var style=document.createElement('style');
 style.textContent=[
 'html,body{overflow-x:hidden;max-width:100%}',
-'#digital-world{display:none;width:100%;max-width:100%;box-sizing:border-box}',
-'body.digital-open #digital-world{display:block}',
+'#home-hero-buttons{order:40!important}.tool-day{order:50!important}','#digital-world{display:none!important;width:100%;max-width:100%;box-sizing:border-box}',
+'body.digital-open #digital-world{display:block!important}',
 'body.digital-open .hero>*:not(.hero-top){display:none!important}',
 '.digital-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px;max-width:100%}',
 '.digital-back{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:inherit;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;max-width:100%}',
@@ -155,8 +155,8 @@ function arrange(){
     digital.appendChild(child);
   });
   var about=digital.querySelector('.digital-about');if(!about){about=document.createElement('section');about.className='card digital-about';about.innerHTML='<h2>من أنا</h2><p>تعرّف على عبدالله مصلح وصانع هذا الموقع.</p><a class="open-link" href="#about">من أنا</a>';}digital.appendChild(about);var firstBtn=Array.prototype.filter.call(hero.querySelectorAll('a,button'),function(x){return x.textContent.indexOf('الدخول إلى العالم الرقمي')!==-1;})[0]||hero.querySelector('.hero-btn');
-  if(firstBtn&&!firstBtn.dataset.digitalOpen){
-    firstBtn.dataset.digitalOpen='1';
+  digital.appendChild(about);var firstBtn=Array.prototype.filter.call(hero.querySelectorAll('a,button'),function(x){return x.textContent.indexOf('الدخول إلى العالم الرقمي')!==-1;})[0]||hero.querySelector('.hero-btn');if(firstBtn&&!firstBtn.dataset.digitalOpen){
+    if(firstBtn&&!firstBtn.dataset.digitalOpen){firstBtn.dataset.digitalOpen='1';
     firstBtn.addEventListener('click',function(ev){
       ev.preventDefault();ev.stopPropagation();
       arrange();
@@ -172,7 +172,7 @@ fetch('/api/tools').then(function(r){return r.json();}).then(function(data){
   tick();
 }).catch(function(){});
 arrange();
-var tries=0;
-var timer=setInterval(function(){arrange();tries++;if(tries>40)clearInterval(timer);},500);
+/* keep sections in the digital area even if the app re-renders */
+setInterval(arrange,1000);
 setInterval(tick,1000);
 })();
