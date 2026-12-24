@@ -48,17 +48,17 @@ function enhance(){
   var box=document.createElement('div');box.className='langx-cats';
   box.innerHTML='<button type="button" class="langx-cats-head" aria-expanded="false"><span>🌐 العالم الرقمي</span><span class="langx-arrow">▾</span></button><div class="langx-cats-body"></div>';
   var body=box.querySelector('.langx-cats-body');chips.forEach(function(c){body.appendChild(c)});
-  var anchor=search.closest('div')||search;anchor.parentNode.insertBefore(box,anchor.nextSibling);
+  if(hero&&hero.parentNode&&hero.textContent.length<1500)hero.parentNode.insertBefore(box,hero.nextSibling);else{var anchor=search.closest('div')||search;anchor.parentNode.insertBefore(box,anchor.nextSibling)}
   box.querySelector('.langx-cats-head').addEventListener('click',function(){var open=box.classList.toggle('open');this.setAttribute('aria-expanded',open);box.querySelector('.langx-arrow').textContent=open?'▴':'▾'});
  }
- document.querySelectorAll('h3').forEach(function(h){
+ var jobs=[];document.querySelectorAll('h3').forEach(function(h){
   var card=h;while(card.parentElement&&card.parentElement.querySelectorAll('h3').length===1&&card.parentElement.textContent.indexOf('نطق الاسم')>-1&&card.parentElement.textContent.length<3000&&!card.parentElement.querySelector('input')&&card.parentElement!==document.body)card=card.parentElement;
-  if(card.dataset.langx||card.textContent.indexOf('نطق الاسم')<0||card.querySelector('input')||card.textContent.length>3000)return;card.dataset.langx='1';
+  if(card.dataset.langx||card.textContent.indexOf('نطق الاسم')<0||card.querySelector('input')||card.textContent.length>3000)return;jobs.push({h:h,card:card})});if(jobs.length&&jobs[0].card.parentElement&&jobs[0].card.parentElement.querySelector('input')){var grid=document.createElement('div');grid.className='langx-grid';jobs[0].card.parentNode.insertBefore(grid,jobs[0].card);jobs.forEach(function(j){grid.appendChild(j.card)})}jobs.forEach(function(job){var h=job.h,card=job.card;jobs.push({h:h,card:card})});if(jobs.length&&jobs[0].card.parentElement&&jobs[0].card.parentElement.querySelector('input')){var grid=document.createElement('div');grid.className='langx-grid';jobs[0].card.parentNode.insertBefore(grid,jobs[0].card);jobs.forEach(function(j){grid.appendChild(j.card)})}jobs.forEach(function(job){var h=job.h,card=job.card;card.dataset.langx='1';
   var detail=card.innerHTML,title=h.textContent.trim();
   var ps=card.querySelectorAll('p'),desc=ps.length?ps[0].textContent.trim():'';
   var txt=card.textContent,diff=(txt.match(/سهلة|متوسطة|صعبة/)||[''])[0],year=(txt.match(/(19|20)\d\d/)||[''])[0];
   var en=title.replace(/[^A-Za-z#+ ]/g,' ').trim(),ini=(en.split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2)||'<>').toUpperCase();
-  if(card.parentElement)card.parentElement.classList.add('langx-grid');
+  if(card.parentElement&&!card.parentElement.querySelector('input'))card.parentElement.classList.add('langx-grid');
   card.classList.add('langx-card');card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-label',title);
   card.innerHTML='<div class="langx-top"><div class="langx-ico">'+esc(ini)+'</div><div class="langx-name">'+esc(title)+'</div></div>'+(diff?'<span class="langx-pill">'+esc(diff)+'</span>':'')+(year?'<span class="langx-pill">'+esc(year)+'</span>':'')+'<div class="langx-desc">'+esc(desc)+'</div><div class="langx-more">التفاصيل ▾</div>';
   function open(){openModal(title,detail)}
