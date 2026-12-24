@@ -7,7 +7,7 @@ var items=[
  ['📱','الجوالات واللابتوبات','#/phones'],['🎓','التعليم من الصفر','#/languages'],
  ['📰','الأخبار','#/news'],['📊','الإحصائيات','#/stats'],['👤','من أنا','#about']];
 var css='
-#drBtn{position:fixed;top:12px;left:12px;z-index:100000;width:46px;height:46px;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:linear-gradient(145deg,#0b1e42,#07142e);color:#f3d27a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
+#drBtn{position:fixed;top:12px;left:12px;z-index:100000;width:54px;height:54px;border-radius:15px;border:2px solid rgba(212,175,55,.65);background:linear-gradient(145deg,#0b1e42,#07142e);color:#f3d27a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
 #drBack{position:fixed;inset:0;background:rgba(2,6,18,.62);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:100001}
 #drBack.on{opacity:1;pointer-events:auto}
 #dr{position:fixed;top:0;right:0;height:100dvh;width:min(88vw,365px);z-index:100002;direction:rtl;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#0c2149 0%,#07142e 55%,#050e22 100%);color:#fff;border-radius:26px 0 0 26px;border-left:1px solid rgba(212,175,55,.45);box-shadow:-18px 0 50px rgba(0,0,0,.5);transform:translateX(106%);transition:transform .38s cubic-bezier(.22,.9,.28,1);padding:20px 18px 26px;font-family:inherit}
@@ -41,7 +41,7 @@ var css='
 #dr .row button{flex:1;padding:10px 6px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
 #dr .row button.cur{background:#d4af37;color:#241a02;border-color:#d4af37}
 #dr .foot{text-align:center;color:#aebbd6;font-size:13.5px;margin-top:18px}
-@media(max-width:860px){#drBtn{display:block}.hero-top{padding-left:58px!important}.hero-top .lang-switcher{display:none!important}.hero-top nav,.hero-top select,.theme-pill,.lang-switcher,.lang-sel{display:none!important}}
+#drBtn{display:grid!important;place-items:center}.hero-top{padding-left:78px!important}.hero-top .lang-switcher{display:none!important}.hero-top nav,.hero-top select,.theme-pill,.lang-switcher,.lang-sel,.pagehead .homebtn:last-child{display:none!important}
 ';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var btn=document.createElement('button');btn.id='drBtn';btn.type='button';btn.setAttribute('aria-label','فتح القائمة');btn.setAttribute('aria-expanded','false');btn.textContent='☰';
