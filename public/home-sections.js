@@ -13,7 +13,7 @@
     '#digital-world{display:none!important;width:100%;max-width:1100px;margin:0 auto;padding:10px 16px 30px;box-sizing:border-box}',
     'body.digital-open #digital-world{display:block!important}','body.digital-open .exact-hacker-card,body.digital-open #digital-world>*:not(.digital-head){display:none!important}',
     'body.digital-open .hero>*:not(.hero-top){display:none!important}',
-    'body.digital-open .hero{min-height:0!important;padding-bottom:14px!important}','.hero-chips,.fix-chips{order:5!important}','#home-hero-buttons{order:6!important}','section.tool-day{order:7!important}',
+    'body.digital-open .hero{min-height:0!important;padding-bottom:14px!important}','.hero-chips,.fix-chips{order:5!important}','#home-hero-buttons{order:6!important}','section.tool-day{order:9!important}',
     '.digital-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px}',
     '.digital-back{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}',
     '.digital-title{margin:0;font-size:clamp(22px,5vw,34px);line-height:1.35}',
@@ -130,7 +130,7 @@
     }
     if (hero.nextElementSibling !== digital) main.insertBefore(digital, hero.nextSibling);
 
-    Array.prototype.slice.call(hero.children).forEach(function (child) { var keep = child.tagName === 'STYLE' || child.tagName === 'H1' || child.matches('.exact-hacker-card,.hero-top,.hero-badge,.hero-en,.admin,.hero-chips,.fix-chips,#home-hero-buttons,.fix-actions,.tool-day,.hero-btn,button.box'); if (!keep) child.remove(); }); Array.prototype.slice.call(main.children).forEach(function (child) {
+    Array.prototype.slice.call(hero.querySelectorAll('button.box')).forEach(function(b){if((b.textContent||'').indexOf('ما هو الذكاء الاصطناعي')>-1)b.remove();});Array.prototype.slice.call(hero.children).forEach(function (child) { var keep = child.tagName === 'STYLE' || child.tagName === 'H1' || child.matches('.exact-hacker-card,.hero-top,.hero-badge,.hero-en,.admin,.hero-chips,.fix-chips,#home-hero-buttons,.fix-actions,.tool-day,.hero-btn,button.box'); if (!keep) child.remove(); }); Array.prototype.slice.call(main.children).forEach(function (child) {
       if (child !== hero && child !== digital && child.tagName !== 'FOOTER' && child.tagName !== 'STYLE' && child.tagName !== 'SCRIPT') child.remove();
     });
     var wonder = hero.querySelector('.wonder-card');

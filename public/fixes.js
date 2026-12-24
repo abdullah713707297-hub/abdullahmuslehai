@@ -33,7 +33,7 @@ function fixHeader(){
  });
 }
 function findByText(txt,root=document){return $$('section,article,div,a,button',root).filter(e=>e.children.length<30&&(e.textContent||'').includes(txt)).sort((a,b)=>a.textContent.length-b.textContent.length)[0];}
-function homeOrder(){
+function homeOrder(){return;/*home-final*/
  const hero=$('.hero');if(!hero)return;
  const badge=$('.hero-badge',hero),h1=$('h1',hero);
  if(badge&&!$('.fix-hero-logo',hero)){const logo=document.createElement('img');logo.className='fix-hero-logo';logo.src='/logo.webp';logo.alt='شعار الذكاء الاصطناعي';badge.after(logo);}

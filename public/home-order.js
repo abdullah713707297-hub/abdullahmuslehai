@@ -61,7 +61,7 @@
     const enter = btns.find(e => txt(e).includes(NEW));
     const prog = btns.find(e => txt(e).includes('ما هي البرمجة')); if (prog && !hero.querySelector('.exact-hacker-card')) { const hacker=document.createElement('a'); hacker.className='exact-hacker-card'; hacker.href='#/hacker'; hacker.setAttribute('aria-label','تعليم الهاكر الأخلاقي'); hacker.innerHTML="<span class='ehc-icon'>🛡️</span><span class='ehc-text'><strong>تعليم الهاكر الأخلاقي</strong><small>أساسيات الأمن السيبراني والاختراق الأخلاقي خطوة بخطوة</small></span><span class='ehc-arrow'>←</span>"; prog.after(hacker); }
     document.querySelectorAll('.hero-cap').forEach(e => e.remove());
-    const staleBox=document.getElementById('home-hero-buttons');if(staleBox&&document.body.classList.contains('home-exact')&&!staleBox.children.length)staleBox.remove();if (enter && prog && !document.body.classList.contains('home-exact')) {
+    return;/*home-final*/const staleBox=document.getElementById('home-hero-buttons');if(staleBox&&document.body.classList.contains('home-exact')&&!staleBox.children.length)staleBox.remove();if (enter && prog && !document.body.classList.contains('home-exact')) {
       enter.classList.add('home-enter'); prog.classList.add('home-prog');
       let box = document.getElementById('home-hero-buttons');
       if (!box) {
