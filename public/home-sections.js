@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
-  if (window.__homeSectionsV12) return;
-  window.__homeSectionsV12 = true;
+  if (window.__homeSectionsV13) return;
+  window.__homeSectionsV13 = true;
 
   var style = document.createElement('style');
   style.id = 'home-sections-style';
@@ -110,7 +110,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function arrange() {
+  document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('button,a'); if (b && b.textContent.indexOf('الدخول إلى العالم الرقمي') > -1 && !document.body.classList.contains('digital-open')) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); arrange(); openDigital(); } }, true); function arrange() {
     var main = document.getElementById('app') || document.querySelector('main');
     if (!main) return;
     var hero = main.querySelector(':scope > .hero') || main.querySelector('.hero');
