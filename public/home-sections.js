@@ -102,7 +102,7 @@ function tick(){
   }
 }
 function ensureCard(hero){
-  if(document.querySelector('.tool-day')){card=document.querySelector('.tool-day');return;}
+  if(document.querySelector('.tool-day')){card=document.querySelector('.tool-day');var hb=Array.prototype.filter.call(hero.querySelectorAll('a,button'),function(x){return /الدخول إلى العالم|ما هي البرمجة/.test(x.textContent);});if(hb.length&&card.previousElementSibling!==hb[hb.length-1])hb[hb.length-1].after(card);return;}
   card=document.createElement('section');
   card.className='tool-day';card.setAttribute('aria-label','أداة اليوم');
   card.innerHTML='<div class="tool-day-inner"><div class="tool-day-top"><h2 class="tool-day-title">'+spark+'أداة اليوم</h2><span class="tool-day-badge">'+spark+'جديد اليوم</span></div><div class="tool-day-main"><img class="tool-day-logo" width="60" height="60" alt=""><div class="tool-day-text"><h3 class="tool-day-name">جارٍ تحميل أداة اليوم…</h3><p class="tool-day-desc"></p></div></div><div class="tool-day-actions"><a class="tool-day-try" href="#" target="_blank" rel="noopener noreferrer">جرّبها الآن '+arrow+'</a><span class="tool-day-count">'+clock+'<span>ينتهي بعد</span><time dir="ltr">00:00:00</time></span></div><div class="tool-day-progress" aria-hidden="true"><span></span></div></div>';
@@ -115,7 +115,7 @@ function ensureCard(hero){
 function arrange(){
   var hero=document.querySelector('.hero');
   if(!hero)return;
-  var parent=hero.closest('main')||hero.parentElement;
+  var parent=hero.parentElement;
   if(!parent)return;
   ensureCard(hero);
   var digital=document.getElementById('digital-world');
@@ -141,7 +141,7 @@ function arrange(){
     parent.querySelector('#tools')?directChild(parent.querySelector('#tools'),parent):findByHeading(parent,['الأدوات الذكية','أدوات الذكاء']),
     findByHeading(parent,['أحدث أخبار','أخبار الذكاء','أخبار']),
     findByHeading(parent,['الأدوات الجديدة','أدوات جديدة','الجديدة والمميزة']),
-    (parent.querySelector('.stats')||findByHeading(parent,['إحصائيات'])),
+    (findByHeading(parent,['إحصائيات'])||parent.querySelector('.stats')),
     findByHeading(parent,['من أنا'])
   ];
   var seen=[];
@@ -154,7 +154,7 @@ function arrange(){
     if(/drawer|menu|modal|overlay|toast|popup/i.test(child.className||''))return;
     digital.appendChild(child);
   });
-  var about=digital.querySelector('.digital-about');if(!about){about=document.createElement('section');about.className='card digital-about';about.innerHTML='<h2>من أنا</h2><p>تعرّف على عبدالله مصلح وصانع هذا الموقع.</p><a class="open-link" href="#about">من أنا</a>';}digital.appendChild(about);var firstBtn=hero.querySelector('.hero-btns a,.hero-btns button,.hero-btn');
+  var about=digital.querySelector('.digital-about');if(!about){about=document.createElement('section');about.className='card digital-about';about.innerHTML='<h2>من أنا</h2><p>تعرّف على عبدالله مصلح وصانع هذا الموقع.</p><a class="open-link" href="#about">من أنا</a>';}digital.appendChild(about);var firstBtn=Array.prototype.filter.call(hero.querySelectorAll('a,button'),function(x){return x.textContent.indexOf('الدخول إلى العالم الرقمي')!==-1;})[0]||hero.querySelector('.hero-btn');
   if(firstBtn&&!firstBtn.dataset.digitalOpen){
     firstBtn.dataset.digitalOpen='1';
     firstBtn.addEventListener('click',function(ev){
