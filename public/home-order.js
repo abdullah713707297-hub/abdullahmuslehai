@@ -8,8 +8,8 @@
     html,body{overflow-x:hidden!important;max-width:100%}
     .hero{padding-top:86px!important;box-sizing:border-box;max-width:100%}
     .hero-top{position:fixed!important;top:0;left:0;right:0;width:100%!important;max-width:none!important;z-index:1000;height:62px;min-height:62px;padding:7px 14px!important;display:flex;align-items:center;gap:10px;background:rgba(6,12,28,.93)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);box-sizing:border-box;margin:0!important}
-    .hero-top{justify-content:flex-start!important}.hero-top>img{order:2;position:static!important;transform:none!important;margin:0!important;left:auto!important;right:auto!important;width:44px!important;height:44px!important;flex:0 0 44px;border-radius:50%;object-fit:cover}
-    .hero-brand{order:1;min-width:0;flex:0 1 auto!important}.hero-top>*:not(.hero-brand):not(img):not(button){order:3;margin-inline-start:auto!important}.hero-top>button,.pagehead>button{order:2!important;position:static!important;transform:none!important;margin:0!important;left:auto!important;right:auto!important;flex:0 0 auto!important}
+    .hero-top{justify-content:flex-start!important}.hero-top>img{order:1;position:static!important;transform:none!important;margin:0!important;left:auto!important;right:auto!important;width:44px!important;height:44px!important;flex:0 0 44px;border-radius:50%;object-fit:cover}
+    .hero-brand{order:2;min-width:0;flex:0 1 auto!important}.hero-top>*:not(.hero-brand):not(img):not(button){order:3;margin-inline-start:auto!important}.hero-top>button,.pagehead>button{order:2!important;position:static!important;transform:none!important;margin:0!important;left:auto!important;right:auto!important;flex:0 0 auto!important}
     .hero-brand b,.hero-brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .theme-pill,.lang-switcher{flex:0 0 auto}
     .hero-badge{width:fit-content!important;max-width:92vw;margin-inline:auto!important;white-space:normal!important;text-align:center}
@@ -18,8 +18,8 @@
     .hero .admin{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:14px;text-align:center;width:min(640px,100%);max-width:640px;margin-inline:auto;flex-wrap:nowrap;white-space:nowrap}
     .hero .admin::before{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d4af37)}
     .hero .admin::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d4af37,transparent)}
-    #home-hero-buttons{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px auto 10px;width:min(560px,100%)}
-    .home-enter,.home-prog{width:100%!important;max-width:560px;min-height:58px;padding:14px 20px!important;border-radius:16px!important;font-size:clamp(16px,4.6vw,20px)!important;font-weight:800;white-space:normal!important;line-height:1.5;text-align:center;box-sizing:border-box;cursor:pointer}
+    #home-hero-buttons{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:26px auto 10px;width:min(92vw,560px);max-width:100%;box-sizing:border-box}
+    .home-enter,.home-prog{width:100%!important;max-width:560px;min-height:58px;padding:14px 20px!important;border-radius:16px!important;font-size:clamp(16px,4.6vw,20px)!important;white-space:nowrap!important;box-sizing:border-box;font-weight:800;white-space:normal!important;line-height:1.5;text-align:center;box-sizing:border-box;cursor:pointer}
     .home-enter{background:linear-gradient(135deg,#19e3c2,#0aa8c7 55%,#0784b8)!important;color:#fff!important;border:0!important;box-shadow:0 12px 30px rgba(10,180,190,.35)}
     .home-prog{background:transparent!important;color:#f2c94c!important;border:2px solid #d4af37!important;box-shadow:none!important}
     .hero-cap{display:none!important}    .home-admin-text{width:auto!important;flex:0 0 auto!important;display:inline!important}    .wonder-card,.wonder-card:hover,.wonder-card *,#typeBox{animation:none!important;transform:none!important;transition:none!important}.wonder-card{contain:layout}#typeBox{height:64px!important;min-height:64px!important;max-height:64px!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important}
