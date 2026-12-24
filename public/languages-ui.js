@@ -26,9 +26,9 @@ var css=document.createElement('style');css.textContent=[
 ].join('');document.head.appendChild(css);
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function openModal(title,html){if(!css.isConnected)document.head.appendChild(css);
- var m=document.createElement('div');m.className='langx-modal';
+ var m=document.createElement('div');m.className='langx-modal';m.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
  m.innerHTML='<div class="langx-box" role="dialog" aria-label="'+esc(title)+'"><button class="langx-close" aria-label="إغلاق">×</button><div class="langx-detail">'+html+'</div></div>';
- document.body.appendChild(m);document.body.style.overflow='hidden';
+ document.body.appendChild(m);m.querySelector('.langx-box').style.cssText='background:#0f2417;color:#f3f4f6;border:1px solid rgba(234,179,8,.5);border-radius:20px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:22px;position:relative';document.body.style.overflow='hidden';
  function close(){m.remove();document.body.style.overflow=''}
  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.langx-close'))close()});
  var pron=m.querySelectorAll('button');pron.forEach(function(b){if(b.textContent.indexOf('نطق')>-1)b.addEventListener('click',function(){try{var u=new SpeechSynthesisUtterance(title.replace(/[^A-Za-z#+ ]/g,' ').trim()||title);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}})});
