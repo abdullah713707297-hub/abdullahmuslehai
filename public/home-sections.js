@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
-  if (window.__homeSectionsV13) return;
-  window.__homeSectionsV13 = true;
+  if (window.__homeSectionsV14) return;
+  window.__homeSectionsV14 = true;
 
   var style = document.createElement('style');
   style.id = 'home-sections-style';
@@ -102,11 +102,11 @@
   }
 
   function openDigital() {
-    document.body.classList.add('digital-open');
+    window.__digitalOpen = true; document.body.classList.add('digital-open'); var d = document.getElementById('digital-world'); if (d) d.style.setProperty('display', 'block', 'important');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function closeDigital() {
-    document.body.classList.remove('digital-open');
+    window.__digitalOpen = false; document.body.classList.remove('digital-open'); var d = document.getElementById('digital-world'); if (d) d.style.removeProperty('display');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -114,7 +114,7 @@
     var main = document.getElementById('app') || document.querySelector('main');
     if (!main) return;
     var hero = main.querySelector(':scope > .hero') || main.querySelector('.hero');
-    if (!hero) { document.body.classList.remove('digital-open'); return; }
+    if (!hero) { window.__digitalOpen = false; document.body.classList.remove('digital-open'); var d = document.getElementById('digital-world'); if (d) d.style.removeProperty('display'); return; }
 
     var digital = main.querySelector(':scope > #digital-world');
     if (!digital) {
@@ -123,7 +123,7 @@
       digital.innerHTML = '<div class="digital-head"><button type="button" class="digital-back">→ رجوع</button><h2 class="digital-title">🌐 العالم الرقمي</h2></div>';
       main.insertBefore(digital, hero.nextSibling);
     }
-    var back = digital.querySelector('.digital-back');
+    if (window.__digitalOpen) { document.body.classList.add('digital-open'); digital.style.setProperty('display', 'block', 'important'); } var back = digital.querySelector('.digital-back');
     if (back && !back.dataset.bound) {
       back.dataset.bound = '1';
       back.addEventListener('click', closeDigital);
