@@ -458,7 +458,7 @@ var css=[
 '@media(max-width:600px){.hero-top,.pagehead,header,.topbar{min-height:60px!important;padding:7px 68px 7px 8px!important;gap:7px!important}.side-brand{gap:7px!important}.side-brand img{width:38px!important;height:38px!important;min-width:38px!important;border-radius:10px!important}.side-brand span{font-size:17px!important}.pagehead h2{font-size:15px!important;line-height:1.35!important}#drBtn{right:8px!important;top:8px!important;width:44px!important;height:44px!important}.side-brand-fixed{left:8px!important;top:7px!important}}',
 '@media(max-width:380px){.side-brand span{font-size:15px!important}.side-brand img{width:34px!important;height:34px!important;min-width:34px!important}.hero-top,.pagehead,header,.topbar{padding-right:62px!important}}'
 ].join('');
-function brand(fixed){var d=document.createElement('div');d.className='side-brand'+(fixed?' side-brand-fixed':'');d.setAttribute('role','link');d.setAttribute('tabindex','0');d.setAttribute('aria-label','الذكاء الاصطناعي — الرئيسية');d.innerHTML='<img src="/logo.webp" alt="الذكاء الاصطناعي"><span>الذكاء الاصطناعي</span>';function go(){location.hash='#/';}d.addEventListener('click',go);d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});return d;}
+function brand(fixed){var d=document.createElement('div');d.className='side-brand'+(fixed?' side-brand-fixed':'');d.setAttribute('role','link');d.setAttribute('tabindex','0');d.setAttribute('aria-label','عبدالله مصلح — من أنا');d.innerHTML='<img src="/favicon.jpg" alt="عبدالله مصلح"><span>الذكاء الاصطناعي</span>';function go(){location.hash='#about';}d.addEventListener('click',go);d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});return d;}
 var busy=false;
 function apply(){
 if(busy||!document.body)return;busy=true;
@@ -486,10 +486,10 @@ function ensure(){
 if(!document.body)return;
 document.querySelectorAll('.side-brand:not(.side-brand-fixed)').forEach(function(e){e.remove();});
 if(document.querySelector('.side-brand-fixed'))return;
-var d=document.createElement('div');d.className='side-brand side-brand-fixed';d.setAttribute('role','link');d.setAttribute('tabindex','0');d.setAttribute('aria-label','الذكاء الاصطناعي — الرئيسية');
-d.innerHTML='<img src="/logo.webp" alt="الذكاء الاصطناعي"><span>الذكاء الاصطناعي</span>';
-d.addEventListener('click',function(){location.hash='#/';});
-d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.hash='#/';}});
+var d=document.createElement('div');d.className='side-brand side-brand-fixed';d.setAttribute('role','link');d.setAttribute('tabindex','0');d.setAttribute('aria-label','عبدالله مصلح — من أنا');
+d.innerHTML='<img src="/favicon.jpg" alt="عبدالله مصلح"><span>الذكاء الاصطناعي</span>';
+d.addEventListener('click',function(){location.hash='#about';});
+d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.hash='#about';}});
 document.body.appendChild(d);
 }
 ensure();window.addEventListener('hashchange',function(){setTimeout(ensure,60);});
