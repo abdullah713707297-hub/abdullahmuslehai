@@ -58,9 +58,9 @@ function indexCompact(){window.idxFilter=function(){var q=document.getElementByI
 async function subscribe(){const email=document.getElementById('subEmail').value;const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});const d=await r.json();document.getElementById('subMsg').textContent=r.ok?'تم الاشتراك ✅':(d.error||'حدث خطأ')}
 function toolsPage(){app.innerHTML=topbar('أدوات الذكاء الاصطناعي')+`<div class="wrap">
  <h3>ابحث عن أداة</h3><input placeholder="ابحث باسم الأداة أو الشركة..." value="${esc(query)}" oninput="query=this.value;renderTools()">
- <div class="boxes"><button class="box ${cat==='all'?'on':''}" onclick="cat='all';toolsPage()">كل الأدوات (${TOOLS.length})</button>
+ <details class="card" style="margin:10px auto;max-width:980px;padding:12px 16px"><summary style="cursor:pointer;font-weight:900;text-align:center">وصف مختصر للأدوات</summary><div class="boxes" style="margin-top:12px"><button class="box ${cat==='all'?'on':''}" onclick="cat='all';toolsPage()">كل الأدوات (${TOOLS.length})</button>
  ${CATS.map(c=>`<button class="box ${cat===c.id?'on':''}" onclick="cat='${c.id}';toolsPage()">${esc(c.title)} (${TOOLS.filter(t=>t.category===c.id).length})</button>`).join('')}
- <button class="box ${favOnly?'on':''}" onclick="favOnly=!favOnly;toolsPage()">⭐ مفضلتي (${favs.size})</button></div>
+ </div></details><div class="boxes"><button class="box ${favOnly?'on':''}" onclick="favOnly=!favOnly;toolsPage()">⭐ مفضلتي (${favs.size})</button></div>
  <div id="toolGrid"></div>
  <div id="ownerAdd" style="display:none"><h3>أضف أداة جديدة (لصاحب الموقع فقط)</h3>
  <input id="ntName" placeholder="اسم الأداة"><input id="ntCompany" placeholder="الشركة">
@@ -72,12 +72,8 @@ function toolsPage(){app.innerHTML=topbar('أدوات الذكاء الاصطن�
 function visibleTools(){return TOOLS.filter(t=>(cat==='all'||t.category===cat)&&(!favOnly||favs.has(String(t.id)))&&(!query||(t.name+' '+t.company+' '+t.description).toLowerCase().includes(query.toLowerCase())))}
 function renderTools(){const list=visibleTools();const g=document.getElementById('toolGrid');if(!g)return;
  g.innerHTML=`<p class="muted">يظهر الآن ${list.length} من ${TOOLS.length} أداة</p><div class="grid">${list.map(t=>`
- <div class="card tool"><div style="height:110px;border-radius:16px;margin-bottom:12px;background:linear-gradient(135deg,#06303d,#0a5a4d);display:flex;align-items:center;justify-content:center"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(t.url).hostname)}&sz=128" alt="${esc(t.name)}" style="width:72px;height:72px;border-radius:18px;background:#fff;padding:8px;object-fit:contain" onerror="this.style.display='none'"></div><h3 onclick="go('#/tool/${t.id}')">${esc(t.name)}</h3>
- <span class="badge">${esc(catName(t.category))}</span>${t.hasFree?'<span class="badge">فيه مجاني</span>':''}${t.strongArabic?'<span class="badge">عربية قوية</span>':''}
- <p>${esc(t.description)}</p><p class="muted">${esc(t.company)} · ${esc(t.pricing)}</p>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="box" aria-pressed="${favs.has(String(t.id))}" style="flex:1 1 100%;${favs.has(String(t.id))?'background:#f5c542;color:#111;border-color:#f5c542;font-weight:800':''}" onclick="toggleFav('${t.id}')">${favs.has(String(t.id))?'⭐ في المفضلة ✓':'☆ مفضلة'}</button>
- <button type="button" class="box" style="flex:1;border-radius:14px;padding:12px 8px" onclick="go('#/tool/${t.id}')">📖 وصف الأداة</button>
- <a class="box" style="flex:1;border-radius:14px;padding:12px 8px;text-align:center;text-decoration:none" href="${esc(t.url)}" target="_blank" rel="noopener" onclick="clickTool(${t.id})">الموقع الرسمي</a></div></div>`).join('')}</div>`;
+ <div class="card tool" role="button" tabindex="0" style="cursor:pointer" onclick="go('#/tool/${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('#/tool/${t.id}')} "><div style="height:110px;border-radius:16px;margin-bottom:12px;background:linear-gradient(135deg,#06303d,#0a5a4d);display:flex;align-items:center;justify-content:center"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(new URL(t.url).hostname)}&sz=128" alt="${esc(t.name)}" style="width:72px;height:72px;border-radius:18px;background:#fff;padding:8px;object-fit:contain" onerror="this.style.display='none'"></div><h3 onclick="go('#/tool/${t.id}')">${esc(t.name)}</h3>
+ <span class="badge">${esc(catName(t.category))}</span>${t.hasFree?'<span class="badge">فيه مجاني</span>':''}${t.strongArabic?'<span class="badge">عربية قوية</span>':''}</div>`).join('')}</div>`;
  }
 function toggleFav(id){id=String(id);favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem('favs',JSON.stringify([...favs]));if(location.hash.startsWith('#/tool/'))toolPage(id);else toolsPage()}
 function clickTool(id){fetch('/api/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({toolId:id})}).catch(()=>{})}
@@ -90,7 +86,7 @@ async function shareTool(id){const url=location.origin+location.pathname+'#/tool
  app.innerHTML=topbar('وصف الأداة')+toolDetailHTML(t)+`<div class="wrap" style="max-width:900px"><h3>قيّم الأداة</h3><div class="stars">${[1,2,3,4,5].map(n=>`<button onclick="myRating=${n};toolPage(${id})" class="${n<=myRating?'on':''}">★</button>`).join('')}</div>
  <textarea id="comment" placeholder="تعليقك (اختياري)"></textarea><button class="btn" onclick="rate(${id})">انشر التقييم</button><p id="rateMsg"></p>
  <h3>التعليقات</h3><div id="comments">جارٍ التحميل...</div>
- <h3>أدوات من نفس الفئة</h3><div class="grid">${rel.map(x=>`<div class="card tool"><h3 onclick="go('#/tool/${x.id}')">${esc(x.name)}</h3><p>${esc(x.description)}</p></div>`).join('')}</div></div>`;
+ <h3>أدوات من نفس الفئة</h3><div class="grid">${rel.map(x=>`<div class="card tool"><h3 onclick="go('#/tool/${x.id}')">${esc(x.name)}</h3><p><span class="badge">${esc(catName(x.category))}</span>${x.hasFree?' <span class="badge">مجاني</span>':''}</p></div>`).join('')}</div></div>`;
  const r=await fetch('/api/comments?toolId='+id);const d=await r.json();
  document.getElementById('comments').innerHTML=d.comments.length?d.comments.map(c=>`<div class="msg">${'★'.repeat(c.rating)} ${esc(c.comment)}</div>`).join(''):'<p class="muted">لا تعليقات بعد</p>'}
 async function rate(id){if(!myRating){rateMsg.textContent='اختر عدد النجوم أولاً';return}
