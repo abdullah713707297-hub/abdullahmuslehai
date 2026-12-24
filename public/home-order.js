@@ -33,7 +33,7 @@
     #home-about-mini span{opacity:.88;line-height:1.7}
     .home-footer{padding-bottom:100px!important}
     .home-footer-line{border:0;border-top:1px solid rgba(212,175,55,.55);width:min(680px,90%);margin:18px auto}
-    @media(max-width:480px){.hero{padding-inline:16px!important}.hero .en,.home-en{letter-spacing:.2em!important}.hero-top{padding-inline:10px!important}}
+    #typeBox,.hero .wonder-card #typeBox{height:64px!important;min-height:64px!important;max-height:64px!important;overflow:hidden!important;box-sizing:border-box!important;animation:none!important;transition:none!important;transform:none!important}@media(max-width:480px){.hero{padding-inline:16px!important}.hero .en,.home-en{letter-spacing:.2em!important}.hero-top{padding-inline:10px!important}}
   `;
   if (!document.getElementById('home-order-style')) {
     const s = document.createElement('style');
@@ -61,7 +61,7 @@
     const enter = btns.find(e => txt(e).includes(NEW));
     const prog = btns.find(e => txt(e).includes('ما هي البرمجة'));
     document.querySelectorAll('.hero-cap').forEach(e => e.remove());
-    if (enter && prog) {
+    const staleBox=document.getElementById('home-hero-buttons');if(staleBox&&document.body.classList.contains('home-exact')&&!staleBox.children.length)staleBox.remove();if (enter && prog && !document.body.classList.contains('home-exact')) {
       enter.classList.add('home-enter'); prog.classList.add('home-prog');
       let box = document.getElementById('home-hero-buttons');
       if (!box) {
