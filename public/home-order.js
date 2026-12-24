@@ -1,0 +1,121 @@
+/* Homepage order per spec: slim fixed header, hero, buttons, AI card,
+   wonder moment, phones card, existing sections, mini about, footer.
+   Reuses existing DOM/handlers so identity, content and functions stay. */
+(() => {
+  const OLD = 'الدخول إلى الموقع';
+  const NEW = 'الدخول إلى العالم الرقمي والتكنولوجيا';
+  const css = `
+    html,body{overflow-x:hidden!important;max-width:100%}
+    .hero{padding-top:86px!important;box-sizing:border-box;max-width:100%}
+    .hero-top{position:fixed!important;top:0;left:0;right:0;z-index:1000;height:62px;min-height:62px;padding:7px 14px!important;display:flex;align-items:center;gap:10px;background:rgba(6,12,28,.93)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);box-sizing:border-box;margin:0!important}
+    .hero-top>img{width:44px!important;height:44px!important;flex:0 0 44px;border-radius:50%;object-fit:cover}
+    .hero-brand{min-width:0;flex:1}
+    .hero-brand b,.hero-brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .theme-pill,.lang-switcher{flex:0 0 auto}
+    .hero-badge{width:fit-content!important;max-width:92vw;margin-inline:auto!important;white-space:normal!important;text-align:center}
+    .hero h1 .w,.hero h1 .g{display:block!important;font-size:clamp(46px,13vw,78px)!important;line-height:1.35!important;margin:0!important}
+    .hero .en{letter-spacing:.32em!important;text-transform:uppercase;text-align:center;font-size:clamp(11px,3.4vw,15px)!important;white-space:normal;overflow-wrap:anywhere}
+    .hero .admin{display:flex!important;align-items:center;justify-content:center;gap:14px;text-align:center;max-width:640px;margin-inline:auto}
+    .hero .admin::before{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d4af37)}
+    .hero .admin::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d4af37,transparent)}
+    #home-hero-buttons{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px auto 10px;width:min(560px,100%)}
+    .home-enter,.home-prog{width:100%!important;max-width:560px;min-height:58px;padding:14px 20px!important;border-radius:16px!important;font-size:clamp(16px,4.6vw,20px)!important;font-weight:800;white-space:normal!important;line-height:1.5;text-align:center;box-sizing:border-box;cursor:pointer}
+    .home-enter{background:linear-gradient(135deg,#19e3c2,#0aa8c7 55%,#0784b8)!important;color:#fff!important;border:0!important;box-shadow:0 12px 30px rgba(10,180,190,.35)}
+    .home-prog{background:transparent!important;color:#f2c94c!important;border:2px solid #d4af37!important;box-shadow:none!important}
+    .hero-cap{display:none!important}
+    .home-reveal{display:block;margin:14px auto 2px;background:linear-gradient(135deg,#f6d365,#d4af37);color:#231a00;border:0;border-radius:999px;padding:10px 24px;font-weight:800;cursor:pointer;font-size:16px}
+    .home-phones{display:flex!important;flex-direction:column;gap:12px;overflow:hidden}
+    .home-phones img{width:100%!important;height:auto!important;max-height:340px;object-fit:cover;border-radius:16px}
+    .home-company-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .home-company-chips span{border:1px solid rgba(45,212,191,.55);color:#5eead4;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+    #home-about-mini{display:flex;align-items:center;gap:14px;width:min(680px,calc(100% - 32px));margin:28px auto;padding:16px;border:1px solid rgba(212,175,55,.45);border-radius:20px;color:inherit;text-decoration:none;box-sizing:border-box;background:rgba(255,255,255,.04)}
+    #home-about-mini img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:0 0 58px}
+    #home-about-mini b{display:block;font-size:19px;margin-bottom:4px}
+    #home-about-mini span{opacity:.88;line-height:1.7}
+    .home-footer{padding-bottom:100px!important}
+    .home-footer-line{border:0;border-top:1px solid rgba(212,175,55,.55);width:min(680px,90%);margin:18px auto}
+    @media(max-width:480px){.hero{padding-inline:16px!important}.hero .en{letter-spacing:.2em!important}.hero-top{padding-inline:10px!important}}
+  `;
+  if (!document.getElementById('home-order-style')) {
+    const s = document.createElement('style');
+    s.id = 'home-order-style'; s.textContent = css;
+    document.head.appendChild(s);
+  }
+  const txt = e => ((e && (e.innerText || e.textContent)) || '').trim();
+  function replaceText(el, from, to) {
+    let done = false;
+    el.querySelectorAll('*').forEach(n => n.childNodes.forEach(c => {
+      if (c.nodeType === 3 && c.textContent.includes(from)) { c.textContent = c.textContent.replaceAll(from, to); done = true; }
+    }));
+    el.childNodes.forEach(c => {
+      if (c.nodeType === 3 && c.textContent.includes(from)) { c.textContent = c.textContent.replaceAll(from, to); done = true; }
+    });
+    if (!done && txt(el).includes(from)) el.textContent = txt(el).replaceAll(from, to);
+  }
+  function apply() {
+    document.querySelectorAll('button,a').forEach(el => { if (txt(el).includes(OLD)) replaceText(el, OLD, NEW); });
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    const en = hero.querySelector('.en');
+    if (en && txt(en) !== 'ARTIFICIAL INTELLIGENCE') en.textContent = 'ARTIFICIAL INTELLIGENCE';
+    const btns = [...document.querySelectorAll('.hero-btn')];
+    const enter = btns.find(e => txt(e).includes(NEW));
+    const prog = btns.find(e => txt(e).includes('ما هي البرمجة'));
+    document.querySelectorAll('.hero-cap').forEach(e => e.remove());
+    if (enter && prog) {
+      enter.classList.add('home-enter'); prog.classList.add('home-prog');
+      let box = document.getElementById('home-hero-buttons');
+      if (!box) {
+        box = document.createElement('div'); box.id = 'home-hero-buttons';
+        const admin = hero.querySelector('.admin');
+        if (admin) admin.after(box); else hero.appendChild(box);
+      }
+      if (box.children[0] !== enter || box.children[1] !== prog) { box.appendChild(enter); box.appendChild(prog); }
+    }
+    const typeBox = document.getElementById('typeBox');
+    if (typeBox && !typeBox.querySelector('.home-reveal') && !txt(typeBox).includes('اكشف الجواب')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'home-reveal'; b.textContent = 'اكشف الجواب';
+      typeBox.appendChild(b); /* click bubbles to the existing reveal handler */
+    }
+    const phones = document.querySelector('a[href="#phones"]');
+    if (phones && !phones.dataset.homeOrdered) {
+      const heading = phones.querySelector('h1,h2,h3,h4');
+      const desc = [...phones.querySelectorAll('p')].sort((a,b) => txt(b).length - txt(a).length)[0];
+      const img = phones.querySelector('img');
+      const cta = [...phones.querySelectorAll('*')]
+        .filter(e => /افتح قسم الهواتف|استعرض قسم الهواتف/.test(txt(e)))
+        .sort((a,b) => txt(a).length - txt(b).length)[0];
+      if (cta) replaceText(cta, 'افتح قسم الهواتف', 'استعرض قسم الهواتف');
+      const chips = document.createElement('div');
+      chips.className = 'home-company-chips';
+      ['Apple','Samsung','Xiaomi','Huawei','Honor'].forEach(c => {
+        const sp = document.createElement('span'); sp.textContent = c; chips.appendChild(sp);
+      });
+      [heading, desc, img, chips, cta].forEach(n => { if (n) phones.appendChild(n); });
+      phones.classList.add('home-phones');
+      phones.dataset.homeOrdered = '1';
+    }
+    const footer = document.querySelector('footer');
+    if (footer) {
+      footer.classList.add('home-footer');
+      if (!footer.querySelector('.home-footer-line')) {
+        const hr = document.createElement('hr'); hr.className = 'home-footer-line';
+        const p = footer.querySelector('p');
+        if (p) footer.insertBefore(hr, p); else footer.appendChild(hr);
+      }
+      if (!document.getElementById('home-about-mini') && footer.parentNode) {
+        const a = document.createElement('a');
+        a.id = 'home-about-mini'; a.href = '#about';
+        a.innerHTML = '<img src="/favicon.jpg" alt="عبدالله مصلح"><div><b>من أنا؟</b><span>عبدالله مصلح — صانع محتوى تقني مهتم بالذكاء الاصطناعي والتكنولوجيا. اضغط لقراءة نبذتي.</span></div>';
+        footer.parentNode.insertBefore(a, footer);
+      }
+    }
+  }
+  let busy = false, timer = null;
+  function run() { if (busy) return; busy = true; try { apply(); } catch (e) {} busy = false; }
+  run();
+  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(run, 80); })
+    .observe(document.body, { childList: true, subtree: true });
+  [400, 1200, 3000].forEach(ms => setTimeout(run, ms));
+})();
