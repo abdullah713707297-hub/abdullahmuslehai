@@ -32,7 +32,7 @@ async function initDb() {
   console.log('قاعدة البيانات جاهزة');
 }
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
 function sendJson(res, code, obj) {
   const body = JSON.stringify(obj);
@@ -201,7 +201,7 @@ const server = http.createServer((req, res) => {
     if (err) {
       return fs.readFile(path.join(__dirname, 'public', 'index.html'), (e2, d2) => {
         res.writeHead(e2 ? 404 : 200, { 'Content-Type': MIME['.html'] });
-        res.end(e2 ? 'غير موجود' : d2);
+        let html=e2?'غير موجود':d2.toString();const tm=url.pathname.match(/^\/tool\/(.+)/);if(tm&&!e2){const name=decodeURIComponent(tm[1]).replace(/-/g,' ').replace(/[<>&"']/g,'');const og='<meta property="og:title" content="'+name+' | عبدالله مصلح"><meta property="og:description" content="'+name+' — أداة ذكاء اصطناعي على موقع عبدالله مصلح"><meta property="og:url" content="https://abdullahmuslehai.onrender.com/tool/'+tm[1]+'"><meta name="twitter:title" content="'+name+' | عبدالله مصلح">';html=html.replace('</head>',og+'</head>').replace(/<title>[^<]*<\/title>/,'<title>'+name+' | عبدالله مصلح</title>');}res.end(html);
       });
     }
     res.writeHead(200, { 'Content-Type': MIME[path.extname(full)] || 'application/octet-stream' });
