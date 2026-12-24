@@ -410,7 +410,7 @@ if(location.hash==='#about')openAbout();
 <style>.wrap:has(>div.box>h3){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.wrap:has(>div.box>h3)>*:not(div.box){grid-column:1/-1}.wrap>div.box{border-radius:12px!important;padding:12px 14px!important;margin:0!important;font-size:13px!important;line-height:1.65!important;text-align:start!important}.wrap>div.box:nth-of-type(1),.wrap>div.box:nth-of-type(2),.wrap>div.box:nth-of-type(5){grid-column:1/-1}.wrap>div.box h3{font-size:15px!important;margin:0 0 6px!important;line-height:1.4!important}.wrap>div.box p,.wrap>div.box li{font-size:13px!important;line-height:1.65!important;margin:4px 0!important}.wrap>div.box ul,.wrap>div.box ol{margin:4px 0!important;padding-inline-start:18px!important}@media(max-width:640px){.wrap:has(>div.box>h3){grid-template-columns:1fr}}</style></html>
 
 <!-- Homepage: new exact + hacker + tool of the day + footer only. Old homepage sections are deleted, not hidden. -->
-<style>#digital-world{display:none!important}</style>
+
 <script>
 (function(){
 'use strict';
@@ -419,12 +419,10 @@ var busy=false;
 function clean(){
  if(busy||!isHome())return;busy=true;
  try{
-  window.__digitalOpen=false;
-  document.body.classList.remove('digital-open');
-  document.querySelectorAll('#digital-world,.digital-world,#home-about-mini,.wonder-card,.site-index').forEach(function(e){e.remove();});
+  document.querySelectorAll('#home-about-mini,.wonder-card,.site-index').forEach(function(e){e.remove();});
   var app=document.getElementById('app');if(!app)return;
   var hero=app.querySelector('.hero');if(!hero)return;
-  function keepWrap(c){return c===hero||c.contains(hero)||c.matches('footer,.footer,header,nav,script,style')||!!c.querySelector(':scope > footer');}
+  function keepWrap(c){return c===hero||c.contains(hero)||c.matches('footer,.footer,header,nav,script,style,#digital-world')||!.querySelector(':scope > footer');}
   Array.from(app.children).forEach(function(c){if(!keepWrap(c))c.remove();});
   if(hero.parentElement&&hero.parentElement!==app){Array.from(hero.parentElement.children).forEach(function(c){if(!keepWrap(c))c.remove();});}
   var keep='h1,.hero-top,.hero-en,.hero-badge,.admin,.hero-admin,.admin-card,.hero-chips,.fix-chips,#home-hero-buttons,.fix-actions,.hero-btn,.hero-btns,button.box,.exact-hacker-card,.tool-day,#home-tool-day,script,style';
@@ -436,11 +434,7 @@ function schedule(){if(timer)return;timer=setTimeout(function(){timer=null;clean
 document.addEventListener('click',function(e){
  if(!isHome())return;
  var b=e.target.closest&&e.target.closest('button,a');
- if(b&&(b.classList.contains('hero-entry')||(b.textContent||'').indexOf('العالم الرقمي')>-1)){
-  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();clean();
-  var t=document.querySelector('.tool-day,#home-tool-day');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
- }
-},true);
+ ,true);
 window.addEventListener('hashchange',schedule);
 new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
 clean();[100,400,1200,3000].forEach(function(ms){setTimeout(clean,ms);});
