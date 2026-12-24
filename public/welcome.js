@@ -27,7 +27,7 @@
   ].join('');
   (document.head || document.documentElement).appendChild(style);
 
-  function show() {if(!style.isConnected)document.head.appendChild(style);if(splash.isConnected)return;
+  function show() {if(!style.isConnected)document.head.appendChild(style);if(document.getElementById('welcome-splash'))return;
     if (!document.body || document.getElementById('welcome-splash')) return;
     var splash = document.createElement('div');
     splash.id = 'welcome-splash';
