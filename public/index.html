@@ -399,7 +399,7 @@ function openAbout(e){if(e)e.preventDefault();m.classList.add('open');document.b
 function closeAbout(){m.classList.remove('open');document.body.style.overflow='';if(location.hash==='#about')history.replaceState(null,'',location.pathname+location.search);}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#about"]');if(a){openAbout(e);return;}if(e.target===m||(e.target.closest&&e.target.closest('.about-close')))closeAbout();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAbout();});
-if(location.hash==='#about')openAbout();
+if(location.hash==='#about')openAbout();window.addEventListener('hashchange',function(){if(location.hash==='#about')openAbout();});
 })();
 </script>
 <script src="/home-order.js?v=20261225-homeroot3"></script>
