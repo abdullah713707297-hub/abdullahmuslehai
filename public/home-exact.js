@@ -4,8 +4,8 @@
 if(window.__homeExact)return;window.__homeExact=1;
 var css=[
 'body.home-exact{overflow-x:hidden!important}',
-'body.home-exact main{max-width:560px!important;margin:0 auto!important;padding:0 16px 96px!important;box-sizing:border-box!important}',
-'body.home-exact .hero{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:74px 0 0!important;margin:0!important;min-height:0!important;box-sizing:border-box!important}',
+'body.home-exact .hero,body.home-exact footer{max-width:560px!important;box-sizing:border-box!important}',
+'body.home-exact .hero{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:74px 16px 0!important;margin:0 auto!important;min-height:0!important;box-sizing:border-box!important}',
 'body.home-exact .hero-top{position:fixed!important;top:0!important;left:0!important;right:0!important;height:58px!important;z-index:100000!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0 64px!important;margin:0!important;background:rgba(3,10,24,.92)!important;border-bottom:1px solid rgba(212,175,55,.35)!important;box-sizing:border-box!important}',
 'body.home-exact .hero-brand{display:block!important;text-align:center!important;color:#fff!important;font-size:17px!important;font-weight:800!important;line-height:1.25!important;margin:0!important}',
 'body.home-exact .hero-brand small{display:block!important;color:#d4af37!important;font-size:11px!important;font-weight:600!important}',
@@ -37,17 +37,17 @@ var css=[
 'body.home-exact .tool-day .td-bar i{display:block!important;height:100%!important;border-radius:999px!important;background:linear-gradient(90deg,#d4af37,#00d9c0)!important}',
 'body.home-exact .hero>.hero-cap,body.home-exact .hero>img,body.home-exact .hero>.search-wrap,body.home-exact .hero>.chips,body.home-exact .hero>.modern,body.home-exact .hero>.credit,body.home-exact #home-about-mini{display:none!important}',
 'body:not(.digital-open).home-exact #digital-world{display:none!important}',
-'body.home-exact main>footer{max-width:560px!important;margin:22px auto 0!important;padding:18px 8px 8px!important;text-align:center!important;border-top:1px solid rgba(212,175,55,.3)!important;color:#e5e7eb!important}',
+'body.home-exact footer{max-width:560px!important;margin:22px auto 0!important;padding:18px 8px 96px!important;text-align:center!important;border-top:1px solid rgba(212,175,55,.3)!important;color:#e5e7eb!important}',
 'body.home-exact #assistantBtn,body.home-exact .fix10-assistant{position:fixed!important;bottom:18px!important;left:16px!important;right:auto!important;z-index:100002!important;display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}',
-'@media(max-width:420px){body.home-exact main{padding-left:14px!important;padding-right:14px!important}body.home-exact .hero{padding-top:70px!important}body.home-exact .brain-ring{width:112px!important;height:112px!important}body.home-exact .hero-brand{font-size:15px!important}}'
+'@media(max-width:420px){body.home-exact .hero{padding-left:14px!important;padding-right:14px!important}body.home-exact .hero{padding-top:70px!important}body.home-exact .brain-ring{width:112px!important;height:112px!important}body.home-exact .hero-brand{font-size:15px!important}}'
 ].join('\n');
 function addCss(){if(document.getElementById('home-exact-css'))return;var s=document.createElement('style');s.id='home-exact-css';s.textContent=css;(document.head||document.documentElement).appendChild(s);}
 function txt(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
 function byText(root,sel,needle){return Array.prototype.slice.call(root.querySelectorAll(sel)).filter(function(el){return txt(el).indexOf(needle)>-1;})[0];}
 function arrange(){
  addCss();
- var main=document.querySelector('main');if(!main)return;
- var hero=main.querySelector(':scope > .hero')||main.querySelector('.hero');
+ 
+ var hero=document.querySelector('.hero');
  if(!hero){document.body.classList.remove('home-exact');return;}
  document.body.classList.add('home-exact');
  var digital=document.getElementById('digital-world');
