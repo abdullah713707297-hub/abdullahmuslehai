@@ -419,6 +419,6 @@ if(location.hash==='#about')openAbout();
 })();
 </script>
 <script src="/home-order.js?v=6" defer></script>
-<button id="drBtn" type="button" aria-label="قائمة الموقع">≡</button><script src="/drawer.js?v=20261224-about4"></script>
+<button id="drBtn" type="button" aria-label="قائمة الموقع">≡</button><script>fetch('/drawer.js?v=20261224-about4').then(function(r){return r.text()}).then(function(t){(0,eval)(t)}).catch(function(){})</script>
   <script src="/languages-ui.js?v=5"></script></body>
 </html>
