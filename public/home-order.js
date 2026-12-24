@@ -7,15 +7,15 @@
   const css = `
     html,body{overflow-x:hidden!important;max-width:100%}
     .hero{padding-top:86px!important;box-sizing:border-box;max-width:100%}
-    .hero-top{position:fixed!important;top:0;left:0;right:0;z-index:1000;height:62px;min-height:62px;padding:7px 14px!important;display:flex;align-items:center;gap:10px;background:rgba(6,12,28,.93)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);box-sizing:border-box;margin:0!important}
+    .hero-top{position:fixed!important;top:0;left:0;right:0;width:100%!important;max-width:none!important;z-index:1000;height:62px;min-height:62px;padding:7px 14px!important;display:flex;align-items:center;gap:10px;background:rgba(6,12,28,.93)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);box-sizing:border-box;margin:0!important}
     .hero-top>img{width:44px!important;height:44px!important;flex:0 0 44px;border-radius:50%;object-fit:cover}
     .hero-brand{min-width:0;flex:1}
     .hero-brand b,.hero-brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .theme-pill,.lang-switcher{flex:0 0 auto}
     .hero-badge{width:fit-content!important;max-width:92vw;margin-inline:auto!important;white-space:normal!important;text-align:center}
     .hero h1 .w,.hero h1 .g{display:block!important;font-size:clamp(46px,13vw,78px)!important;line-height:1.35!important;margin:0!important}
-    .hero .en{letter-spacing:.32em!important;text-transform:uppercase;text-align:center;font-size:clamp(11px,3.4vw,15px)!important;white-space:normal;overflow-wrap:anywhere}
-    .hero .admin{display:flex!important;align-items:center;justify-content:center;gap:14px;text-align:center;max-width:640px;margin-inline:auto}
+    .hero .en,.home-en{letter-spacing:.32em!important;text-transform:uppercase;text-align:center;font-size:clamp(11px,3.4vw,15px)!important;white-space:normal;overflow-wrap:anywhere}
+    .hero .admin{display:flex!important;align-items:center;justify-content:center;gap:14px;text-align:center;width:min(640px,100%);max-width:640px;margin-inline:auto;flex-wrap:nowrap;white-space:nowrap}
     .hero .admin::before{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d4af37)}
     .hero .admin::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d4af37,transparent)}
     #home-hero-buttons{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px auto 10px;width:min(560px,100%)}
@@ -34,7 +34,7 @@
     #home-about-mini span{opacity:.88;line-height:1.7}
     .home-footer{padding-bottom:100px!important}
     .home-footer-line{border:0;border-top:1px solid rgba(212,175,55,.55);width:min(680px,90%);margin:18px auto}
-    @media(max-width:480px){.hero{padding-inline:16px!important}.hero .en{letter-spacing:.2em!important}.hero-top{padding-inline:10px!important}}
+    @media(max-width:480px){.hero{padding-inline:16px!important}.hero .en,.home-en{letter-spacing:.2em!important}.hero-top{padding-inline:10px!important}}
   `;
   if (!document.getElementById('home-order-style')) {
     const s = document.createElement('style');
@@ -56,7 +56,7 @@
     document.querySelectorAll('button,a').forEach(el => { if (txt(el).includes(OLD)) replaceText(el, OLD, NEW); });
     const hero = document.querySelector('.hero');
     if (!hero) return;
-    const en = hero.querySelector('.en');
+    const en = hero.querySelector('.en') || [...hero.querySelectorAll('*')].filter(e => /^Artificial Intelligence$/i.test(txt(e))).sort((a,b) => txt(a).length - txt(b).length)[0]; if (en) en.classList.add('home-en');
     if (en && txt(en) !== 'ARTIFICIAL INTELLIGENCE') en.textContent = 'ARTIFICIAL INTELLIGENCE';
     const btns = [...document.querySelectorAll('.hero-btn')];
     const enter = btns.find(e => txt(e).includes(NEW));
@@ -78,10 +78,10 @@
       b.type = 'button'; b.className = 'home-reveal'; b.textContent = 'اكشف الجواب';
       typeBox.appendChild(b); /* click bubbles to the existing reveal handler */
     }
-    const phones = document.querySelector('a[href="#phones"]');
+    const phones = document.querySelector('a[href="#phones"]') || [...document.querySelectorAll('a')].find(a => a.querySelector('h3') && txt(a.querySelector('h3')).includes('الهواتف المحمولة'));
     if (phones && !phones.dataset.homeOrdered) {
       const heading = phones.querySelector('h1,h2,h3,h4');
-      const desc = [...phones.querySelectorAll('p')].sort((a,b) => txt(b).length - txt(a).length)[0];
+      const desc = [...phones.querySelectorAll('p,div,span')].filter(e => txt(e).includes('كل الشركات')).sort((a,b) => txt(a).length - txt(b).length)[0];
       const img = phones.querySelector('img');
       const cta = [...phones.querySelectorAll('*')]
         .filter(e => /افتح قسم الهواتف|استعرض قسم الهواتف/.test(txt(e)))
