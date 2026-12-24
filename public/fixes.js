@@ -29,7 +29,7 @@ function fixHeader(){
   bar.style.setProperty('justify-content','flex-start','important');
   const brand=$('.hero-brand',bar),img=$(':scope>img',bar);
   if(brand){brand.style.setProperty('order','1','important');brand.style.setProperty('flex','0 1 auto','important');}
-  if(img){img.style.setProperty('order','2','important');img.style.setProperty('position','static','important');img.style.setProperty('transform','none','important');img.style.setProperty('margin','0','important');}
+  if(img){if(!img.src.includes('logo.webp')){img.src='/logo.webp';img.alt='شعار الذكاء الاصطناعي';}img.style.setProperty('order','2','important');img.style.setProperty('position','static','important');img.style.setProperty('transform','none','important');img.style.setProperty('margin','0','important');}
   [...bar.children].forEach(c=>{if(c!==brand&&c!==img){c.style.setProperty('order','3','important');if(c.classList.contains('lang-globe')||c.id==='langGlobe')c.style.setProperty('margin-inline-start','auto','important');}});
   let globe=$('.lang-globe,#langGlobe',bar);
   if(!globe){globe=document.createElement('button');globe.type='button';globe.className='lang-globe';globe.id='langGlobe';globe.textContent='🌐';globe.setAttribute('aria-label','Language / اللغة');globe.onclick=()=>{const cur=localStorage.getItem('site-lang')||'ar';if(window.setSiteLanguage)setSiteLanguage(cur==='en'?'ar':'en');};bar.appendChild(globe);}
@@ -39,7 +39,7 @@ function findByText(txt,root=document){return $$('section,article,div,a,button',
 function homeOrder(){
  const hero=$('.hero');if(!hero)return;
  const badge=$('.hero-badge',hero),h1=$('h1',hero);
- if(badge&&!$('.fix-hero-logo',hero)){const logo=document.createElement('img');logo.className='fix-hero-logo';logo.src='/favicon.jpg';logo.alt='عبدالله مصلح';badge.after(logo);}
+ if(badge&&!$('.fix-hero-logo',hero)){const logo=document.createElement('img');logo.className='fix-hero-logo';logo.src='/logo.webp';logo.alt='شعار الذكاء الاصطناعي';badge.after(logo);}
  const stats=$('.stats',hero);
  const btns=$$('button,a',hero).filter(e=>/الدخول إلى العالم الرقمي|ما هي البرمجة/.test(e.textContent||''));
  if(btns.length>=2){let wrap=$('.fix-actions',hero);if(!wrap){wrap=document.createElement('div');wrap.className='fix-actions';btns[0].before(wrap);}btns.slice(0,2).forEach(b=>wrap.appendChild(b));wrap.style.cssText='display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px;width:min(680px,100%);margin:12px auto';btns.slice(0,2).forEach(b=>b.style.cssText+=';flex:1 1 0!important;min-width:0!important;width:auto!important');const chips=$$('button',hero).filter(e=>/92 أداة|جوالات ولابتوبات|تعليم من الصفر/.test(e.textContent||''));if(chips.length>=3){let cw=$('.fix-chips',hero);if(!cw){cw=document.createElement('div');cw.className='fix-chips';}wrap.before(cw);chips.slice(0,3).forEach(c=>cw.appendChild(c));cw.style.cssText='display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px;width:min(680px,100%);margin:12px auto 0';chips.slice(0,3).forEach(c=>c.style.cssText+=';flex:1 1 0!important;min-width:0!important;width:auto!important');}}
