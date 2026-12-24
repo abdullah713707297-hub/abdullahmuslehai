@@ -15,7 +15,7 @@
     .hero-badge{width:fit-content!important;max-width:92vw;margin-inline:auto!important;white-space:normal!important;text-align:center}
     .hero h1 .w,.hero h1 .g{display:block!important;font-size:clamp(46px,13vw,78px)!important;line-height:1.35!important;margin:0!important}
     .hero .en,.home-en{letter-spacing:.32em!important;text-transform:uppercase;text-align:center;font-size:clamp(11px,3.4vw,15px)!important;white-space:normal;overflow-wrap:anywhere}
-    .hero .admin{display:flex!important;align-items:center;justify-content:center;gap:14px;text-align:center;width:min(640px,100%);max-width:640px;margin-inline:auto;flex-wrap:nowrap;white-space:nowrap}
+    .hero .admin{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:14px;text-align:center;width:min(640px,100%);max-width:640px;margin-inline:auto;flex-wrap:nowrap;white-space:nowrap}
     .hero .admin::before{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d4af37)}
     .hero .admin::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d4af37,transparent)}
     #home-hero-buttons{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px auto 10px;width:min(560px,100%)}
