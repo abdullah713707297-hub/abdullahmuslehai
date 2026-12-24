@@ -130,13 +130,13 @@
     }
     if (hero.nextElementSibling !== digital) main.insertBefore(digital, hero.nextSibling);
 
-    Array.prototype.slice.call(hero.children).forEach(function (child) { var keep = child.tagName === 'STYLE' || child.tagName === 'H1' || child.matches('.exact-hacker-card,.hero-top,.hero-badge,.hero-en,.admin,.hero-chips,.fix-chips,#home-hero-buttons,.fix-actions,.tool-day,.hero-btn,button.box'); if (!keep) digital.appendChild(child); }); Array.prototype.slice.call(main.children).forEach(function (child) {
-      if (child !== hero && child !== digital && child.tagName !== 'FOOTER' && child.tagName !== 'STYLE' && child.tagName !== 'SCRIPT') digital.appendChild(child);
+    Array.prototype.slice.call(hero.children).forEach(function (child) { var keep = child.tagName === 'STYLE' || child.tagName === 'H1' || child.matches('.exact-hacker-card,.hero-top,.hero-badge,.hero-en,.admin,.hero-chips,.fix-chips,#home-hero-buttons,.fix-actions,.tool-day,.hero-btn,button.box'); if (!keep) child.remove(); }); Array.prototype.slice.call(main.children).forEach(function (child) {
+      if (child !== hero && child !== digital && child.tagName !== 'FOOTER' && child.tagName !== 'STYLE' && child.tagName !== 'SCRIPT') child.remove();
     });
     var wonder = hero.querySelector('.wonder-card');
-    if (wonder && wonder.parentNode !== digital) digital.appendChild(wonder);
+    if (wonder && wonder.parentNode !== digital) wonder.remove();
     var about = document.getElementById('home-about-mini');
-    if (about && !digital.contains(about)) digital.appendChild(about);
+    if (about && !digital.contains(about)) about.remove();
 
     ensureCard(hero);
 
