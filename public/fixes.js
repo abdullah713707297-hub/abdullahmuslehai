@@ -97,7 +97,7 @@ function arrange(){
 if(!/^#\/digital\/(1[0-2]|[0-9])\b/.test(location.hash))return;
 const app=document.querySelector('#app')||document.body;
 if(app.querySelector('.digital-cards-grid'))return;
-const boxes=[...app.querySelectorAll('section.box')].filter(b=>b.querySelector('h3'));
+const boxes=[...app.querySelectorAll('div.box')].filter(b=>b.querySelector('h3'));
 if(boxes.length<3)return;
 const grid=document.createElement('div');grid.className='digital-cards-grid';
 boxes[0].parentNode.insertBefore(grid,boxes[0]);
