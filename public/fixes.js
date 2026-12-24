@@ -28,8 +28,8 @@ function fixHeader(){
   if(brand){brand.style.setProperty('order','2','important');brand.style.setProperty('flex','0 1 auto','important');}
   if(img){if(!img.src.includes('favicon.jpg')){img.src='/favicon.jpg';img.alt='صورة عبدالله مصلح';}img.style.setProperty('order','1','important');img.style.setProperty('position','static','important');img.style.setProperty('transform','none','important');img.style.setProperty('margin','0','important');}
   [...bar.children].forEach(c=>{if(c!==brand&&c!==img){c.style.setProperty('order','3','important');if(c.classList.contains('lang-globe')||c.id==='langGlobe')c.style.setProperty('margin-inline-start','auto','important');}});
-  $$('#dr img').forEach(i=>{i.src='/logo.webp';i.alt='شعار الذكاء الاصطناعي';});let globe=$('.lang-globe,#langGlobe',bar);
-  if(!globe){globe=document.createElement('button');globe.type='button';globe.className='lang-globe';globe.id='langGlobe';globe.textContent='🌐';globe.setAttribute('aria-label','Language / اللغة');globe.onclick=()=>{const cur=localStorage.getItem('site-lang')||'ar';if(window.setSiteLanguage)setSiteLanguage(cur==='en'?'ar':'en');};bar.appendChild(globe);}
+  $$('#dr img').forEach(i=>{i.src='/logo.webp';i.alt='شعار الذكاء الاصطناعي';});bar.querySelectorAll('.lang-globe,#langGlobe,.lang-globe-btn').forEach(e=>e.remove());
+  
  });
 }
 function findByText(txt,root=document){return $$('section,article,div,a,button',root).filter(e=>e.children.length<30&&(e.textContent||'').includes(txt)).sort((a,b)=>a.textContent.length-b.textContent.length)[0];}
