@@ -76,8 +76,8 @@ function renderTools(){const list=visibleTools();const g=document.getElementById
  <span class="badge">${esc(catName(t.category))}</span>${t.hasFree?'<span class="badge">فيه مجاني</span>':''}${t.strongArabic?'<span class="badge">عربية قوية</span>':''}
  <p>${esc(t.description)}</p><p class="muted">${esc(t.company)} · ${esc(t.pricing)}</p>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="box" aria-pressed="${favs.has(String(t.id))}" style="flex:1 1 100%;${favs.has(String(t.id))?'background:#f5c542;color:#111;border-color:#f5c542;font-weight:800':''}" onclick="toggleFav('${t.id}')">${favs.has(String(t.id))?'⭐ في المفضلة ✓':'☆ مفضلة'}</button>
- <button type="button" class="box" style="flex:1" onclick="go('#/tool/${t.id}')">📖 وصف الأداة</button>
- <a class="box" style="flex:1;text-align:center;text-decoration:none" href="${esc(t.url)}" target="_blank" rel="noopener" onclick="clickTool(${t.id})">الموقع الرسمي</a></div></div>`).join('')}</div>`;
+ <button type="button" class="box" style="flex:1;border-radius:14px;padding:12px 8px" onclick="go('#/tool/${t.id}')">📖 وصف الأداة</button>
+ <a class="box" style="flex:1;border-radius:14px;padding:12px 8px;text-align:center;text-decoration:none" href="${esc(t.url)}" target="_blank" rel="noopener" onclick="clickTool(${t.id})">الموقع الرسمي</a></div></div>`).join('')}</div>`;
  }
 function toggleFav(id){id=String(id);favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem('favs',JSON.stringify([...favs]));if(location.hash.startsWith('#/tool/'))toolPage(id);else toolsPage()}
 function clickTool(id){fetch('/api/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({toolId:id})}).catch(()=>{})}
