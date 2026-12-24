@@ -22,7 +22,7 @@
     .home-enter,.home-prog{width:100%!important;max-width:560px;min-height:58px;padding:14px 20px!important;border-radius:16px!important;font-size:clamp(16px,4.6vw,20px)!important;font-weight:800;white-space:normal!important;line-height:1.5;text-align:center;box-sizing:border-box;cursor:pointer}
     .home-enter{background:linear-gradient(135deg,#19e3c2,#0aa8c7 55%,#0784b8)!important;color:#fff!important;border:0!important;box-shadow:0 12px 30px rgba(10,180,190,.35)}
     .home-prog{background:transparent!important;color:#f2c94c!important;border:2px solid #d4af37!important;box-shadow:none!important}
-    .hero-cap{display:none!important}
+    .hero-cap{display:none!important}    .home-admin-text{width:auto!important;flex:0 0 auto!important;display:inline!important}    #typeBox{height:auto!important;min-height:0!important;overflow:visible!important}
     .home-reveal{display:block;margin:14px auto 2px;background:linear-gradient(135deg,#f6d365,#d4af37);color:#231a00;border:0;border-radius:999px;padding:10px 24px;font-weight:800;cursor:pointer;font-size:16px}
     .home-phones{display:flex!important;flex-direction:column;gap:12px;overflow:hidden}
     .home-phones img{width:100%!important;height:auto!important;max-height:340px;object-fit:cover;border-radius:16px}
