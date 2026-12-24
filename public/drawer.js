@@ -7,10 +7,10 @@ var items=[
  ['📱','الجوالات واللابتوبات','#/phones'],['🎓','التعليم من الصفر','#/languages'],
  ['📰','الأخبار','#/news'],['📊','الإحصائيات','#/stats'],['👤','من أنا','#about']];
 var css='
-#drBtn{position:fixed;top:12px;left:12px;z-index:9998;width:46px;height:46px;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:linear-gradient(145deg,#0b1e42,#07142e);color:#f3d27a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
-#drBack{position:fixed;inset:0;background:rgba(2,6,18,.62);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:9999}
+#drBtn{position:fixed;top:12px;left:12px;z-index:100000;width:46px;height:46px;border-radius:14px;border:1px solid rgba(212,175,55,.65);background:linear-gradient(145deg,#0b1e42,#07142e);color:#f3d27a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
+#drBack{position:fixed;inset:0;background:rgba(2,6,18,.62);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:100001}
 #drBack.on{opacity:1;pointer-events:auto}
-#dr{position:fixed;top:0;right:0;height:100dvh;width:min(88vw,365px);z-index:10000;direction:rtl;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#0c2149 0%,#07142e 55%,#050e22 100%);color:#fff;border-radius:26px 0 0 26px;border-left:1px solid rgba(212,175,55,.45);box-shadow:-18px 0 50px rgba(0,0,0,.5);transform:translateX(106%);transition:transform .38s cubic-bezier(.22,.9,.28,1);padding:20px 18px 26px;font-family:inherit}
+#dr{position:fixed;top:0;right:0;height:100dvh;width:min(88vw,365px);z-index:100002;direction:rtl;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#0c2149 0%,#07142e 55%,#050e22 100%);color:#fff;border-radius:26px 0 0 26px;border-left:1px solid rgba(212,175,55,.45);box-shadow:-18px 0 50px rgba(0,0,0,.5);transform:translateX(106%);transition:transform .38s cubic-bezier(.22,.9,.28,1);padding:20px 18px 26px;font-family:inherit}
 #dr.on{transform:translateX(0)}
 #dr .x{position:absolute;top:16px;left:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}
 #dr .head{text-align:center;padding:8px 0 16px}
