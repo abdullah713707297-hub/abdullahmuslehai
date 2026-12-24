@@ -465,8 +465,8 @@ if(busy||!document.body)return;busy=true;
 try{
 if(!document.getElementById('side-header-style')){var st=document.createElement('style');st.id='side-header-style';st.textContent=css;document.head.appendChild(st);}
 var bars=Array.prototype.filter.call(document.querySelectorAll('.hero-top,.pagehead,header,.topbar'),function(b){return !b.parentElement||!b.parentElement.closest('.hero-top,.pagehead,header,.topbar');});
-if(bars.length){var f=document.querySelector('.side-brand-fixed');if(f)f.remove();bars.forEach(function(bar){if(!bar.querySelector(':scope>.side-brand'))bar.insertBefore(brand(false),bar.firstChild);});}
-else if(!document.querySelector('.side-brand-fixed')){document.body.appendChild(brand(true));}
+/*if(bars.length){var f=document.querySelector('.side-brand-fixed');if(f)f.remove();bars.forEach(function(bar){if(!bar.querySelector(':scope>.side-brand'))bar.insertBefore(brand(false),bar.firstChild);});}
+else if(!document.querySelector('.side-brand-fixed')){document.body.appendChild(brand(true));}*/
 }catch(e){}finally{busy=false;}
 }
 var timer=null;function schedule(){if(timer)return;timer=setTimeout(function(){timer=null;apply();},30);}
@@ -476,3 +476,23 @@ apply();[100,400,1200,3000].forEach(function(ms){setTimeout(apply,ms);});
 })();
 </script>
 <script>(function(){var s=document.createElement('style');s.id='side-header-strong';s.textContent='body .hero-top>.hero-brand.hero-brand,body .hero-top>img,body .topbar>.brand.brand,body header>.brand.brand,body .pagehead .homebtn{display:none!important}body .side-brand.side-brand{order:-1!important;display:flex!important}body .hero-top.hero-top,body .pagehead.pagehead,body .topbar.topbar{display:flex!important;direction:ltr!important;align-items:center!important;justify-content:flex-start!important}';document.head.appendChild(s);})();</script>
+<script>
+/* Fixed side brand: survives header cleaners; menu stays on the opposite side. */
+(function(){
+var s=document.createElement('style');s.id='side-header-fixed-style';
+s.textContent='body .lang-globe-btn.lang-globe-btn{position:fixed!important;left:auto!important;right:68px!important;top:10px!important;z-index:100002!important}body .pagehead.pagehead{padding-left:205px!important}@media(max-width:600px){body .lang-globe-btn.lang-globe-btn{right:60px!important;top:8px!important}body .pagehead.pagehead{padding-left:158px!important}}';
+document.head.appendChild(s);
+function ensure(){
+if(!document.body)return;
+document.querySelectorAll('.side-brand:not(.side-brand-fixed)').forEach(function(e){e.remove();});
+if(document.querySelector('.side-brand-fixed'))return;
+var d=document.createElement('div');d.className='side-brand side-brand-fixed';d.setAttribute('role','link');d.setAttribute('tabindex','0');d.setAttribute('aria-label','الذكاء الاصطناعي — الرئيسية');
+d.innerHTML='<img src="/logo.webp" alt="الذكاء الاصطناعي"><span>الذكاء الاصطناعي</span>';
+d.addEventListener('click',function(){location.hash='#/';});
+d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.hash='#/';}});
+document.body.appendChild(d);
+}
+ensure();window.addEventListener('hashchange',function(){setTimeout(ensure,60);});
+setInterval(ensure,700);
+})();
+</script>
