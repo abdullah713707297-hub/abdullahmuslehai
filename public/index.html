@@ -41,9 +41,6 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 .tool h3{cursor:pointer;color:var(--accent)}
 footer{text-align:center;padding:28px 16px 40px}.social{display:flex;gap:18px;justify-content:center}
 .social a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-size:26px;text-decoration:none}
-#assistantBtn{position:fixed;bottom:18px;inset-inline-start:18px;z-index:50;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,#7c3aed,#0891b2);color:#fff;border:0;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #0004}
-#chat{position:fixed;bottom:76px;inset-inline-start:14px;z-index:50;width:min(360px,92vw);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:none;box-shadow:0 16px 40px #0005}
-#chatLog{max-height:300px;overflow:auto}.msg{background:var(--bg);border-radius:12px;padding:8px 12px;margin:6px 0}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .stars button{font-size:26px;background:none;border:0;cursor:pointer;color:#cbd5e1}.stars button.on{color:var(--gold)}
 .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}.letter{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;cursor:pointer;font-size:22px;font-weight:800}
@@ -96,8 +93,6 @@ footer{background:#050f1a;padding:34px 16px 96px;margin-top:34px}
 footer .muted{color:#8fb0bf}
 .social{gap:22px}
 .social a{width:62px;height:62px;background:#0c1c2c;border:1.5px solid #ffffff2e}
-#assistantBtn{left:18px;inset-inline-start:auto;width:66px;height:66px;border-radius:50%;padding:0;font-size:31px;background:linear-gradient(135deg,#2dd4bf,#0d9488);box-shadow:0 10px 28px #0d948866}
-#chat{left:14px;inset-inline-start:auto}
 .boxes .box{border-radius:999px;padding:11px 18px}
 .topbar h2{font-size:24px}
 @media(max-width:640px){.grid{gap:16px}.hero-badge{margin-top:34px}}
@@ -141,7 +136,6 @@ footer{background:#03161f;margin-top:26px;padding:30px 16px 104px}
 .social{gap:26px}
 .social a{width:66px;height:66px;background:#0a1f2e;border:1.5px solid #ffffff2e}
 footer .muted{color:#7fa3b2;font-size:14px;margin-top:18px}
-#assistantBtn{bottom:22px;left:20px;width:70px;height:70px;font-size:34px}
 #menuBtn{display:none!important}
 .letter{border-radius:18px;background:#fff;border:0;box-shadow:0 6px 18px #0b2a4410}
 .msg{background:#fff;border-radius:16px}
@@ -170,7 +164,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #2dd4bf88;border-color
 table{background:#071e2c}td,th{border-color:#1d4356;color:#c7dde6}th{background:#0a2a3a;color:#99f6e4}
 pre{background:#03141f;color:#a7f3d0;border:1px solid #1d4356}
 .msg{background:#0a2432;color:#eef7fa;border:1px solid #1d4356}
-#chat{background:#071e2c;border:1px solid #24536a;color:#eef7fa}
 .progress{background:#123344}
 .stars button{color:#33586b}.stars button.on{color:#f5b544}
 .pagehead{background:#05232ef5;border-bottom:1px solid #1d4356}
@@ -254,7 +247,6 @@ body{padding-bottom:76px}
 @keyframes cardIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 #drBtn{display:grid!important;place-items:center;visibility:visible!important;opacity:1!important}.theme-pill,.lang-switcher,.lang-sel,.pagehead .homebtn:last-child{display:none!important}</style><style>
 pre,code{white-space:pre-wrap!important;word-break:break-word;direction:ltr;text-align:left;max-width:100%}
-#assistantBtn,.assistant-btn{transform:scale(.82);bottom:18px!important}
 #drBtn{display:grid!important;place-items:center;visibility:visible!important;opacity:1!important}.theme-pill,.lang-switcher,.lang-sel,.pagehead .homebtn:last-child{display:none!important}</style><style>
 @media(max-width:640px){
 .card,.box,.modern-card{max-width:96vw!important;margin-inline:auto!important;overflow-wrap:break-word}
@@ -287,13 +279,6 @@ body{background-size:200% 200%;animation:shine 18s linear infinite}
 <body>
 <div id="app"></div>
 <button id="menuBtn" onclick="go('#/index')" aria-label="فهرس الموقع" style="position:fixed;top:14px;inset-inline-end:14px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#0d1526cc;color:#fff;font-size:22px;cursor:pointer">⋮</button>
-<button id="assistantBtn" onclick="toggleChat()" aria-label="مساعد الموقع" title="مساعد الموقع">🤖</button>
-<div id="chat">
-  <strong>مساعد الموقع</strong>
-  <div id="chatLog"><div class="msg">أهلاً بك 👋 اسألني عن أداة أو لغة برمجة أو قسم، مثل: أداة تعليق صوتي بالعربية</div></div>
-  <input id="chatIn" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')ask()">
-  <button class="btn" style="padding:10px 18px;font-size:15px" onclick="ask()">اسأل</button>
-</div>
 <footer>
   <div class="social">
     <a href="https://www.youtube.com/@MathaLawB" target="_blank" rel="noopener" aria-label="يوتيوب"><svg width="34" height="34" viewBox="0 0 48 48"><rect x="3" y="10" width="42" height="28" rx="8" fill="#ff0033"/><polygon points="20,17 33,24 20,31" fill="#fff"/></svg></a>
@@ -302,7 +287,7 @@ body{background-size:200% 200%;animation:shine 18s linear infinite}
   </div>
   <p class="muted">أدوات الذكاء الاصطناعي — تحت إدارة عبدالله مصلح</p>
 </footer>
-<script src="/app.js?v=20261224-drawer2"></script><script src="/phones.js?v=20261223-laptops"></script><script src="/laptops.js?v=20261223c"></script><script src="/lang.js?v=20261224-globe2"></script>
+<script src="/app.js?v=20261224-noassistant"></script><script src="/phones.js?v=20261223-laptops"></script><script src="/laptops.js?v=20261223c"></script><script src="/lang.js?v=20261224-globe2"></script>
 <div id="loginModal" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.7);align-items:center;justify-content:center"><div style="background:#062a36;border:1px solid #0e5a4d;border-radius:22px;padding:24px;width:88%;max-width:360px;text-align:center;color:#fff"><h3>تسجيل الدخول</h3><input id="loginName" placeholder="اكتب اسمك" style="width:100%;padding:13px;border-radius:14px;border:1px solid #0e5a4d;background:#03141f;color:#fff;text-align:center"><button onclick="doLogin()" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:#12bfa5;color:#fff;font-size:17px">دخول</button><button onclick="document.getElementById('loginModal').style.display='none'" style="width:100%;margin-top:8px;padding:11px;border:0;border-radius:14px;background:#123;color:#fff">إلغاء</button></div></div>
 <script>
 function doLogin(){let n=document.getElementById('loginName').value.trim();if(!n)return;localStorage.setItem('userName',n);document.getElementById('loginModal').style.display='none';alert('أهلاً بك '+n)}
@@ -420,7 +405,7 @@ if(location.hash==='#about')openAbout();
 </script>
 <script src="/home-order.js?v=11"></script>
 <button id="drBtn" type="button" aria-label="قائمة الموقع">≡</button><style>#drBtn{position:fixed;top:12px;left:12px;z-index:100000;width:54px;height:54px;border-radius:15px;border:2px solid rgba(212,175,55,.65);background:linear-gradient(145deg,#0b1e42,#07142e);color:#f3d27a;font-size:26px;cursor:pointer;display:grid;place-items:center}#drBack{position:fixed;inset:0;background:rgba(2,6,18,.62);opacity:0;pointer-events:none;transition:opacity .35s;z-index:100001}#drBack.on{opacity:1;pointer-events:auto}#dr{position:fixed;top:0;right:0;height:100dvh;width:min(88vw,365px);z-index:100002;direction:rtl;overflow-y:auto;background:linear-gradient(180deg,#0c2149,#07142e 55%,#050d1f);color:#eef2fb;transform:translateX(105%);transition:transform .38s;padding:18px 16px 28px;box-sizing:border-box;font-family:Cairo,sans-serif}#dr.on{transform:translateX(0)}#dr .x{position:absolute;top:16px;left:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}#dr .head{text-align:center;padding:8px 0 16px}#dr .photo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #d4af37}#dr .name{font-size:25px;font-weight:900;margin-top:10px}#dr .sub{color:#f3d27a;letter-spacing:3px;font-size:11px;font-weight:800;margin-top:4px}#dr nav{display:flex;flex-direction:column;gap:6px;margin-top:6px}#dr nav a,#dr .act{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;color:#eef2fb;text-decoration:none;font-size:16.5px;font-weight:700;border:1px solid transparent;background:none;width:100%;box-sizing:border-box;cursor:pointer;font-family:inherit;text-align:right}#dr nav a:hover,#dr .act:hover{background:rgba(212,175,55,.14)}#dr .div{height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent);margin:18px 2px}#dr form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:17px;padding:14px;margin:8px 0}#dr form input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;margin:8px 0}#dr form button{width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#f3d27a,#c9962e);color:#241a02;font-weight:900;cursor:pointer}#dr .seg{display:flex;gap:6px;margin:8px 0}#dr .seg button{flex:1;padding:10px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eef2fb;cursor:pointer;font-family:inherit;font-weight:700}#dr .lbl{font-size:13px;opacity:.75;margin-top:14px}</style><div id="drBack"></div><aside id="dr" aria-label="قائمة الموقع"><button class="x" id="drX" aria-label="إغلاق">✕</button><div class="head"><img class="photo" src="/hero.webp" alt="عبدالله مصلح"><div class="name">عبدالله مصلح</div><div class="sub">ABDULLAH MUSLEH</div></div><nav><a href="#/">🏠 الرئيسية</a><a href="#/index">🗂️ فهرس الموقع</a><a href="#/tools">🧰 دليل الأدوات</a><a href="#/phones">📱 الجوالات واللابتوبات</a><a href="#/languages">🎓 التعليم من الصفر</a><a href="#/news">📰 الأخبار</a><a href="#/stats">📊 الإحصائيات</a><a href="#about">👤 من أنا</a></nav><div class="div"></div><button class="act" id="drShare">🔗 مشاركة الموقع</button><a class="act" href="https://www.youtube.com/@MathaLawB/videos" target="_blank" rel="noopener">▶️ آخر فيديوهات القناة</a><form id="drForm"><label>🛠️ اطلب أداة<input id="drTool" placeholder="اسم الأداة التي تريدها..."></label><button type="submit">إرسال الطلب</button></form><a class="act" href="https://wa.me/966535264774" target="_blank" rel="noopener">💬 تواصل معي</a><div class="lbl">اللغة</div><div class="seg" id="drLang"><button data-l="ar">العربية</button><button data-l="fa">فارسی</button><button data-l="en">English</button><button data-l="ur">اردو</button></div><div class="lbl">المظهر</div><div class="seg" id="drTheme"><button data-t="light">☀️ نهاري</button><button data-t="dark">🌙 ليلي</button></div></aside><script>(function(){var b=document.getElementById('drBtn'),d=document.getElementById('dr'),k=document.getElementById('drBack');function o(v){d.classList.toggle('on',v);k.classList.toggle('on',v)}b.onclick=function(){o(!d.classList.contains('on'))};k.onclick=function(){o(false)};document.getElementById('drX').onclick=function(){o(false)};d.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){o(false)})});document.getElementById('drShare').onclick=function(){var u=location.origin+'/';if(navigator.share)navigator.share({title:document.title,url:u});else if(navigator.clipboard)navigator.clipboard.writeText(u)};document.getElementById('drForm').onsubmit=function(e){e.preventDefault();var v=document.getElementById('drTool').value.trim();window.open('https://wa.me/966535264774?text='+encodeURIComponent('اطلب أداة: '+v),'_blank')};document.querySelectorAll('#drLang button').forEach(function(x){x.onclick=function(){try{localStorage.setItem('lang',x.dataset.l)}catch(e){}document.documentElement.lang=x.dataset.l;if(window.setLang)window.setLang(x.dataset.l);location.reload()}});document.querySelectorAll('#drTheme button').forEach(function(x){x.onclick=function(){document.documentElement.dataset.theme=x.dataset.t;try{localStorage.setItem('theme',x.dataset.t)}catch(e){}}});})();</script>
-  <script src="/languages-ui.js?v=10"></script><script src="/fixes.js?v=13""></script><script src="/fix10.js?v=7"></script><script src="/home-sections.js?v=fp2"></script></body>
+  <script src="/languages-ui.js?v=10"></script><script src="/fixes.js?v=14-noassistant""></script><script src="/fix10.js?v=8-noassistant"></script><script src="/home-sections.js?v=fp2"></script></body>
 
 <script src="/home-exact.js?v=fp2"></script>
 </html>
