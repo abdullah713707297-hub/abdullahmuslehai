@@ -38,7 +38,7 @@ function enhance(){
  var search=document.querySelector('input[placeholder*="لغة"]');if(!search)return;
  var chips=[].filter.call(document.querySelectorAll('button'),function(b){var t=b.textContent.trim();return ['الكل','ويب','جوال','أنظمة','بيانات'].some(function(k){return t.indexOf(k)>-1})&&t.length<24&&!b.closest('#dr')});
  var hero=search;while(hero.parentElement&&hero.parentElement.querySelectorAll('h3').length===0&&hero.parentElement!==document.body)hero=hero.parentElement;
- if(hero&&hero!==document.body)hero.classList.add('langx-hero');
+ if(hero&&hero!==document.body&&hero.textContent.length<1500)hero.classList.add('langx-hero');
  if(!document.querySelector('.langx-intro')){
   var cand=[].filter.call(document.querySelectorAll('p,div,section'),function(e){var t=e.textContent||'';return t.indexOf('لغة')>-1&&t.indexOf('ابدأ')>-1&&t.length>60&&t.length<700&&!e.querySelector('input,button,h3')});
   cand.sort(function(a,b){return a.textContent.length-b.textContent.length});
@@ -52,8 +52,8 @@ function enhance(){
   box.querySelector('.langx-cats-head').addEventListener('click',function(){var open=box.classList.toggle('open');this.setAttribute('aria-expanded',open);box.querySelector('.langx-arrow').textContent=open?'▴':'▾'});
  }
  document.querySelectorAll('h3').forEach(function(h){
-  var card=h;while(card.parentElement&&card.parentElement.querySelectorAll('h3').length===1&&card.parentElement.textContent.indexOf('نطق الاسم')>-1&&card.parentElement!==document.body)card=card.parentElement;
-  if(card.dataset.langx||card.textContent.indexOf('نطق الاسم')<0)return;card.dataset.langx='1';
+  var card=h;while(card.parentElement&&card.parentElement.querySelectorAll('h3').length===1&&card.parentElement.textContent.indexOf('نطق الاسم')>-1&&card.parentElement.textContent.length<3000&&!card.parentElement.querySelector('input')&&card.parentElement!==document.body)card=card.parentElement;
+  if(card.dataset.langx||card.textContent.indexOf('نطق الاسم')<0||card.querySelector('input')||card.textContent.length>3000)return;card.dataset.langx='1';
   var detail=card.innerHTML,title=h.textContent.trim();
   var ps=card.querySelectorAll('p'),desc=ps.length?ps[0].textContent.trim():'';
   var txt=card.textContent,diff=(txt.match(/سهلة|متوسطة|صعبة/)||[''])[0],year=(txt.match(/(19|20)\d\d/)||[''])[0];
