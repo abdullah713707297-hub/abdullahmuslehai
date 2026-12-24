@@ -159,7 +159,7 @@ function arrange(){
     if(firstBtn&&!firstBtn.dataset.digitalOpen){firstBtn.dataset.digitalOpen='1';
     firstBtn.addEventListener('click',function(ev){
       ev.preventDefault();ev.stopPropagation();
-      arrange();
+      try{arrange();}catch(e){}
       document.body.classList.add('digital-open');
       
       window.scrollTo({top:0,behavior:'smooth'});
@@ -171,8 +171,8 @@ fetch('/api/tools').then(function(r){return r.json();}).then(function(data){
   tools=Array.isArray(data)?data:(data.tools||data.data||[]);
   tick();
 }).catch(function(){});
-arrange();
+try{arrange();}catch(e){}
 /* keep sections in the digital area even if the app re-renders */
-setInterval(arrange,1000);
+setInterval(function(){try{try{arrange();}catch(e){}}catch(e){}},1000);
 setInterval(tick,1000);
 })();
