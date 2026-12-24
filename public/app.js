@@ -18,7 +18,7 @@ function home(){const free=TOOLS.filter(t=>t.hasFree).length;
  <h1><span class="w">الذكاء</span><span class="g">الاصطناعي</span></h1>
  <div dir="ltr" style="font-size:20px;font-weight:800;letter-spacing:1px">Artificial Intelligence</div>
  <div class="admin">تحت إدارة عبدالله مصلح</div><button class="box" onclick="go('#/ai')" style="display:block;width:min(92%,560px);margin:16px auto;padding:18px;font-size:22px;font-weight:900;cursor:pointer;border:2px solid gold">🤖 ما هو الذكاء الاصطناعي؟ ✨<div class="muted" style="font-size:15px;font-weight:400">اضغط هنا واكتشف معناه وأنواعه وكيف يتعلم</div></button>
- <div class="box" style="max-width:560px;margin:18px auto;text-align:center"><div>✨ لحظة دهشة</div><div id="typeBox" style="min-height:64px;font-size:22px;font-weight:800;line-height:1.8"></div><div class="muted">أسئلة تُكتب أمامك حرفاً حرفاً… اضغط الزر واكتشف الجواب</div></div>
+ <div class="box wonder-card" style="max-width:560px;margin:18px auto;text-align:center"><div>✨ لحظة دهشة</div><div id="typeBox" style="min-height:64px;height:64px;font-size:22px;font-weight:800;line-height:1.8"></div></div>
  <button class="hero-btn goldline" onclick="go('#/programming')">💻 ما هي البرمجة؟ ←</button>
  <div class="hero-cap">اضغط الزر وافتح صفحة تشرح لك البرمجة وأدواتها من الصفر</div>
  <button class="hero-btn teal" onclick="go('#/index')">الدخول إلى الموقع ←</button>
