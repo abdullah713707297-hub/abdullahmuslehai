@@ -23,8 +23,7 @@
     .home-enter{background:linear-gradient(135deg,#19e3c2,#0aa8c7 55%,#0784b8)!important;color:#fff!important;border:0!important;box-shadow:0 12px 30px rgba(10,180,190,.35)}
     .home-prog{background:transparent!important;color:#f2c94c!important;border:2px solid #d4af37!important;box-shadow:none!important}
     .hero-cap{display:none!important}    .home-admin-text{width:auto!important;flex:0 0 auto!important;display:inline!important}    .wonder-card,.wonder-card:hover,.wonder-card *,#typeBox{animation:none!important;transform:none!important;transition:none!important}.wonder-card{contain:layout}#typeBox{height:64px!important;min-height:64px!important;max-height:64px!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important}
-    .home-reveal{display:block;margin:14px auto 2px;background:linear-gradient(135deg,#f6d365,#d4af37);color:#231a00;border:0;border-radius:999px;padding:10px 24px;font-weight:800;cursor:pointer;font-size:16px}
-    .home-phones{display:flex!important;flex-direction:column;gap:12px;overflow:hidden}
+.home-phones{display:flex!important;flex-direction:column;gap:12px;overflow:hidden}
     .home-phones img{width:100%!important;height:auto!important;max-height:340px;object-fit:cover;border-radius:16px}
     .home-company-chips{display:flex;flex-wrap:wrap;gap:8px}
     .home-company-chips span{border:1px solid rgba(45,212,191,.55);color:#5eead4;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
@@ -72,13 +71,7 @@
       }
       if (box.children[0] !== enter || box.children[1] !== prog) { box.appendChild(enter); box.appendChild(prog); }
     }
-    const typeBox = document.getElementById('typeBox');
-    const wonderCard = typeBox && (typeBox.closest('.wonder-card') || typeBox.parentElement);    if (typeBox && wonderCard && !wonderCard.querySelector('.home-reveal')) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'home-reveal'; b.textContent = 'اكشف الجواب';
-      wonderCard.appendChild(b); /* click bubbles to the existing reveal handler */
-    }
-    const phones = document.querySelector('a[href="#phones"]') || [...document.querySelectorAll('a')].find(a => a.querySelector('h3') && txt(a.querySelector('h3')).includes('الهواتف المحمولة'));
+      const phones = document.querySelector('a[href="#phones"]') || [...document.querySelectorAll('a')].find(a => a.querySelector('h3') && txt(a.querySelector('h3')).includes('الهواتف المحمولة'));
     if (phones && !phones.dataset.homeOrdered) {
       const heading = phones.querySelector('h1,h2,h3,h4');
       const desc = [...phones.querySelectorAll('p,div,span')].filter(e => txt(e).includes('كل الشركات')).sort((a,b) => txt(a).length - txt(b).length)[0];
