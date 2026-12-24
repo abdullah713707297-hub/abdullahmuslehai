@@ -55,8 +55,8 @@ function arrange(){
  if(wonder&&digital&&!digital.contains(wonder)){wonder.classList.remove('wonder-card');digital.appendChild(wonder);}
  else if(wonder&&!digital){wonder.style.display='none';}
  var top=hero.querySelector('.hero-top'),badge=hero.querySelector('.hero-badge'),h1=hero.querySelector('h1'),en=hero.querySelector('.hero-en'),admin=hero.querySelector('.admin'),chips=hero.querySelector('.hero-chips'),tool=hero.querySelector('.tool-day');
- var ring=hero.querySelector('.brain-ring');
- if(!ring){ring=document.createElement('div');ring.className='brain-ring fix-actions';ring.setAttribute('aria-hidden','true');var img=document.createElement('img');img.src='/logo.webp';img.alt='';ring.appendChild(img);}
+ if(top&&!document.querySelector('.lang-globe-btn')){var globe=document.createElement('button');globe.type='button';globe.className='lang-globe-btn';globe.textContent='🌐';globe.title='Language / اللغة';globe.setAttribute('aria-label','Language / اللغة');globe.addEventListener('click',function(){var d=document.getElementById('drBtn');if(d)d.click();});top.appendChild(globe);} var ring=hero.querySelector('.brain-ring');
+ var ring=hero.querySelector('.brain-ring');if(!ring){ring=document.createElement('div');ring.className='brain-ring fix-actions';ring.setAttribute('aria-hidden','true');var img=document.createElement('img');img.src='/logo.webp';img.alt='';ring.appendChild(img);}
  var entry=byText(hero,'button,a','الدخول إلى العالم الرقمي')||hero.querySelector('.hero-btn.teal');
  var programming=byText(hero,'button,a','ما هي البرمجة');
  if(entry)entry.classList.add('exact-entry');
