@@ -13,7 +13,7 @@ var css=[
 '.fix10-globe .lang-globe-menu{position:absolute!important;top:calc(100% + 8px)!important;inset-inline-end:0!important;right:0!important;left:auto!important}',
 '.hero-top{padding-right:68px!important}',
 '#dr .x{position:sticky!important;top:12px!important;float:none!important;display:block!important;margin:0 auto 8px 0!important;z-index:50!important}',
-'.fix10-assistant{transition:opacity .3s,visibility .3s}','body.fix10-past-hero .fix10-assistant,body.fix10-past-hero #assistantBtn{opacity:1!important;visibility:visible!important;pointer-events:auto!important}',
+'.fix10-assistant{transition:opacity .3s,visibility .3s}','body.fix10-past-hero .fix10-assistant,body.fix10-past-hero #assistantBtn{display:grid!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}',
 'body:not(.fix10-past-hero) .fix10-assistant,body:not(.fix10-past-hero) #assistantBtn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}'
 ].join('\n');
 function addCss(){if(document.getElementById('fix10-css'))return;var s=document.createElement('style');s.id='fix10-css';s.textContent=css;(document.head||document.documentElement).appendChild(s);}
