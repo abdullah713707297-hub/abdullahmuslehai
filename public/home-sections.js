@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
-  if (window.__homeSectionsV10) return;
-  window.__homeSectionsV10 = true;
+  if (window.__homeSectionsV11) return;
+  window.__homeSectionsV11 = true;
 
   var style = document.createElement('style');
   style.id = 'home-sections-style';
@@ -44,8 +44,8 @@
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  var toolLoaded = false;
-  function renderTool(card, tool) {
+  var toolLoaded = false; var lastTool = null;
+  function renderTool(card, tool) { lastTool = tool;
     var logo = '';
     try { logo = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(new URL(tool.url).hostname) + '&sz=128'; } catch (e) {}
     card.innerHTML =
@@ -60,14 +60,14 @@
     tick();
   }
   function loadTool(card) {
-    if (toolLoaded) return;
+    if (toolLoaded) { if (lastTool) renderTool(card, lastTool); else setTimeout(function () { if (card.textContent.indexOf('جارٍ تحميل') > -1) renderTool(card, lastTool || { name: 'ChatGPT', description: 'مساعد ذكاء اصطناعي للمحادثة والكتابة والبحث.', pricing: 'مجاني', url: 'https://chatgpt.com' }); }, 3000); return; }
     toolLoaded = true; setTimeout(function () { if (card.textContent.indexOf('جارٍ تحميل') > -1) renderTool(card, { name: 'ChatGPT', description: 'مساعد ذكاء اصطناعي للمحادثة والكتابة والبحث.', pricing: 'مجاني', url: 'https://chatgpt.com' }); }, 5000);
     fetch('/api/tools').then(function (r) { return r.json(); }).then(function (data) {
       var tools = (data && data.tools) || [];
       if (!tools.length) throw new Error('no tools');
       var now = new Date();
       var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-      renderTool(card, tools[day % tools.length]);
+      renderTool(document.querySelector('.tool-day') || card, tools[day % tools.length]);
     }).catch(function () {
       toolLoaded = false;
       renderTool(card, { name: 'ChatGPT', description: 'مساعد ذكاء اصطناعي للمحادثة والكتابة والبحث.', pricing: 'مجاني', url: 'https://chatgpt.com' });
