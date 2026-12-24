@@ -25,7 +25,7 @@ var css=document.createElement('style');css.textContent=[
 '@media(max-width:560px){.langx-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))!important}.langx-intro p{font-size:13.5px}}'
 ].join('');document.head.appendChild(css);
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function openModal(title,html){
+function openModal(title,html){if(!css.isConnected)document.head.appendChild(css);
  var m=document.createElement('div');m.className='langx-modal';
  m.innerHTML='<div class="langx-box" role="dialog" aria-label="'+esc(title)+'"><button class="langx-close" aria-label="إغلاق">×</button><div class="langx-detail">'+html+'</div></div>';
  document.body.appendChild(m);document.body.style.overflow='hidden';
@@ -33,7 +33,7 @@ function openModal(title,html){
  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.langx-close'))close()});
  var pron=m.querySelectorAll('button');pron.forEach(function(b){if(b.textContent.indexOf('نطق')>-1)b.addEventListener('click',function(){try{var u=new SpeechSynthesisUtterance(title.replace(/[^A-Za-z#+ ]/g,' ').trim()||title);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}})});
 }
-function enhance(){
+function enhance(){if(!css.isConnected)document.head.appendChild(css);
  if(location.hash.indexOf('languages')<0)return;
  var search=document.querySelector('input[placeholder*="لغة"]');if(!search)return;
  var chips=[].filter.call(document.querySelectorAll('button'),function(b){var t=b.textContent.trim();return ['الكل','ويب','جوال','أنظمة','بيانات'].some(function(k){return t.indexOf(k)>-1})&&t.length<24&&!b.closest('#dr')});
