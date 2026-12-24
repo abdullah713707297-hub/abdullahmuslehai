@@ -124,18 +124,6 @@ function cyberPage(){page('الأمن السيبراني',`<p>الأمن الس�
  <p><strong>تنبيه:</strong> لا تجرب أي أداة اختراق على حسابات أو أجهزة ناس آخرين بدون إذنهم.</p>`)}
 const MODERN=[['VS Code','محرر الكود الأشهر','Microsoft'],['GitHub','حفظ المشروع والعمل الجماعي','توم بريستون ويرنر وآخرون'],['Docker','تشغيل المشروع في حاويات','سولومون هايكس'],['Supabase','قاعدة بيانات وخدمات جاهزة','بول كوبلستون وآنت ويلسون'],['Render','نشر الموقع على الإنترنت','أنوراغ غويل'],['Figma','تصميم الواجهات','ديلان فيلد وإيفان والاس'],['Postman','اختبار واجهات API','أبيناف أستانا'],['npm','حزم جافا سكربت','إسحاق شلويتر']];
 function modernPage(){page('الأدوات الحديثة للمبرمج',`<div class="grid">${MODERN.map(m=>`<div class="card"><h3>${m[0]}</h3><p>${m[1]}</p><p class="muted">المؤسس: ${m[2]}</p><p>طريقة العمل: ثبّتها، جرّبها على مشروع صغير، ثم اعتمدها في عملك اليومي لتوفير الوقت.</p></div>`).join('')}</div>`)}
-function toggleChat(){const c=document.getElementById('chat');c.style.display=c.style.display==='block'?'none':'block'}
-function ask(){const inp=document.getElementById('chatIn');const q=inp.value.trim();if(!q)return;inp.value='';
- const log=document.getElementById('chatLog');log.innerHTML+=`<div class="msg"><strong>أنت:</strong> ${esc(q)}</div>`;
- const words=q.toLowerCase().split(/\s+/).filter(w=>w.length>2);
- const scored=TOOLS.map(t=>({t,s:words.filter(w=>(t.name+' '+t.description+' '+t.category).toLowerCase().includes(w)).length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,4);
- let ans='جرّب قسم الأدوات وابحث فيه، أو اسألني باسم أداة أو حاجة مثل: تعليق صوتي، فيديو، صور.';
- if(/انجليز|إنجليز/.test(q))ans='قسم اللغة الإنجليزية يبدأ من الحروف إلى B2. <button class="box" onclick="go(\'#/english\')">افتحه</button>';
- else if(/امن|أمن|سيبراني|اختراق/.test(q))ans='قسم الأمن السيبراني فيه خارطة من الصفر. <button class="box" onclick="go(\'#/cyber\')">افتحه</button>';
- else if(/برمج|لغه|لغة|بايثون/.test(q))ans='ابدأ بـ HTML ثم CSS ثم JavaScript، وقسم تعلّم البرمجة يشرح 18 لغة. <button class="box" onclick="go(\'#/languages\')">افتحه</button>';
- else if(scored.length)ans='أنسب الأدوات من موقعنا:<br>'+scored.map(x=>`<button class="box" onclick="go('#/tool/${x.t.id}')">${esc(x.t.name)}</button>`).join(' ');
- log.innerHTML+=`<div class="msg">${ans}</div>`;log.scrollTop=log.scrollHeight}
-
 function githubPage(){page('🐙 GitHub كاملاً',`
 <p><b>GitHub</b> (غيت هَب) موقع لحفظ مشاريع البرمجة على الإنترنت والعمل عليها مع الآخرين. فكرته: ملفات مشروعك محفوظة بنسخ متتابعة، كل تعديل له سجل، فتقدر ترجع لأي نسخة قديمة وتتعاون دون أن تضيع الشغل.</p>
 <h3>كيف يعمل؟</h3><p>يعتمد على أداة <b>Git</b> (غيت) التي تسجل كل تغيير في ملفاتك. ترفع نسختك إلى GitHub، فيراها فريقك، يقترحون تعديلات، وتُدمج بعد مراجعتها. موقع عبدالله نفسه محفوظ في GitHub ويُنشر منه تلقائياً.</p>
