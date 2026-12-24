@@ -73,10 +73,10 @@
       if (box.children[0] !== enter || box.children[1] !== prog) { box.appendChild(enter); box.appendChild(prog); }
     }
     const typeBox = document.getElementById('typeBox');
-    if (typeBox && !typeBox.querySelector('.home-reveal') && !txt(typeBox).includes('اكشف الجواب')) {
+    const wonderCard = typeBox && (typeBox.closest('.wonder-card') || typeBox.parentElement);    if (typeBox && wonderCard && !wonderCard.querySelector('.home-reveal')) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'home-reveal'; b.textContent = 'اكشف الجواب';
-      typeBox.appendChild(b); /* click bubbles to the existing reveal handler */
+      wonderCard.appendChild(b); /* click bubbles to the existing reveal handler */
     }
     const phones = document.querySelector('a[href="#phones"]') || [...document.querySelectorAll('a')].find(a => a.querySelector('h3') && txt(a.querySelector('h3')).includes('الهواتف المحمولة'));
     if (phones && !phones.dataset.homeOrdered) {
