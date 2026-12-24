@@ -427,7 +427,7 @@ function clean(){
   function keepWrap(c){return c===hero||c.contains(hero)||c.matches('footer,.footer,header,nav,script,style')||!!c.querySelector(':scope > footer');}
   Array.from(app.children).forEach(function(c){if(!keepWrap(c))c.remove();});
   if(hero.parentElement&&hero.parentElement!==app){Array.from(hero.parentElement.children).forEach(function(c){if(!keepWrap(c))c.remove();});}
-  var keep='.hero-top,.hero-en,.hero-badge,.hero-admin,.admin-card,.hero-chips,.hero-btns,.exact-hacker-card,.tool-day,#home-tool-day,script,style';
+  var keep='h1,.hero-top,.hero-en,.hero-badge,.admin,.hero-admin,.admin-card,.hero-chips,.fix-chips,#home-hero-buttons,.fix-actions,.hero-btn,.hero-btns,button.box,.exact-hacker-card,.tool-day,#home-tool-day,script,style';
   Array.from(hero.children).forEach(function(c){if(!c.matches(keep)&&!c.querySelector('.exact-hacker-card,.tool-day,#home-tool-day'))c.remove();});
  }catch(e){}finally{busy=false;}
 }
