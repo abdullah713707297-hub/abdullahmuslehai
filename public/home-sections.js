@@ -134,7 +134,7 @@
       if (child !== hero && child !== digital && child.tagName !== 'FOOTER' && child.tagName !== 'STYLE' && child.tagName !== 'SCRIPT') digital.appendChild(child);
     });
     var wonder = hero.querySelector('.wonder-card');
-    if (wonder) digital.appendChild(wonder);
+    if (wonder && wonder.parentNode !== digital) digital.appendChild(wonder);
     var about = document.getElementById('home-about-mini');
     if (about && !digital.contains(about)) digital.appendChild(about);
 
@@ -155,11 +155,11 @@
   function schedule() {
     if (scheduled) return;
     scheduled = true;
-    setTimeout(function () { scheduled = false; arrange(); }, 60);
+    scheduled = false; arrange();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
   schedule();
-  setInterval(arrange, 900);
+  /* first-paint: no periodic DOM moves */
   if (window.MutationObserver) {
     new MutationObserver(function (records) {
       for (var i = 0; i < records.length; i++) {
