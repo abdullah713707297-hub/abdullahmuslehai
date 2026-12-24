@@ -12,8 +12,8 @@ var css='
 #drBack.on{opacity:1;pointer-events:auto}
 #dr{position:fixed;top:0;right:0;height:100dvh;width:min(88vw,365px);z-index:100002;direction:rtl;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#0c2149 0%,#07142e 55%,#050e22 100%);color:#fff;border-radius:26px 0 0 26px;border-left:1px solid rgba(212,175,55,.45);box-shadow:-18px 0 50px rgba(0,0,0,.5);transform:translateX(106%);transition:transform .38s cubic-bezier(.22,.9,.28,1);padding:20px 18px 26px;font-family:inherit}
 #dr.on{transform:translateX(0)}
-#dr .x{position:absolute;top:16px;left:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}
-#dr .head{text-align:center;padding:8px 0 16px}
+#dr .x{position:sticky;float:left;z-index:6;top:16px;left:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}
+#dr .head{position:sticky;top:0;z-index:5;background:#07142e;text-align:center;padding:8px 0 16px}
 #dr .photo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;box-shadow:0 0 0 5px rgba(212,175,55,.18),0 10px 26px rgba(0,0,0,.45);cursor:pointer;background:#fff}
 #dr .name{font-size:25px;font-weight:900;margin-top:10px}
 #dr .sub{color:#f3d27a;letter-spacing:3px;font-size:11px;font-weight:800;margin-top:4px;direction:ltr}
@@ -99,7 +99,7 @@ dr.querySelector('#drForm').addEventListener('submit',function(e){e.preventDefau
  window.open(WA+'?text='+encodeURIComponent(msg),'_blank');close();});
 dr.querySelectorAll('#drLangs button').forEach(function(b){b.addEventListener('click',function(){
  var l=b.getAttribute('data-l');localStorage.setItem('lang',l);
- if(typeof window.setLang==='function'){window.setLang(l);mark();}else{location.reload();}});});
+ if(typeof window.setLang==='function'){window.setSiteLanguage(l);mark();}else{location.reload();}});});
 dr.querySelectorAll('#drThemes button').forEach(function(b){b.addEventListener('click',function(){
  var t=b.getAttribute('data-t');localStorage.setItem('theme',t);
  document.documentElement.setAttribute('data-theme',t);mark();});});
