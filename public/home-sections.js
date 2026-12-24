@@ -289,3 +289,6 @@
   ].join('\n');
   document.head.appendChild(style);
 })();
+
+/* Digital World top row exactly as reference: back pill right, title left, same row below topbar. */
+(function(){'use strict';if(window.__dwTopRowV2)return;window.__dwTopRowV2=true;var s=document.createElement('style');s.id='dw-top-row-style';s.textContent='.dw-head{direction:rtl!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;margin:0 0 14px!important}.dw-back{order:1!important;flex:0 0 auto!important;margin:0!important}.dw-head-title{order:2!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;text-align:left!important;white-space:nowrap!important}@media(max-width:640px){body.digital-open #digital-world{padding-inline:16px!important}.dw-head{gap:10px!important;margin-bottom:12px!important}}';document.head.appendChild(s);})();
