@@ -19,7 +19,7 @@
     '.digital-title{margin:0;font-size:clamp(22px,5vw,34px);line-height:1.35}',
     '#digital-world>*{max-width:100%;box-sizing:border-box}',
     '#digital-world img,#digital-world video,#digital-world iframe{max-width:100%}',
-    '.tool-day{position:relative;overflow:hidden;box-sizing:border-box;width:100%;max-width:680px;margin:22px auto 6px;padding:22px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#082f3a,#0d4f57 55%,#6d28d9);box-shadow:0 18px 45px rgba(0,0,0,.28);text-align:start}',
+    'section.tool-day{display:block!important;position:relative;overflow:hidden;box-sizing:border-box;width:100%;max-width:680px;margin:22px auto 6px;padding:22px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#082f3a,#0d4f57 55%,#6d28d9);box-shadow:0 18px 45px rgba(0,0,0,.28);text-align:start}',
     '.tool-day-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}',
     '.tool-day-title{display:flex;align-items:center;gap:8px;margin:0;font-size:20px}',
     '.tool-day-badge{display:inline-flex;background:#fff;color:#6d28d9;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}',
