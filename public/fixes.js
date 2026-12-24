@@ -1,0 +1,85 @@
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const style=document.createElement('style');style.id='fixes-style';
+style.textContent=`
+.hero-top{justify-content:flex-start!important;padding-inline-end:66px!important;min-height:56px!important}
+.hero-top>.hero-brand{order:1!important;flex:0 1 auto!important;min-width:0!important}
+.hero-top>img{order:2!important;position:static!important;transform:none!important;margin:0!important;left:auto!important;right:auto!important;flex:0 0 auto!important}
+.hero-top>*:not(.hero-brand):not(img){order:3!important}
+.hero-top .lang-globe,.hero-top #langGlobe{margin-inline-start:auto!important;display:grid!important;place-items:center;width:42px;height:42px;border-radius:50%;flex:0 0 42px}
+.hero-top .theme-pill{display:none!important}
+.hero-badge{width:min(680px,100%)!important;max-width:100%!important;text-align:center;box-sizing:border-box}
+.fix-hero-logo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;box-shadow:0 0 0 5px rgba(212,175,55,.18),0 10px 28px rgba(0,0,0,.35);margin:10px auto 4px;display:block}
+.fix-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px;width:min(680px,100%);margin:12px auto}
+.fix-actions>*{flex:1 1 0!important;min-width:0!important;white-space:normal!important;text-align:center}
+.stats{flex-wrap:nowrap!important;width:min(680px,100%);margin-inline:auto}
+.stats>*{flex:1 1 0;min-width:0;text-align:center;white-space:normal}
+#assistantBtn{width:56px!important;height:56px!important;transition:transform .25s,opacity .25s}
+#assistantBtn.fix-hide{transform:translateY(90px);opacity:0;pointer-events:none}
+body{padding-bottom:104px!important}
+footer{padding-bottom:104px!important}
+#drPanel .head,#drPanel .dr-head{position:sticky!important;top:0!important;z-index:5;background:inherit}
+#drPanel .x{position:sticky!important;top:10px!important;z-index:6}
+@media(max-width:640px){.hero{padding-top:78px!important}.hero-badge{margin-top:6px!important}.fix-actions{gap:8px}.fix-actions>*{font-size:15px!important;padding-inline:8px!important}}
+`;
+document.head.appendChild(style);
+function fixHeader(){
+ $$('.hero-top').forEach(bar=>{
+  bar.style.setProperty('justify-content','flex-start','important');
+  const brand=$('.hero-brand',bar),img=$(':scope>img',bar);
+  if(brand){brand.style.setProperty('order','1','important');brand.style.setProperty('flex','0 1 auto','important');}
+  if(img){img.style.setProperty('order','2','important');img.style.setProperty('position','static','important');img.style.setProperty('transform','none','important');img.style.setProperty('margin','0','important');}
+  [...bar.children].forEach(c=>{if(c!==brand&&c!==img){c.style.setProperty('order','3','important');if(c.classList.contains('lang-globe')||c.id==='langGlobe')c.style.setProperty('margin-inline-start','auto','important');}});
+  let globe=$('.lang-globe,#langGlobe',bar);
+  if(!globe){globe=document.createElement('button');globe.type='button';globe.className='lang-globe';globe.id='langGlobe';globe.textContent='🌐';globe.setAttribute('aria-label','Language / اللغة');globe.onclick=()=>{const cur=localStorage.getItem('site-lang')||'ar';if(window.setSiteLanguage)setSiteLanguage(cur==='en'?'ar':'en');};bar.appendChild(globe);}
+ });
+}
+function findByText(txt,root=document){return $$('section,article,div,a,button',root).filter(e=>e.children.length<30&&(e.textContent||'').includes(txt)).sort((a,b)=>a.textContent.length-b.textContent.length)[0];}
+function homeOrder(){
+ const hero=$('.hero');if(!hero)return;
+ const badge=$('.hero-badge',hero),h1=$('h1',hero);
+ if(badge&&!$('.fix-hero-logo',hero)){const logo=document.createElement('img');logo.className='fix-hero-logo';logo.src='/favicon.jpg';logo.alt='عبدالله مصلح';badge.after(logo);}
+ const stats=$('.stats',hero);
+ const btns=$$('button,a',hero).filter(e=>/الدخول إلى العالم الرقمي|ما هي البرمجة/.test(e.textContent||''));
+ if(btns.length>=2&&!$('.fix-actions',hero)){const wrap=document.createElement('div');wrap.className='fix-actions';btns[0].before(wrap);btns.slice(0,2).forEach(b=>wrap.appendChild(b));if(stats)wrap.before(stats);}
+ const main=$('#app')||document.body;
+ const order=['ما هو الذكاء الاصطناعي','لحظة دهشة','الهواتف المحمولة','أحدث أخبار التقنية','من أنا'];
+ const cards=order.map(t=>findByText(t,main)).filter(Boolean);
+ const parents=[...new Set(cards.map(c=>c.parentElement))];
+ if(cards.length>=3&&parents.length===1){cards.forEach(c=>parents[0].appendChild(c));}
+ const news=findByText('أحدث أخبار التقنية',main);
+ if(news){const items=$$('a,article,li',news).filter(e=>/\d{4}|قبل|ساعة|يوم/.test(e.textContent||''));items.slice(3).forEach(e=>e.style.display='none');}
+}
+const latin=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+function dates(){$$('time,.date,.news-date,[class*=news]').forEach(e=>{if(e.children.length===0)e.textContent=latin(e.textContent);});}
+const EN={'الرئيسية':'Home','فهرس الموقع':'Site index','دليل الأدوات':'Tools guide','الجوالات واللابتوبات':'Phones & laptops','التعليم من الصفر':'Learn from zero','الأخبار':'News','الإحصائيات':'Stats','من أنا':'About me','مشاركة الموقع':'Share site','آخر فيديوهات القناة':'Latest channel videos','اطلب أداة':'Request a tool','إرسال الطلب':'Send request','تواصل معي':'Contact me','اللغة':'Language','المظهر':'Appearance','نهاري':'Light','ليلي':'Dark','أداة':'tools','جوالات ولابتوبات':'Phones & laptops','تعليم من الصفر':'Learn from zero','أدوات الذكاء الاصطناعي':'AI tools','ابحث عن أداة':'Search for a tool','فيه مجاني':'Free tier','عربية قوية':'Strong Arabic','أحدث أخبار التقنية':'Latest tech news','كل الأخبار':'All news','الأتمتة والوكلاء الأذكياء':'Automation & agents','المحادثة والكتابة والبحث':'Chat, writing & search','البرمجة وكتابة الكود':'Coding','التصميم والعروض التقديمية':'Design & presentations','توليد الصور وتحريرها':'Image generation','التعليم والتعلم':'Education','الإنتاجية: ملخصات واجتماعات ومستندات':'Productivity','التسويق وصناعة المحتوى والسوشيال ميديا':'Marketing & content','توليد الفيديو وتحريره':'Video generation','الصوت: تعليق وتفريغ وموسيقى':'Audio & music'};
+function translate(){
+ if((localStorage.getItem('site-lang')||document.documentElement.lang)!=='en')return;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{let t=n.nodeValue;Object.keys(EN).sort((a,b)=>b.length-a.length).forEach(k=>{if(t.includes(k))t=t.split(k).join(EN[k]);});n.nodeValue=t;});
+ $$('input[placeholder],textarea[placeholder]').forEach(e=>{if(e.placeholder.includes('اطلب'))e.placeholder='Request a tool';if(e.placeholder.includes('ابحث'))e.placeholder='Search...';});
+}
+const TITLES={'':'الذكاء الاصطناعي | عبدالله مصلح','tools':'أدوات الذكاء الاصطناعي | عبدالله مصلح','languages':'لغات البرمجة | عبدالله مصلح','news':'أخبار التقنية | عبدالله مصلح','about':'من أنا | عبدالله مصلح','phones':'الهواتف واللابتوبات | عبدالله مصلح','stats':'إحصائيات الموقع | عبدالله مصلح'};
+function title(){
+ const tool=location.pathname.match(/^\/tool\/(.+)/);
+ if(tool){document.title=decodeURIComponent(tool[1]).replace(/-/g,' ')+' | عبدالله مصلح';return;}
+ const route=(location.hash.replace('#/','').split(/[/?]/)[0]||'');
+ document.title=TITLES[route]||(route?route.replace(/-/g,' ')+' | عبدالله مصلح':TITLES['']);
+}
+let lastY=scrollY;
+addEventListener('scroll',()=>{const b=$('#assistantBtn');if(b){b.classList.toggle('fix-hide',scrollY>lastY&&scrollY>240);lastY=scrollY;}},{passive:true});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const map={'العربية':'ar','English':'en','فارسی':'fa','اردو':'ur'};
+ const code=map[b.textContent.trim()];
+ if(code&&window.setSiteLanguage){e.preventDefault();e.stopImmediatePropagation();setSiteLanguage(code);setTimeout(translate,60);}
+},true);
+function apply(){fixHeader();homeOrder();dates();translate();title();}
+let queued=false;const queue=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;apply();});}};
+new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener('hashchange',queue);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+setTimeout(apply,400);setTimeout(apply,1200);
+})();
