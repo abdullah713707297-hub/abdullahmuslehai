@@ -407,7 +407,7 @@ if(location.hash==='#about')openAbout();
   <script src="/languages-ui.js?v=10"></script><script src="/fixes.js?v=17-digital-cards"></script><script src="/fix10.js?v=9-cleanup"></script><script src="/home-sections.js?v=20261224-digitalempty2"></script></body>
 
 <script src="/home-exact.js?v=20261224-hacker"></script>
-<style>.wrap:has(>div.box>h3){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.wrap:has(>div.box>h3)>*:not(div.box){grid-column:1/-1}.wrap>div.box{border-radius:12px!important;padding:12px 14px!important;margin:0!important;font-size:13px!important;line-height:1.65!important;text-align:start!important}.wrap>div.box:nth-of-type(1),.wrap>div.box:nth-of-type(2),.wrap>div.box:nth-of-type(5){grid-column:1/-1}.wrap>div.box h3{font-size:15px!important;margin:0 0 6px!important;line-height:1.4!important}.wrap>div.box p,.wrap>div.box li{font-size:13px!important;line-height:1.65!important;margin:4px 0!important}.wrap>div.box ul,.wrap>div.box ol{margin:4px 0!important;padding-inline-start:18px!important}@media(max-width:640px){.wrap:has(>div.box>h3){grid-template-columns:1fr}}</style></html>
+<style>.wrap:has(>div.box>h3){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.wrap:has(>div.box>h3)>*:not(div.box){grid-column:1/-1}.wrap>div.box{border-radius:12px!important;padding:12px 14px!important;margin:0!important;font-size:13px!important;line-height:1.65!important;text-align:start!important}.wrap>div.box:nth-of-type(1),.wrap>div.box:nth-of-type(2),.wrap>div.box:nth-of-type(5){grid-column:1/-1}.wrap>div.box h3{font-size:15px!important;margin:0 0 6px!important;line-height:1.4!important}.wrap>div.box p,.wrap>div.box li{font-size:13px!important;line-height:1.65!important;margin:4px 0!important}.wrap>div.box ul,.wrap>div.box ol{margin:4px 0!important;padding-inline-start:18px!important}@media(max-width:640px){.wrap:has(>div.box>h3){grid-template-columns:1fr}}body.digital-open footer,body.digital-open .footer{display:none!important</style></html>
 
 <!-- Homepage: new exact + hacker + tool of the day + footer only. Old homepage sections are deleted, not hidden. -->
 
@@ -434,7 +434,7 @@ function schedule(){if(timer)return;timer=setTimeout(function(){timer=null;clean
 document.addEventListener('click',function(e){
  if(!isHome())return;
  var b=e.target.closest&&e.target.closest('button,a');
- ,true);
+},true);
 window.addEventListener('hashchange',schedule);
 new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
 clean();[100,400,1200,3000].forEach(function(ms){setTimeout(clean,ms);});
