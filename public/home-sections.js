@@ -14,7 +14,7 @@ style.textContent=[
 '.digital-title{margin:0;font-size:clamp(22px,5vw,34px);line-height:1.35;overflow-wrap:anywhere}',
 '#digital-world>*{max-width:100%;box-sizing:border-box}',
 '#digital-world img,#digital-world video,#digital-world iframe{max-width:100%}',
-'.tool-day{position:relative;overflow:hidden;box-sizing:border-box;width:100%;max-width:680px;margin:22px auto 6px;padding:20px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed 48%,#0ea5e9);box-shadow:0 18px 45px rgba(79,70,229,.35);text-align:start}',
+'.tool-day{position:relative;overflow:hidden;box-sizing:border-box;width:100%;max-width:680px;margin:22px auto 6px;padding:20px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#082f3a,#0d9488 55%,#b45309);box-shadow:0 18px 45px rgba(79,70,229,.35);text-align:start}',
 '.tool-day:before{content:"";position:absolute;inset:-40% auto -40% -30%;width:45%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:toolDayShine 8s ease-in-out infinite;pointer-events:none}',
 '@keyframes toolDayShine{0%,55%{left:-35%}85%,100%{left:115%}}',
 '.tool-day-inner{position:relative;transition:opacity .45s ease}',
@@ -106,8 +106,8 @@ function ensureCard(hero){
   card=document.createElement('section');
   card.className='tool-day';card.setAttribute('aria-label','أداة اليوم');
   card.innerHTML='<div class="tool-day-inner"><div class="tool-day-top"><h2 class="tool-day-title">'+spark+'أداة اليوم</h2><span class="tool-day-badge">'+spark+'جديد اليوم</span></div><div class="tool-day-main"><img class="tool-day-logo" width="60" height="60" alt=""><div class="tool-day-text"><h3 class="tool-day-name">جارٍ تحميل أداة اليوم…</h3><p class="tool-day-desc"></p></div></div><div class="tool-day-actions"><a class="tool-day-try" href="#" target="_blank" rel="noopener noreferrer">جرّبها الآن '+arrow+'</a><span class="tool-day-count">'+clock+'<span>ينتهي بعد</span><time dir="ltr">00:00:00</time></span></div><div class="tool-day-progress" aria-hidden="true"><span></span></div></div>';
-  var btns=hero.querySelector('.hero-btns');
-  if(btns&&btns.parentNode)btns.after(card);else hero.appendChild(card);
+  var btns=hero.querySelector('.hero-btns');var heroBtns=hero.querySelectorAll('.hero-btn');
+  if(btns&&btns.parentNode)btns.after(card);else if(heroBtns.length)heroBtns[heroBtns.length-1].after(card);else hero.appendChild(card);
   var img=card.querySelector('.tool-day-logo');
   img.addEventListener('error',function(){img.style.display='none';});
   tick();
@@ -141,7 +141,7 @@ function arrange(){
     parent.querySelector('#tools')?directChild(parent.querySelector('#tools'),parent):findByHeading(parent,['الأدوات الذكية','أدوات الذكاء']),
     findByHeading(parent,['أحدث أخبار','أخبار الذكاء','أخبار']),
     findByHeading(parent,['الأدوات الجديدة','أدوات جديدة','الجديدة والمميزة']),
-    findByHeading(parent,['إحصائيات']),
+    (parent.querySelector('.stats')||findByHeading(parent,['إحصائيات'])),
     findByHeading(parent,['من أنا'])
   ];
   var seen=[];
@@ -154,7 +154,7 @@ function arrange(){
     if(/drawer|menu|modal|overlay|toast|popup/i.test(child.className||''))return;
     digital.appendChild(child);
   });
-  var firstBtn=hero.querySelector('.hero-btns a,.hero-btns button');
+  var about=digital.querySelector('.digital-about');if(!about){about=document.createElement('section');about.className='card digital-about';about.innerHTML='<h2>من أنا</h2><p>تعرّف على عبدالله مصلح وصانع هذا الموقع.</p><a class="open-link" href="#about">من أنا</a>';}digital.appendChild(about);var firstBtn=hero.querySelector('.hero-btns a,.hero-btns button,.hero-btn');
   if(firstBtn&&!firstBtn.dataset.digitalOpen){
     firstBtn.dataset.digitalOpen='1';
     firstBtn.addEventListener('click',function(ev){
