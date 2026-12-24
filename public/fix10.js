@@ -42,7 +42,7 @@ function captureI18n(){document.querySelectorAll('[data-i18n]').forEach(function
 function restoreArabic(){
  document.querySelectorAll('[data-i18n]').forEach(function(el){var ar=el.getAttribute('data-ar')||el.getAttribute('data-i18n-ar');var o=origI18n.get(el);if(ar)el.innerHTML=ar;else if(o){el.innerHTML=o.h;if(o.p!=null)el.setAttribute('placeholder',o.p);if(o.a!=null)el.setAttribute('aria-label',o.a);if(o.t!=null)el.setAttribute('title',o.t);}});
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
- nodes.forEach(function(n){if(origText.has(n)&&n.nodeValue!==origText.get(n))n.nodeValue=origText.get(n);});
+ nodes.forEach(function(n){if(origText.has(n)&&n.nodeValue!==origText.get(n)){n.nodeValue=origText.get(n);return;}var out=n.nodeValue;EN.forEach(function(p){if(p[1].length>3&&out.indexOf(p[1])>-1)out=out.split(p[1]).join(p[0]);});[['Automation & agents','الأتمتة والوكلاء'],['Site Statistics','إحصائيات الموقع'],['Mobile Phones','الهواتف المحمولة'],['Latest Tech News','أحدث أخبار التقنية'],['All News','كل الأخبار'],['Smart Tools','قسم الأدوات الذكية'],['New & Featured Tools','الأدوات الجديدة والمميزة'],['About me','من أنا'],['Stats','إحصائيات']].forEach(function(p){if(out.indexOf(p[0])>-1)out=out.split(p[0]).join(p[1]);});if(out!==n.nodeValue&&n.parentElement&&!n.parentElement.closest('script,style,.lang-switcher'))n.nodeValue=out;});
  document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(function(el){var o=origAttr.get(el);if(o)Object.keys(o).forEach(function(k){if(el.getAttribute(k)!==o[k])el.setAttribute(k,o[k]);});});
 }
 function translateEnglish(){
