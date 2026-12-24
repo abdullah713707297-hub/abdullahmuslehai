@@ -130,7 +130,7 @@
     }
     if (hero.nextElementSibling !== digital) main.insertBefore(digital, hero.nextSibling);
 
-    Array.prototype.slice.call(hero.children).forEach(function (child) { var keep = child.tagName === 'STYLE' || child.tagName === 'H1' || child.matches('.hero-top,.hero-badge,.hero-en,.admin,.hero-chips,.fix-chips,#home-hero-buttons,.fix-actions,.tool-day,.hero-btn,button.box'); if (!keep) digital.appendChild(child); }); Array.prototype.slice.call(main.children).forEach(function (child) {
+    Array.prototype.slice.call(hero.children).forEach(function (child) { var keep = child.tagName === 'STYLE' || child.tagName === 'H1' || child.matches('.exact-hacker-card,.hero-top,.hero-badge,.hero-en,.admin,.hero-chips,.fix-chips,#home-hero-buttons,.fix-actions,.tool-day,.hero-btn,button.box'); if (!keep) digital.appendChild(child); }); Array.prototype.slice.call(main.children).forEach(function (child) {
       if (child !== hero && child !== digital && child.tagName !== 'FOOTER' && child.tagName !== 'STYLE' && child.tagName !== 'SCRIPT') digital.appendChild(child);
     });
     var wonder = hero.querySelector('.wonder-card');
