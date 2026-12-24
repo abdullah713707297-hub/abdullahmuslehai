@@ -8,8 +8,8 @@
     html,body{overflow-x:hidden!important;max-width:100%}
     .hero{padding-top:86px!important;box-sizing:border-box;max-width:100%}
     .hero-top{position:fixed!important;top:0;left:0;right:0;width:100%!important;max-width:none!important;z-index:1000;height:62px;min-height:62px;padding:7px 14px!important;display:flex;align-items:center;gap:10px;background:rgba(6,12,28,.93)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);box-sizing:border-box;margin:0!important}
-    .hero-top>img{width:44px!important;height:44px!important;flex:0 0 44px;border-radius:50%;object-fit:cover}
-    .hero-brand{min-width:0;flex:1}
+    .hero-top{justify-content:flex-start!important}.hero-top>img{order:2;position:static!important;transform:none!important;margin:0!important;left:auto!important;right:auto!important;width:44px!important;height:44px!important;flex:0 0 44px;border-radius:50%;object-fit:cover}
+    .hero-brand{order:1;min-width:0;flex:0 1 auto!important}.hero-top>*:not(.hero-brand):not(img){order:3}
     .hero-brand b,.hero-brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .theme-pill,.lang-switcher{flex:0 0 auto}
     .hero-badge{width:fit-content!important;max-width:92vw;margin-inline:auto!important;white-space:normal!important;text-align:center}
