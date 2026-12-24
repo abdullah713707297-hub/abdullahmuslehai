@@ -24,7 +24,7 @@
     '.ws-enter:hover,.ws-enter:focus-visible{transform:translateY(-2px);box-shadow:0 20px 48px rgba(20,184,166,.58),0 0 44px rgba(212,175,55,.4);outline:none}',
     '.ws-footer{margin-top:28px;font-size:.82rem;color:rgba(204,251,241,.68)}',
     '@media (max-width:420px){.ws-inner{padding:26px 18px 22px}.ws-photo{width:118px;height:118px}.ws-card{padding:18px}.ws-card p{font-size:1rem;line-height:1.95}}'
-  ].join('');
+  '.ws-badge{margin-top:26px;width:100%;box-sizing:border-box;text-align:center}', '.ws-photo{display:block;margin:0 auto;box-shadow:0 0 34px rgba(245,181,68,.8)}', '.ws-title span{display:block;color:#fff;line-height:1.18}', '.ws-title .ws-gold{background:linear-gradient(90deg,#f59e0b,#fde68a,#f5b544);-webkit-background-clip:text;background-clip:text;color:transparent}', '.ws-en{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:12px;color:#f5b544;white-space:nowrap}', '.ws-en:before,.ws-en:after{content:"";height:2px;flex:1;max-width:80px;background:linear-gradient(90deg,transparent,#f5b544)}', '.ws-en:after{background:linear-gradient(90deg,#f5b544,transparent)}', '.ws-owner{display:flex;align-items:center;justify-content:center;gap:10px;color:#f5b544;white-space:nowrap}', '.ws-owner:before,.ws-owner:after{content:"";height:1px;flex:1;max-width:60px;background:linear-gradient(90deg,transparent,#f5b544)}', '.ws-owner:after{background:linear-gradient(90deg,#f5b544,transparent)}', '.ws-chips{display:flex;flex-wrap:nowrap;gap:8px;width:100%;margin:16px 0 0;box-sizing:border-box}', '.ws-chips span{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:9px 6px;border-radius:999px;border:1px solid rgba(245,181,68,.55);background:rgba(245,181,68,.10);color:#fff;font-size:clamp(12px,3.4vw,15px);font-weight:800}', '.ws-card{padding-bottom:70px}', '.ws-enter{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}' ].join('');
   (document.head || document.documentElement).appendChild(style);
 
   function show() {if(!style.isConnected)document.head.appendChild(style);if(document.getElementById('welcome-splash'))return;
@@ -38,10 +38,10 @@
       '<div class="ws-inner">' +
         '<img class="ws-photo" src="/favicon.jpg" alt="عبدالله مصلح">' +
         '<div class="ws-badge">مرحبًا بك في عالمك الرقمي ✨</div>' +
-        '<h1 class="ws-title">الذكاء الاصطناعي</h1>' +
+        '<h1 class="ws-title"><span>الذكاء</span><span class="ws-gold">الاصطناعي</span></h1>' +
         '<p class="ws-en">Artificial Intelligence</p>' +
         '<p class="ws-owner">تحت إدارة <strong>عبدالله مصلح</strong></p>' +
-        '<div class="ws-card"><p>أهلًا بك في موقعك للعالم الرقمي. الذكاء الاصطناعي صار جزءًا من حياتنا اليومية، وهنا جمعنا لك كل ما تحتاجه لتفهمه وتستفيد منه: أدوات مختارة، وتعليم من الصفر، وأحدث الأجهزة، بأسلوب عربي بسيط.</p></div>' +
+        '<div class="ws-chips"><span>92 أداة</span><span>جوالات ولابتوبات</span><span>تعليم من الصفر</span></div>' + '<div class="ws-card"><p>أهلًا بك في موقعك للعالم الرقمي. الذكاء الاصطناعي صار جزءًا من حياتنا اليومية، وهنا جمعنا لك كل ما تحتاجه لتفهمه وتستفيد منه: أدوات مختارة، وتعليم من الصفر، وأحدث الأجهزة، بأسلوب عربي بسيط.</p></div>' +
         '<button type="button" class="ws-enter" id="welcome-enter">الدخول إلى العالم الرقمي والتكنولوجيا ←</button>' +
         '<div class="ws-footer">أدوات الذكاء الاصطناعي · تحت إدارة عبدالله مصلح</div>' +
       '</div>';
