@@ -41,7 +41,7 @@ var css='
 #dr .row button{flex:1;padding:10px 6px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
 #dr .row button.cur{background:#d4af37;color:#241a02;border-color:#d4af37}
 #dr .foot{text-align:center;color:#aebbd6;font-size:13.5px;margin-top:18px}
-@media(max-width:860px){#drBtn{display:block}.hero-top{padding-left:58px!important}.hero-top .lang-switcher{display:none!important}.hero-top nav,.hero-top select,.hero-top .theme-pill,.hero-top .lang-sel{display:none!important}}
+@media(max-width:860px){#drBtn{display:block}.hero-top{padding-left:58px!important}.hero-top .lang-switcher{display:none!important}.hero-top nav,.hero-top select,.theme-pill,.lang-switcher,.lang-sel{display:none!important}}
 ';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var btn=document.createElement('button');btn.id='drBtn';btn.type='button';btn.setAttribute('aria-label','فتح القائمة');btn.setAttribute('aria-expanded','false');btn.textContent='☰';
