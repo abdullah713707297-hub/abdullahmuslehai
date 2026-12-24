@@ -42,7 +42,7 @@
         '<p class="ws-en">Artificial Intelligence</p>' +
         '<p class="ws-owner">تحت إدارة <strong>عبدالله مصلح</strong></p>' +
         '<div class="ws-card"><p>أهلًا بك في موقعك للعالم الرقمي. الذكاء الاصطناعي صار جزءًا من حياتنا اليومية، وهنا جمعنا لك كل ما تحتاجه لتفهمه وتستفيد منه: أدوات مختارة، وتعليم من الصفر، وأحدث الأجهزة، بأسلوب عربي بسيط.</p></div>' +
-        '<button type="button" class="ws-enter" id="welcome-enter">الدخول إلى الموقع ←</button>' +
+        '<button type="button" class="ws-enter" id="welcome-enter">الدخول إلى العالم الرقمي والتكنولوجيا ←</button>' +
         '<div class="ws-footer">أدوات الذكاء الاصطناعي · تحت إدارة عبدالله مصلح</div>' +
       '</div>';
     document.body.appendChild(splash);
