@@ -95,7 +95,7 @@ function fixOrder(){
  
 }
 var busy=false,timer=null;
-function run(){if(busy||!document.body)return;busy=true;try{addCss();captureI18n();fixGlobe();fixOrder();fixMeta();if(lang()==='en')translateEnglish();else if(lang()==='ar')restoreArabic();}catch(e){}busy=false;}
+function run(){if(busy||!document.body)return;busy=true;try{addCss();captureI18n();fixGlobe();/* ordering owned by home-order.js */fixMeta();if(lang()==='en')translateEnglish();else if(lang()==='ar')restoreArabic();}catch(e){}busy=false;}
 function schedule(){clearTimeout(timer);timer=setTimeout(run,120);}
 window.addEventListener('hashchange',function(){schedule();setTimeout(run,400);});
 document.addEventListener('site-lang-change',function(ev){
