@@ -3,14 +3,14 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const style=document.createElement('style');style.id='fixes-style';
 style.textContent=`
-.hero-top{justify-content:flex-start!important;padding-inline-end:66px!important;min-height:56px!important}
+.hero-top{justify-content:flex-start!important;padding-inline-end:124px!important;min-height:56px!important}
 .hero-top>.hero-brand{order:1!important;flex:0 1 auto!important;min-width:0!important}
 .hero-top>img{order:2!important;position:static!important;transform:none!important;margin:0!important;left:auto!important;right:auto!important;flex:0 0 auto!important}
 .hero-top>*:not(.hero-brand):not(img){order:3!important}
 .hero-top .lang-globe,.hero-top #langGlobe{margin-inline-start:auto!important;display:grid!important;place-items:center;width:42px;height:42px;border-radius:50%;flex:0 0 42px}
 .hero-top .theme-pill{display:none!important}
 .hero-badge{width:min(680px,100%)!important;max-width:100%!important;text-align:center;box-sizing:border-box}
-.fix-hero-logo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;box-shadow:0 0 0 5px rgba(212,175,55,.18),0 10px 28px rgba(0,0,0,.35);margin:10px auto 4px;display:block}
+.fix-hero-logo{width:92px!important;height:92px!important;border-radius:50%!important;object-fit:cover;border:3px solid #d4af37;box-shadow:0 0 0 5px rgba(212,175,55,.18),0 10px 28px rgba(0,0,0,.35);margin:10px auto 4px;display:block}
 .fix-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px;width:min(680px,100%);margin:12px auto}
 .fix-actions>*{flex:1 1 0!important;min-width:0!important;white-space:normal!important;text-align:center}
 .stats{flex-wrap:nowrap!important;width:min(680px,100%);margin-inline:auto}
@@ -42,7 +42,7 @@ function homeOrder(){
  if(badge&&!$('.fix-hero-logo',hero)){const logo=document.createElement('img');logo.className='fix-hero-logo';logo.src='/favicon.jpg';logo.alt='عبدالله مصلح';badge.after(logo);}
  const stats=$('.stats',hero);
  const btns=$$('button,a',hero).filter(e=>/الدخول إلى العالم الرقمي|ما هي البرمجة/.test(e.textContent||''));
- if(btns.length>=2&&!$('.fix-actions',hero)){const wrap=document.createElement('div');wrap.className='fix-actions';btns[0].before(wrap);btns.slice(0,2).forEach(b=>wrap.appendChild(b));if(stats)wrap.before(stats);}
+ if(btns.length>=2){let wrap=$('.fix-actions',hero);if(!wrap){wrap=document.createElement('div');wrap.className='fix-actions';btns[0].before(wrap);}btns.slice(0,2).forEach(b=>wrap.appendChild(b));wrap.style.cssText='display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px;width:min(680px,100%);margin:12px auto';btns.slice(0,2).forEach(b=>b.style.cssText+=';flex:1 1 0!important;min-width:0!important;width:auto!important');const chips=$$('button',hero).filter(e=>/92 أداة|جوالات ولابتوبات|تعليم من الصفر/.test(e.textContent||''));if(chips.length>=3){let cw=$('.fix-chips',hero);if(!cw){cw=document.createElement('div');cw.className='fix-chips';}wrap.before(cw);chips.slice(0,3).forEach(c=>cw.appendChild(c));cw.style.cssText='display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px;width:min(680px,100%);margin:12px auto 0';chips.slice(0,3).forEach(c=>c.style.cssText+=';flex:1 1 0!important;min-width:0!important;width:auto!important');}}
  const main=$('#app')||document.body;
  const order=['ما هو الذكاء الاصطناعي','لحظة دهشة','الهواتف المحمولة','أحدث أخبار التقنية','من أنا'];
  const cards=order.map(t=>findByText(t,main)).filter(Boolean);
