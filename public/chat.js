@@ -88,14 +88,14 @@
     return !h || h === 'home' || h === 'index' || h === 'chat';
   }
   function ensureLauncher() {
-    if (!isHome() || document.querySelector('.ai-chat-launch')) return;
+    var existing = document.querySelector('.ai-chat-launch'); if (existing) { existing.style.display = isHome() ? 'block' : 'none'; return; } if (!isHome()) return;
     var hero = document.querySelector('.hero');
     if (!hero) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'credit ai-chat-launch'; b.id = 'aiChatLaunch';
     b.innerHTML = '💬 اسأل الذكاء الاصطناعي<small>ابحث واسأل عن أي شيء — إجابة بالعربية مع المصادر</small>';
     b.addEventListener('click', function () { location.hash = '#chat'; openChat(); });
-    hero.appendChild(b); /* أسفل الصفحة الرئيسية، تحت النص العربي */
+    b.style.marginBottom = '96px'; document.body.appendChild(b); /* أسفل الصفحة الرئيسية، تحت النص العربي */
   }
   ensureLauncher();
   setInterval(ensureLauncher, 800);
