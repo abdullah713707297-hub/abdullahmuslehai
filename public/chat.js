@@ -15,7 +15,7 @@
     setTimeout(function () { input.focus(); }, 50);
   }
   var css = `
-  .ai-chat-launch{display:flex;align-items:center;gap:10px;width:min(94vw,680px);margin:14px auto;padding:15px 20px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:#2f2f2f;color:#ececec;font-family:inherit;font-size:16px;cursor:pointer;text-align:right;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  .ai-chat-launch{display:flex;align-items:center;gap:10px;width:min(94vw,680px);margin:88px auto 14px;position:relative;z-index:5;padding:15px 20px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:#2f2f2f;color:#ececec;font-family:inherit;font-size:16px;cursor:pointer;text-align:right;box-shadow:0 8px 30px rgba(0,0,0,.35)}
   .ai-chat-launch span{flex:1;color:#b4b4b4}.ai-chat-launch b{width:32px;height:32px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:18px}
   #aiChatPage{position:fixed;inset:0;z-index:100010;display:none;background:#212121;color:#ececec;direction:rtl;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif}
   #aiChatPage.open{display:flex}
