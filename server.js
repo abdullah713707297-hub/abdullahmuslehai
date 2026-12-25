@@ -204,7 +204,7 @@ const server = http.createServer((req, res) => {
         let html=e2?'غير موجود':d2.toString();const tm=url.pathname.match(/^\/tool\/(.+)/);if(tm&&!e2){const name=decodeURIComponent(tm[1]).replace(/-/g,' ').replace(/[<>&"']/g,'');const og='<meta property="og:title" content="'+name+' | عبدالله مصلح"><meta property="og:description" content="'+name+' — أداة ذكاء اصطناعي على موقع عبدالله مصلح"><meta property="og:url" content="https://abdullahmuslehai.onrender.com/tool/'+tm[1]+'"><meta name="twitter:title" content="'+name+' | عبدالله مصلح">';html=html.replace('</head>',og+'</head>').replace(/<title>[^<]*<\/title>/,'<title>'+name+' | عبدالله مصلح</title>');}res.end(html);
       });
     }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(full)] || 'application/octet-stream', 'Cache-Control': /\.(html|js|css)$/.test(full) ? 'no-store, no-cache, must-revalidate' : 'public, max-age=86400' });
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(full)] || 'application/octet-stream', 'Cache-Control': /\.(html|js|css|jpg|jpeg|webp|png|ico)$/.test(full) ? 'no-store, no-cache, must-revalidate' : 'public, max-age=86400' });
     res.end(data);
   });
 });
