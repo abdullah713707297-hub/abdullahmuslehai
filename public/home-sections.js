@@ -327,7 +327,7 @@
     'body.digital-open #home-globe-bg{display:none!important}',
     '.dw-hero{height:70px!important;min-height:70px!important;max-height:70px!important;padding:6px 14px!important;display:flex!important;align-items:center;gap:12px;text-align:right!important;overflow:hidden;box-sizing:border-box}',
     '.dw-hero .dw-emblem{width:58px!important;height:58px!important;flex:0 0 58px;margin:0!important}',
-    '.dw-hero .dw-emblem svg{width:58px!important;height:58px!important;display:block}',
+    '.dw-hero .dw-emblem svg{width:104px!important;height:104px!important;display:block;margin:-23px}',
     '.dw-hero-text{flex:1 1 auto;min-width:0}',
     '.dw-hero .dw-title{font-size:24px!important;line-height:1.2!important;margin:0!important}',
     '.dw-hero .dw-welcome{font-size:13px!important;line-height:1.35!important;margin:2px 0 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
