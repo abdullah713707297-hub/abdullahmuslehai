@@ -2,10 +2,11 @@
 (function(){
 if(window.__drawerInit)return;window.__drawerInit=1;
 var WA='https://wa.me/966535264774';
+var mosqueSvg='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 2 4 4.2 4 6.5V20H8V9.5C8 7.2 10 5 12 3z"/><path d="M4 20h16"/><path d="M12 20v-4a2 2 0 0 0-4 0v4"/><path d="M12 1v2"/></svg>';
 var items=[
  ['🏠','الرئيسية','#/'],['🗂️','فهرس الموقع','#/index'],['🧰','دليل الأدوات','#/tools'],['🎨','مكتبة البرامج','#/digital-apps'],
  ['📱','الجوالات واللابتوبات','#/phones'],['🎓','التعليم من الصفر','#/languages'],
- ['📰','الأخبار','#/news'],['📊','الإحصائيات','#/stats'],['👤','من أنا','#about']];
+ ['📰','الأخبار','#/news'],['📊','الإحصائيات','#/stats'],[mosqueSvg,'أذكار','#/athkar','جديد'],['👤','من أنا','#about']];
 var css='
 #drBtn{position:fixed;top:12px;left:12px;z-index:100000;width:54px;height:54px;border-radius:15px;border:2px solid rgba(212,175,55,.65);background:linear-gradient(145deg,#0b1e42,#07142e);color:#f3d27a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
 #drBack{position:fixed;inset:0;background:rgba(2,6,18,.62);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:100001}
@@ -47,7 +48,7 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 var btn=document.getElementById('drBtn')||document.createElement('button');btn.id='drBtn';btn.type='button';btn.setAttribute('aria-label','فتح القائمة');btn.setAttribute('aria-expanded','false');btn.textContent='☰';
 var back=document.createElement('div');back.id='drBack';
 var dr=document.createElement('aside');dr.id='dr';dr.setAttribute('aria-label','قائمة الموقع');dr.setAttribute('aria-hidden','true');
-var nav=items.map(function(i){return '<a href="'+i[2]+'" data-h="'+i[2]+'"><span class="ic">'+i[0]+'</span>'+i[1]+'<span class="ar">‹</span></a>';}).join('');
+var nav=items.map(function(i){var b=i[3]?'<span style="margin-inline-start:8px;padding:2px 9px;border-radius:999px;background:#f5b544;color:#04141f;font-size:11.5px;font-weight:900;line-height:1.4">'+i[3]+'</span>':'';return '<a href="'+i[2]+'" data-h="'+i[2]+'"><span class="ic">'+i[0]+'</span>'+i[1]+b+'<span class="ar">‹</span></a>';}).join('');
 dr.innerHTML=
  '<button class="x" type="button" aria-label="إغلاق">✕</button>'+
  '<div class="head"><img class="photo" src="/logo.webp?v=20261225-logo2" alt="عبدالله مصلح" title="اضغط لعرض النبذة">'+

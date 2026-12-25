@@ -1,0 +1,9 @@
+{
+  "appId": "com.abdullahmuslehai.athkar",
+  "appName": "أذكار",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#04141f"
+  }
+}
