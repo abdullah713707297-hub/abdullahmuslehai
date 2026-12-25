@@ -326,8 +326,8 @@
   style.textContent = [
     'body.digital-open #home-globe-bg{display:none!important}',
     '.dw-hero{height:70px!important;min-height:70px!important;max-height:70px!important;padding:6px 14px!important;display:flex!important;align-items:center;gap:12px;text-align:right!important;overflow:hidden;box-sizing:border-box}',
-    '.dw-hero .dw-emblem{width:58px!important;height:58px!important;flex:0 0 58px;margin:0!important}',
-    '.dw-hero .dw-emblem svg{width:104px!important;height:104px!important;display:block;margin:-23px}',
+    '.dw-hero .dw-emblem{width:58px!important;height:58px!important;flex:0 0 58px;margin:0!important;position:relative}',
+    '.dw-hero .dw-emblem svg{width:104px!important;height:104px!important;display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0}',
     '.dw-hero-text{flex:1 1 auto;min-width:0}',
     '.dw-hero .dw-title{font-size:24px!important;line-height:1.2!important;margin:0!important}',
     '.dw-hero .dw-welcome{font-size:13px!important;line-height:1.35!important;margin:2px 0 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
@@ -348,7 +348,7 @@
     '.dw-app{display:flex;flex-direction:column;gap:5px;padding:13px;border:1px solid rgba(148,163,184,.28);border-radius:14px;background:rgba(255,255,255,.045);color:inherit;text-decoration:none;box-sizing:border-box}',
     '.dw-app[hidden]{display:none!important}',
     '.dw-app:hover{border-color:rgba(45,212,191,.7)}',
-    '.dw-app-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:17px;background:linear-gradient(135deg,#0f766e,#134e4a);color:#ccfbf1;direction:ltr}',
+    '.dw-app-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:17px;background:linear-gradient(135deg,#0f766e,#134e4a);color:#ccfbf1;direction:ltr}.dw-app-icon img{width:36px;height:36px;object-fit:contain;border-radius:8px;display:block;background:#fff;padding:2px;box-sizing:border-box}',     '.dw-app-icon img{width:36px;height:36px;object-fit:contain;border-radius:8px;display:block;background:#fff;padding:2px;box-sizing:border-box}',
     '.dw-apps-group[data-group="Adobe"] .dw-app-icon{background:#1e1b4b;color:#c4b5fd;border:1px solid rgba(167,139,250,.55)}',
     '.dw-app-name{font-weight:800;font-size:15px;direction:ltr;text-align:right;overflow-wrap:anywhere}',
     '.dw-app-desc{font-size:13px;opacity:.82;line-height:1.45}',
@@ -398,7 +398,7 @@
       html += '<div class="dw-apps-group" data-group="' + g + '"><h4 class="dw-apps-group-title">' + g + '</h4><div class="dw-apps-grid">';
       APPS.filter(function (a) { return a[0] === g; }).forEach(function (a) {
         html += '<a class="dw-app" data-group="' + a[0] + '" href="' + a[4] + '" target="_blank" rel="noopener noreferrer">' +
-          '<span class="dw-app-icon" aria-hidden="true">' + a[1] + '</span>' +
+          (a[0] === 'Adobe' ? '<span class="dw-app-icon" aria-hidden="true">' + a[1] + '</span>' : '<span class="dw-app-icon"><img src="https://www.google.com/s2/favicons?domain=' + a[4].split('/')[2] + '&sz=128" alt="" width="36" height="36" loading="lazy"></span>') +
           '<span class="dw-app-name">' + a[2] + '</span>' +
           '<span class="dw-app-desc">' + a[3] + '</span></a>';
       });
