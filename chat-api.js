@@ -15,7 +15,7 @@ function limited(ip) {
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let data = '';
-    req.on('data', c => { data += c; if (data.length > 32768) { reject(new Error('too large')); req.destroy(); } });
+    req.on('data', c => { data += c; if (data.length > 6000000) { reject(new Error('too large')); req.destroy(); } });
     req.on('end', () => resolve(data));
     req.on('error', reject);
   });
@@ -86,7 +86,7 @@ async function pollinations(messages) { try { throw new Error('skip'); const r =
   let payload = {};
   try { payload = JSON.parse(await readBody(req) || '{}'); } catch (e) { return sendJson(res, 400, { error: 'bad_request', reply: FALLBACK, sources: [] }); }
   const message = String(payload.message || '').trim().slice(0, 2000);
-  if (!message) return sendJson(res, 400, { error: 'empty_message', reply: 'اكتب سؤالك أولًا ثم اضغط إرسال.', sources: [] });
+  const image = payload.image && /^image\/(png|jpe?g|webp|gif)$/.test(payload.image.mimeType || '') && typeof payload.image.data === 'string' && payload.image.data.length < 5500000 ? payload.image : null; if (!message && !image) return sendJson(res, 400, { error: 'empty_message', reply: 'اكتب سؤالك أولًا ثم اضغط إرسال.', sources: [] }); const userText = message || 'صِف هذه الصورة بالعربية بالتفصيل.';
   const key = process.env.GEMINI_API_KEY;
   /* no Gemini key: free Pollinations provider below */
   const history = Array.isArray(payload.history) ? payload.history.slice(-10) : [];
@@ -95,7 +95,7 @@ async function pollinations(messages) { try { throw new Error('skip'); const r =
     const t = String((h && h.text) || '').trim().slice(0, 2000);
     if (t) contents.push({ role: h.role === 'model' ? 'model' : 'user', parts: [{ text: t }] });
   }
-  contents.push({ role: 'user', parts: [{ text: message }] });
+  contents.push({ role: 'user', parts: image ? [{ text: userText }, { inlineData: { mimeType: image.mimeType, data: image.data } }] : [{ text: userText }] });
   try {
     if (key) { try { /* Gemini with Google Search grounding */
     try {
@@ -103,7 +103,7 @@ async function pollinations(messages) { try { throw new Error('skip'); const r =
       return sendJson(res, 200, Object.assign({ search: 'google' }, r));
     } catch (e) { /* fall through to free web search */ }
     // 2) Fallback: free web search, then Gemini answers from those results.
-    const results = await webSearch(message);
+    const results = await webSearch(userText);
     if (results.length) {
       const ctx = results.map((s, i) => '[' + (i + 1) + '] ' + s.title + '\n' + s.url + '\n' + s.snippet).join('\n\n');
       const withCtx = contents.slice(0, -1).concat([{ role: 'user', parts: [{ text: message + '\n\nنتائج بحث من الإنترنت (استخدمها واذكر المصادر):\n' + ctx }] }]);
@@ -112,7 +112,7 @@ async function pollinations(messages) { try { throw new Error('skip'); const r =
     }
     // 3) Plain Gemini answer.
     if (results.length) throw new Error('gemini search failed'); const r3 = await gemini(key, contents, false);
-    return sendJson(res, 200, Object.assign({ search: 'none' }, r3)); } catch (e) { console.error('gemini error', e && e.message); } } const results2 = await webSearch(message); const ctx2 = results2.map((s, i) => '[' + (i + 1) + '] ' + s.title + ' ' + s.url + ' ' + s.snippet).join(' | '); const msgs = [{ role: 'system', content: SYSTEM }]; for (const h of history) { const t = String((h && h.text) || '').trim().slice(0, 2000); if (t) msgs.push({ role: h.role === 'model' ? 'assistant' : 'user', content: t }); } msgs.push({ role: 'user', content: message + (ctx2 ? 'نتائج بحث من الإنترنت (استخدمها واذكر المصادر):' + ctx2 : '') }); let reply; try { reply = await pollinations(msgs); } catch (e) { if (!results2.length) throw e; const NL = String.fromCharCode(10); reply = 'إليك ما وجدته لك في الإنترنت:' + NL + NL + results2.map(s => '• ' + s.title + (s.snippet ? ': ' + s.snippet : '')).join(NL + NL); } return sendJson(res, 200, { reply, sources: results2.map(s => ({ title: s.title, url: s.url })), search: results2.length ? 'web-fallback' : 'none', provider: 'pollinations', grounded: results2.length > 0 });
+    return sendJson(res, 200, Object.assign({ search: 'none' }, r3)); } catch (e) { console.error('gemini error', e && e.message); } } const results2 = await webSearch(userText); const ctx2 = results2.map((s, i) => '[' + (i + 1) + '] ' + s.title + ' ' + s.url + ' ' + s.snippet).join(' | '); const msgs = [{ role: 'system', content: SYSTEM }]; for (const h of history) { const t = String((h && h.text) || '').trim().slice(0, 2000); if (t) msgs.push({ role: h.role === 'model' ? 'assistant' : 'user', content: t }); } msgs.push({ role: 'user', content: message + (ctx2 ? 'نتائج بحث من الإنترنت (استخدمها واذكر المصادر):' + ctx2 : '') }); let reply; try { reply = await pollinations(msgs); } catch (e) { if (!results2.length) throw e; const NL = String.fromCharCode(10); reply = 'إليك ما وجدته لك في الإنترنت:' + NL + NL + results2.map(s => '• ' + s.title + (s.snippet ? ': ' + s.snippet : '')).join(NL + NL); } return sendJson(res, 200, { reply, sources: results2.map(s => ({ title: s.title, url: s.url })), search: results2.length ? 'web-fallback' : 'none', provider: 'pollinations', grounded: results2.length > 0 });
   } catch (e) {
     console.error('chat error', e && e.message);
     return sendJson(res, 200, { reply: FALLBACK, sources: [], fallback: true });
