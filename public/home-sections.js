@@ -451,7 +451,7 @@
         setOpen(true, true);
         sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      if (tries < 3) setTimeout(attempt, 450);
+      if (tries < 14) setTimeout(attempt, 500);
     })();
   }
   setup();
