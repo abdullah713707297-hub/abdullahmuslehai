@@ -101,14 +101,14 @@
     + '<div class="ac-scroll" id="acScroll"><div class="ac-col" id="acCol"></div></div>'
     + '<div class="ac-composer"><div class="ac-box">'
     + '<div class="ac-preview" id="acPreview"></div>'
-    + '<textarea id="aiChatInput" rows="1" maxlength="4000" placeholder="اسأل أي شيء…" aria-label="اكتب سؤالك"></textarea>'
+    + '<textarea id="aiChatInput" rows="1" maxlength="500" placeholder="اسأل أي شيء… (500 حرف كحد أقصى)" aria-label="اكتب سؤالك"></textarea>'
     + '<div class="ac-tools">'
     + '<button class="ac-icon" id="acAttach" title="إرفاق صورة">＋</button>'
     + '<input type="file" id="acFile" accept="image/*" hidden>'
     + '<button class="ac-icon ac-mic" id="acMic" title="إدخال صوتي">🎙</button>'
     + '<div class="sp"></div>'
     + '<button class="ac-send" id="aiChatSend" title="إرسال">↑</button></div></div>'
-    + '<div class="ac-note">قد يخطئ المساعد أحيانًا؛ تحقق من المعلومات المهمة والمصادر.</div></div></div>';
+    + '<div class="ac-note">تنبيه: قد يخطئ مساعد الذكاء الاصطناعي أحيانًا، فتحقق من المعلومات المهمة والمصادر، ولا تشارك بياناتك الشخصية.</div></div></div>';
   document.body.appendChild(page);
   var col = page.querySelector('#acCol'), scroll = page.querySelector('#acScroll');
   var input = page.querySelector('#aiChatInput'), sendBtn = page.querySelector('#aiChatSend');
@@ -337,7 +337,7 @@
     page.classList.remove('open'); document.body.style.overflow = '';
     if (location.hash === '#chat') window.history.back();
   }
-  page.querySelector('#acClose').addEventListener('click', closeChat);
+  page.querySelector('#acClose').addEventListener('click', function () { chats = []; activeId = null; try { localStorage.removeItem(LS); } catch (e) {} closeChat(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && page.classList.contains('open')) closeChat(); });
   page.querySelector('#acAttach').addEventListener('click', function () { fileInput.click(); });
   fileInput.addEventListener('change', function () {
