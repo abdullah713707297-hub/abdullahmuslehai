@@ -32,7 +32,7 @@ async function fetchJson(url, options, ms) {
 }
 const SYSTEM = 'أنت مساعد ذكاء اصطناعي في موقع عبدالله مصلح. أجب بالعربية دائمًا ما لم يطلب المستخدم لغة أخرى. ابحث في الإنترنت عن أي سؤال يحتاج معلومات حديثة أو حقائق، واذكر المصادر. كن واضحًا ومفيدًا ومختصرًا نسبيًا، وإن لم تتأكد فقل ذلك صراحة.';
 async function gemini(key, contents, useSearch) {
-  const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  const models = process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : ['gemini-2.5-flash-lite', 'gemini-2.0-flash-lite', 'gemini-2.5-flash', 'gemini-flash-latest']; let lastErr; for (const model of models) { try { return await geminiOnce(key, contents, useSearch, model); } catch (e) { lastErr = e; console.error('gemini model', model, e && e.message); } } throw lastErr; } async function geminiOnce(key, contents, useSearch, model) {
   const body = {
     systemInstruction: { parts: [{ text: SYSTEM }] },
     contents,
@@ -79,7 +79,7 @@ async function webSearch(q) {
     return out;
   } catch (e) { return []; } finally { clearTimeout(timer); }
 }
-async function pollinations(messages) { try { const r = await fetchJson('https://text.pollinations.ai/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages, private: true }) }, 60000); const choice = r.json && r.json.choices && r.json.choices[0]; const text = ((choice && choice.message && choice.message.content) || '').trim(); if (text) return text; if (r.ok && r.text && !/^\s*\{/.test(r.text)) return r.text.trim(); } catch (e) {} const last = messages[messages.length - 1].content; const r2 = await fetchJson('https://text.pollinations.ai/' + encodeURIComponent(last) + '', {}, 60000); const t2 = (r2.text || '').trim(); if (!r2.ok || !t2) throw new Error('pollinations ' + r2.status); return t2; } module.exports = async function chatApi(req, res, sendJson) {
+async function pollinations(messages) { try { const r = await fetchJson('https://text.pollinations.ai/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages, private: true, referrer: 'abdullahmuslehai.onrender.com' }) }, 60000); const choice = r.json && r.json.choices && r.json.choices[0]; const text = ((choice && choice.message && choice.message.content) || '').trim(); if (text) return text; if (r.ok && r.text && !/^\s*\{/.test(r.text)) return r.text.trim(); } catch (e) {} const last = messages[messages.length - 1].content; const r2 = await fetchJson('https://text.pollinations.ai/' + encodeURIComponent(last) + '?referrer=abdullahmuslehai.onrender.com', {}, 60000); const t2 = (r2.text || '').trim(); if (!r2.ok || !t2) throw new Error('pollinations ' + r2.status); return t2; } module.exports = async function chatApi(req, res, sendJson) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed', reply: FALLBACK, sources: [] });
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
   if (limited(ip)) return sendJson(res, 429, { error: 'rate_limited', reply: 'لقد أرسلت رسائل كثيرة في وقت قصير. انتظر دقيقة ثم جرّب مرة أخرى.', sources: [] });
