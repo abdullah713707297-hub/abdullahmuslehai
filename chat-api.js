@@ -99,7 +99,7 @@ async function pollinations(messages) { try { const r = await fetchJson('https:/
   try {
     if (key) { try { /* Gemini with Google Search grounding */
     try {
-      const r = await gemini(key, contents, true);
+      throw new Error('skip grounding quota');
       return sendJson(res, 200, Object.assign({ search: 'google' }, r));
     } catch (e) { /* fall through to free web search */ }
     // 2) Fallback: free web search, then Gemini answers from those results.
@@ -111,7 +111,7 @@ async function pollinations(messages) { try { const r = await fetchJson('https:/
       return sendJson(res, 200, { reply: r2.reply, sources: results.map(s => ({ title: s.title, url: s.url })), search: 'web-fallback', grounded: true });
     }
     // 3) Plain Gemini answer.
-    const r3 = await gemini(key, contents, false);
+    if (results.length) throw new Error('gemini search failed'); const r3 = await gemini(key, contents, false);
     return sendJson(res, 200, Object.assign({ search: 'none' }, r3)); } catch (e) { console.error('gemini error', e && e.message); } } const results2 = await webSearch(message); const ctx2 = results2.map((s, i) => '[' + (i + 1) + '] ' + s.title + ' ' + s.url + ' ' + s.snippet).join(' | '); const msgs = [{ role: 'system', content: SYSTEM }]; for (const h of history) { const t = String((h && h.text) || '').trim().slice(0, 2000); if (t) msgs.push({ role: h.role === 'model' ? 'assistant' : 'user', content: t }); } msgs.push({ role: 'user', content: message + (ctx2 ? 'نتائج بحث من الإنترنت (استخدمها واذكر المصادر):' + ctx2 : '') }); let reply; try { reply = await pollinations(msgs); } catch (e) { if (!results2.length) throw e; const NL = String.fromCharCode(10); reply = 'إليك ما وجدته لك في الإنترنت:' + NL + NL + results2.map(s => '• ' + s.title + (s.snippet ? ': ' + s.snippet : '')).join(NL + NL); } return sendJson(res, 200, { reply, sources: results2.map(s => ({ title: s.title, url: s.url })), search: results2.length ? 'web-fallback' : 'none', provider: 'pollinations', grounded: results2.length > 0 });
   } catch (e) {
     console.error('chat error', e && e.message);
