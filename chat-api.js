@@ -79,7 +79,7 @@ async function webSearch(q) {
     return out;
   } catch (e) { return []; } finally { clearTimeout(timer); }
 }
-module.exports = async function chatApi(req, res, sendJson) {
+async function pollinations(messages) { try { const r = await fetchJson('https://text.pollinations.ai/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages, model: 'openai', private: true }) }, 60000); const choice = r.json && r.json.choices && r.json.choices[0]; const text = ((choice && choice.message && choice.message.content) || '').trim(); if (text) return text; if (r.ok && r.text && !/^\s*\{/.test(r.text)) return r.text.trim(); } catch (e) {} const last = messages[messages.length - 1].content; const r2 = await fetchJson('https://text.pollinations.ai/' + encodeURIComponent(last) + '?model=openai', {}, 60000); const t2 = (r2.text || '').trim(); if (!r2.ok || !t2) throw new Error('pollinations ' + r2.status); return t2; } module.exports = async function chatApi(req, res, sendJson) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed', reply: FALLBACK, sources: [] });
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
   if (limited(ip)) return sendJson(res, 429, { error: 'rate_limited', reply: 'لقد أرسلت رسائل كثيرة في وقت قصير. انتظر دقيقة ثم جرّب مرة أخرى.', sources: [] });
@@ -88,7 +88,7 @@ module.exports = async function chatApi(req, res, sendJson) {
   const message = String(payload.message || '').trim().slice(0, 2000);
   if (!message) return sendJson(res, 400, { error: 'empty_message', reply: 'اكتب سؤالك أولًا ثم اضغط إرسال.', sources: [] });
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return sendJson(res, 200, { reply: FALLBACK, sources: [], fallback: true });
+  /* no Gemini key: free Pollinations provider below */
   const history = Array.isArray(payload.history) ? payload.history.slice(-10) : [];
   const contents = [];
   for (const h of history) {
@@ -97,7 +97,7 @@ module.exports = async function chatApi(req, res, sendJson) {
   }
   contents.push({ role: 'user', parts: [{ text: message }] });
   try {
-    // 1) Preferred: Gemini with Google Search grounding (free tier quota).
+    if (key) { try { /* Gemini with Google Search grounding */
     try {
       const r = await gemini(key, contents, true);
       return sendJson(res, 200, Object.assign({ search: 'google' }, r));
@@ -112,7 +112,7 @@ module.exports = async function chatApi(req, res, sendJson) {
     }
     // 3) Plain Gemini answer.
     const r3 = await gemini(key, contents, false);
-    return sendJson(res, 200, Object.assign({ search: 'none' }, r3));
+    return sendJson(res, 200, Object.assign({ search: 'none' }, r3)); } catch (e) {} } const results2 = await webSearch(message); const ctx2 = results2.map((s, i) => '[' + (i + 1) + '] ' + s.title + ' ' + s.url + ' ' + s.snippet).join(' | '); const msgs = [{ role: 'system', content: SYSTEM }]; for (const h of history) { const t = String((h && h.text) || '').trim().slice(0, 2000); if (t) msgs.push({ role: h.role === 'model' ? 'assistant' : 'user', content: t }); } msgs.push({ role: 'user', content: message + (ctx2 ? 'نتائج بحث من الإنترنت (استخدمها واذكر المصادر):' + ctx2 : '') }); const reply = await pollinations(msgs); return sendJson(res, 200, { reply, sources: results2.map(s => ({ title: s.title, url: s.url })), search: results2.length ? 'web-fallback' : 'none', provider: 'pollinations', grounded: results2.length > 0 });
   } catch (e) {
     console.error('chat error', e && e.message);
     return sendJson(res, 200, { reply: FALLBACK, sources: [], fallback: true });
