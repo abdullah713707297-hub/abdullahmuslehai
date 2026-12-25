@@ -50,7 +50,7 @@ var dr=document.createElement('aside');dr.id='dr';dr.setAttribute('aria-label','
 var nav=items.map(function(i){return '<a href="'+i[2]+'" data-h="'+i[2]+'"><span class="ic">'+i[0]+'</span>'+i[1]+'<span class="ar">‹</span></a>';}).join('');
 dr.innerHTML=
  '<button class="x" type="button" aria-label="إغلاق">✕</button>'+
- '<div class="head"><img class="photo" src="/favicon.jpg" alt="عبدالله مصلح" title="اضغط لعرض النبذة">'+
+ '<div class="head"><img class="photo" src="/logo.webp?v=20261225-logo2" alt="عبدالله مصلح" title="اضغط لعرض النبذة">'+
  '<div class="name">عبدالله مصلح</div><div class="sub">ARTIFICIAL INTELLIGENCE</div>'+
  '<div class="bio">منصة عربية لتبسيط الذكاء الاصطناعي وأدواته، والجوالات واللابتوبات والتعليم التقني من الصفر.</div></div>'+
  '<nav>'+nav+'</nav><div class="div"></div>'+

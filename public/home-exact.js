@@ -55,7 +55,7 @@ function arrange(){
  else if(wonder&&!digital){wonder.style.display='none';}
  var top=hero.querySelector('.hero-top'),badge=hero.querySelector('.hero-badge'),h1=hero.querySelector('h1'),en=hero.querySelector('.hero-en'),admin=hero.querySelector('.admin'),chips=hero.querySelector('.hero-chips'),tool=hero.querySelector('.tool-day');
  document.querySelectorAll('.lang-globe-btn,.lang-globe,#langGlobe,.fix10-globe').forEach(function(e){e.remove();}); var ring=hero.querySelector('.brain-ring');
- var ring=hero.querySelector('.brain-ring');if(!ring){ring=document.createElement('div');ring.className='brain-ring fix-actions';ring.setAttribute('aria-hidden','true');var img=document.createElement('img');img.src='/logo.webp';img.alt='';ring.appendChild(img);}
+ var ring=hero.querySelector('.brain-ring');if(!ring){ring=document.createElement('div');ring.className='brain-ring fix-actions';ring.setAttribute('aria-hidden','true');var img=document.createElement('img');img.src='/logo.webp?v=20261225-logo2';img.alt='';ring.appendChild(img);}
  var entry=byText(hero,'button,a','الدخول إلى العالم الرقمي')||hero.querySelector('.hero-btn.teal');
  var programming=byText(hero,'button,a','ما هي البرمجة');
  if(entry){entry.classList.add('exact-entry');if(!entry.dataset.exactEntry){entry.dataset.exactEntry='1';entry.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();document.body.classList.add('digital-open');window.scrollTo(0,0);},true);}}

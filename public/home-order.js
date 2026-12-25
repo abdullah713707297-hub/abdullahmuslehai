@@ -100,7 +100,7 @@
       if (!document.getElementById('home-about-mini') && footer.parentNode) {
         const a = document.createElement('a');
         a.id = 'home-about-mini'; a.href = '#about';
-        a.innerHTML = '<img src="/favicon.jpg" alt="عبدالله مصلح"><div><b>من أنا؟</b><span>عبدالله مصلح — صانع محتوى تقني مهتم بالذكاء الاصطناعي والتكنولوجيا. اضغط لقراءة نبذتي.</span></div>';
+        a.innerHTML = '<img src="/logo.webp?v=20261225-logo2" alt="عبدالله مصلح"><div><b>من أنا؟</b><span>عبدالله مصلح — صانع محتوى تقني مهتم بالذكاء الاصطناعي والتكنولوجيا. اضغط لقراءة نبذتي.</span></div>';
         footer.parentNode.insertBefore(a, footer);
       }
     }
