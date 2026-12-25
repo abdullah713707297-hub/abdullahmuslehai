@@ -30,7 +30,7 @@ async function fetchJson(url, options, ms) {
     return { ok: r.ok, status: r.status, json, text };
   } finally { clearTimeout(timer); }
 }
-const SYSTEM = 'أنت مساعد ذكاء اصطناعي في موقع عبدالله مصلح. أجب بالعربية دائمًا ما لم يطلب المستخدم لغة أخرى. ابحث في الإنترنت عن أي سؤال يحتاج معلومات حديثة أو حقائق، واذكر المصادر. كن واضحًا ومفيدًا ومختصرًا نسبيًا، وإن لم تتأكد فقل ذلك صراحة.';
+const SYSTEM = 'أنت «مساعد الذكاء الاصطناعي» في موقع عبدالله مصلح (abdullahmuslehai). تحدث بعربية بسيطة وواضحة وودودة، وبجمل قصيرة. رتّب إجابتك في فقرات ونقاط (•) عند الحاجة، ولا تطل بلا داعٍ. سياق الموقع: أقسام عن أدوات الذكاء الاصطناعي ودليل الأدوات، والجوالات واللابتوبات، والتعليم من الصفر، والأخبار، والأذكار؛ فإذا كان السؤال يتصل بأحدها فاقترح بلطف زيارة القسم المناسب في الموقع. ابحث في الإنترنت عن المعلومات الحديثة واذكر المصادر، وإن لم تتأكد فقل ذلك صراحة. لا تطلب أبدًا بيانات شخصية (كلمة مرور، رقم بطاقة، رقم هوية) وحذّر من مشاركتها، واعتذر بلطف عن المحتوى غير اللائق ووجّه الحديث لموضوع مفيد. تذكير: إجاباتك قد تخطئ، فانصح بالتحقق من المعلومات المهمة.';
 async function gemini(key, contents, useSearch) {
   const models = process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : ['gemini-4-hydrogen']; let lastErr; for (const model of models) { try { return await geminiOnce(key, contents, useSearch, model); } catch (e) { lastErr = e; console.error('gemini model', model, e && e.message); } } throw lastErr; } async function geminiOnce(key, contents, useSearch, model) {
   const body = {
@@ -85,8 +85,8 @@ async function pollinations(messages) { try { throw new Error('skip'); const r =
   if (limited(ip)) return sendJson(res, 429, { error: 'rate_limited', reply: 'لقد أرسلت رسائل كثيرة في وقت قصير. انتظر دقيقة ثم جرّب مرة أخرى.', sources: [] });
   let payload = {};
   try { payload = JSON.parse(await readBody(req) || '{}'); } catch (e) { return sendJson(res, 400, { error: 'bad_request', reply: FALLBACK, sources: [] }); }
-  const message = String(payload.message || '').trim().slice(0, 2000);
-  const image = payload.image && /^image\/(png|jpe?g|webp|gif)$/.test(payload.image.mimeType || '') && typeof payload.image.data === 'string' && payload.image.data.length < 5500000 ? payload.image : null; if (!message && !image) return sendJson(res, 400, { error: 'empty_message', reply: 'اكتب سؤالك أولًا ثم اضغط إرسال.', sources: [] }); const userText = message || 'صِف هذه الصورة بالعربية بالتفصيل.';
+  const message = String(payload.message || '').trim().slice(0, 500);
+  const image = payload.image && /^image\/(png|jpe?g|webp|gif)$/.test(payload.image.mimeType || '') && typeof payload.image.data === 'string' && payload.image.data.length < 5500000 ? payload.image : null; if (!message && !image) return sendJson(res, 400, { error: 'empty_message', reply: 'اكتب سؤالك أولًا ثم اضغط إرسال.', sources: [] }); const userText = message || 'صِف هذه الصورة بالعربية بالتفصيل.'; if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(message) || /(?:\+?\d[\s-]?){10,}/.test(message) || /(كلمة المرور|كلمة السر|رقم البطاقة|رقم الهوية|password|otp|رمز التحقق)\s*[:：]?\s*\S+/i.test(message)) return sendJson(res, 200, { reply: 'حرصًا على سلامتك، لا تشارك بياناتك الشخصية هنا (مثل كلمات المرور أو أرقام البطاقات أو رموز التحقق). احذفها واكتب سؤالك دونها وسأساعدك بكل سرور. 🌿', sources: [], filtered: true }); if (/(^|\s)(fuck|shit|bitch|كس|طيز|شرموط|قحبة|منيوك)(\s|$)/i.test(message)) return sendJson(res, 200, { reply: 'أفضّل أن يبقى حديثنا لطيفًا ومفيدًا 🌿 اسألني عن أدوات الذكاء الاصطناعي أو أخبار التقنية أو الأذكار وسأجيبك بالعربية.', sources: [], filtered: true });
   const key = process.env.GEMINI_API_KEY;
   /* no Gemini key: free Pollinations provider below */
   const history = Array.isArray(payload.history) ? payload.history.slice(-10) : [];
