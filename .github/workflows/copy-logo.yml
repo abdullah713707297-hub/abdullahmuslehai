@@ -1,0 +1,20 @@
+name: copy-logo
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/copy-logo.yml'
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp public/favicon.jpg public/logo.webp
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add public/logo.webp
+          git diff --cached --quiet || git commit -m 'Restore logo.webp from designed favicon'
+          git push
