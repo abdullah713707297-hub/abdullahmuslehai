@@ -291,3 +291,173 @@
 
 /* Digital World top row exactly as reference: back pill right, title left, same row below topbar. */
 (function(){'use strict';if(window.__dwTopRowV2)return;window.__dwTopRowV2=true;var s=document.createElement('style');s.id='dw-top-row-style';s.textContent='.dw-head{direction:rtl!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;margin:0 0 14px!important}.dw-back{order:1!important;flex:0 0 auto!important;margin:0!important}.dw-head-title{order:2!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;text-align:left!important;white-space:nowrap!important}@media(max-width:640px){body.digital-open #digital-world{padding-inline:16px!important}.dw-head{gap:10px!important;margin-bottom:12px!important}}';document.head.appendChild(s);})();
+
+
+/* Digital World: thin hero + design/production apps library (before timeline). */
+(function () {
+  'use strict';
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  if (window.__dwAppsV1) return;
+  window.__dwAppsV1 = true;
+  var GROUPS = ['صور', 'فيديو', 'صوت', '3D', 'Adobe'];
+  var APPS = [
+    ['صور', 'Ca', 'Canva', 'تصميم بوسترات وقوالب جاهزة', 'https://www.canva.com/'],
+    ['صور', 'Pp', 'Photopea', 'فتوشوب داخل المتصفح', 'https://www.photopea.com/'],
+    ['صور', 'Fi', 'Figma', 'تصميم واجهات تعاوني', 'https://www.figma.com/'],
+    ['صور', 'Gi', 'GIMP', 'تحرير صور مفتوح المصدر', 'https://www.gimp.org/'],
+    ['صور', 'In', 'Inkscape', 'شعارات وفيكتور', 'https://inkscape.org/'],
+    ['صور', 'Kr', 'Krita', 'رسم رقمي', 'https://krita.org/'],
+    ['فيديو', 'Cc', 'CapCut', 'مونتاج سريع للجوال', 'https://www.capcut.com/'],
+    ['فيديو', 'Dr', 'DaVinci Resolve', 'مونتاج وتدريج ألوان', 'https://www.blackmagicdesign.com/products/davinciresolve'],
+    ['فيديو', 'Cl', 'Clipchamp', 'مونتاج بسيط أونلاين', 'https://clipchamp.com/'],
+    ['صوت', 'Au', 'Audacity', 'تسجيل وتحرير', 'https://www.audacityteam.org/'],
+    ['3D', 'Bl', 'Blender', 'نمذجة وتحريك', 'https://www.blender.org/'],
+    ['Adobe', 'Ps', 'Photoshop', 'تحرير الصور', 'https://www.adobe.com/products/photoshop.html'],
+    ['Adobe', 'Ai', 'Illustrator', 'شعارات', 'https://www.adobe.com/products/illustrator.html'],
+    ['Adobe', 'Pr', 'Premiere Pro', 'مونتاج', 'https://www.adobe.com/products/premiere.html'],
+    ['Adobe', 'Ae', 'After Effects', 'موشن', 'https://www.adobe.com/products/aftereffects.html'],
+    ['Adobe', 'Lr', 'Lightroom', 'ألوان', 'https://www.adobe.com/products/photoshop-lightroom.html'],
+    ['Adobe', 'Id', 'InDesign', 'مجلات', 'https://www.adobe.com/products/indesign.html'],
+    ['Adobe', 'Au', 'Audition', 'صوت', 'https://www.adobe.com/products/audition.html'],
+    ['Adobe', 'Ex', 'Express', 'تصميم سريع', 'https://www.adobe.com/express/']
+  ];
+  var style = document.createElement('style');
+  style.id = 'dw-apps-style';
+  style.textContent = [
+    'body.digital-open #home-globe-bg{display:none!important}',
+    '.dw-hero{height:70px!important;min-height:70px!important;max-height:70px!important;padding:6px 14px!important;display:flex!important;align-items:center;gap:12px;text-align:right!important;overflow:hidden;box-sizing:border-box}',
+    '.dw-hero .dw-emblem{width:58px!important;height:58px!important;flex:0 0 58px;margin:0!important}',
+    '.dw-hero .dw-emblem svg{width:58px!important;height:58px!important;display:block}',
+    '.dw-hero-text{flex:1 1 auto;min-width:0}',
+    '.dw-hero .dw-title{font-size:24px!important;line-height:1.2!important;margin:0!important}',
+    '.dw-hero .dw-welcome{font-size:13px!important;line-height:1.35!important;margin:2px 0 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.dw-apps{margin:14px 0 6px;border:1px solid rgba(45,212,191,.35);border-radius:18px;background:rgba(8,47,55,.55);overflow:hidden;box-sizing:border-box}',
+    'body.digital-open #digital-world .dw-apps{display:block!important}',
+    '.dw-apps-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:14px 16px;background:transparent;border:0;color:inherit;font:inherit;font-weight:800;font-size:18px;cursor:pointer;text-align:right;box-sizing:border-box}',
+    '.dw-apps-count{font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(45,212,191,.18);color:#5eead4}',
+    '.dw-apps-chev{margin-inline-start:auto;transition:transform .25s}',
+    '.dw-apps[data-open="1"] .dw-apps-chev{transform:rotate(180deg)}',
+    '.dw-apps-body{padding:0 14px 16px}',
+    '.dw-apps-body[hidden]{display:none!important}',
+    '.dw-apps-filters{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}',
+    '.dw-apps-filter{border:1px solid rgba(45,212,191,.4);background:transparent;color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}',
+    '.dw-apps-filter.active{background:#14b8a6;color:#04211d;border-color:#14b8a6}',
+    '.dw-apps-group{margin-top:14px}.dw-apps-group[hidden]{display:none!important}',
+    '.dw-apps-group-title{margin:0 0 9px;font-size:16px;color:#5eead4}',
+    '.dw-apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}',
+    '.dw-app{display:flex;flex-direction:column;gap:5px;padding:13px;border:1px solid rgba(148,163,184,.28);border-radius:14px;background:rgba(255,255,255,.045);color:inherit;text-decoration:none;box-sizing:border-box}',
+    '.dw-app[hidden]{display:none!important}',
+    '.dw-app:hover{border-color:rgba(45,212,191,.7)}',
+    '.dw-app-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:17px;background:linear-gradient(135deg,#0f766e,#134e4a);color:#ccfbf1;direction:ltr}',
+    '.dw-apps-group[data-group="Adobe"] .dw-app-icon{background:#1e1b4b;color:#c4b5fd;border:1px solid rgba(167,139,250,.55)}',
+    '.dw-app-name{font-weight:800;font-size:15px;direction:ltr;text-align:right;overflow-wrap:anywhere}',
+    '.dw-app-desc{font-size:13px;opacity:.82;line-height:1.45}',
+    '@media(max-width:640px){.dw-hero{padding:6px 10px!important;gap:9px}.dw-hero .dw-title{font-size:20px!important}.dw-hero .dw-welcome{font-size:12px!important}.dw-apps-grid{grid-template-columns:1fr 1fr}.dw-apps-toggle{font-size:16px;padding:13px 12px}.dw-apps-body{padding:0 10px 13px}}'
+  ].join('\n');
+  document.head.appendChild(style);
+  var section = null;
+  function setOpen(open, save) {
+    if (!section) return;
+    section.setAttribute('data-open', open ? '1' : '0');
+    var body = section.querySelector('.dw-apps-body');
+    var toggle = section.querySelector('.dw-apps-toggle');
+    if (body) body.hidden = !open;
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (save) { try { localStorage.setItem('dwAppsOpen', open ? '1' : '0'); } catch (e) {} }
+  }
+  function setup() {
+    var hero = document.querySelector('#digital-world .dw-hero');
+    if (!hero) return null;
+    if (section && document.contains(section)) return section;
+    hero.querySelectorAll('.dw-ring,.dw-soon,.dw-eyebrow,.dw-divider').forEach(function (el) { el.remove(); });
+    var emblem = hero.querySelector('.dw-emblem');
+    var title = hero.querySelector('.dw-title');
+    var welcome = hero.querySelector('.dw-welcome');
+    var text = document.createElement('div');
+    text.className = 'dw-hero-text';
+    if (title) text.appendChild(title);
+    if (welcome) text.appendChild(welcome);
+    if (emblem) hero.appendChild(emblem);
+    hero.appendChild(text);
+    section = document.createElement('section');
+    section.className = 'dw-apps';
+    section.id = 'dw-apps';
+    section.setAttribute('aria-label', 'برامج التصميم والإنتاج');
+    var html = '<button type="button" class="dw-apps-toggle" aria-expanded="false" aria-controls="dw-apps-body">' +
+      '<span aria-hidden="true">🎨</span><span>برامج التصميم والإنتاج</span>' +
+      '<span class="dw-apps-count">' + APPS.length + '</span>' +
+      '<span class="dw-apps-chev" aria-hidden="true">⌄</span></button>' +
+      '<div class="dw-apps-body" id="dw-apps-body" hidden>' +
+      '<div class="dw-apps-filters" role="group" aria-label="تصفية البرامج">' +
+      '<button type="button" class="dw-apps-filter active" data-filter="all">الكل</button>';
+    GROUPS.forEach(function (g) {
+      html += '<button type="button" class="dw-apps-filter" data-filter="' + g + '">' + g + '</button>';
+    });
+    html += '</div>';
+    GROUPS.forEach(function (g) {
+      html += '<div class="dw-apps-group" data-group="' + g + '"><h4 class="dw-apps-group-title">' + g + '</h4><div class="dw-apps-grid">';
+      APPS.filter(function (a) { return a[0] === g; }).forEach(function (a) {
+        html += '<a class="dw-app" data-group="' + a[0] + '" href="' + a[4] + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="dw-app-icon" aria-hidden="true">' + a[1] + '</span>' +
+          '<span class="dw-app-name">' + a[2] + '</span>' +
+          '<span class="dw-app-desc">' + a[3] + '</span></a>';
+      });
+      html += '</div></div>';
+    });
+    html += '</div>';
+    section.innerHTML = html;
+    var timeline = hero.nextElementSibling;
+    if (timeline) hero.parentNode.insertBefore(section, timeline);
+    else hero.parentNode.appendChild(section);
+    section.querySelector('.dw-apps-toggle').addEventListener('click', function () {
+      setOpen(section.getAttribute('data-open') !== '1', true);
+    });
+    section.querySelectorAll('.dw-apps-filter').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-filter');
+        section.querySelectorAll('.dw-apps-filter').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        section.querySelectorAll('.dw-app').forEach(function (card) {
+          card.hidden = f !== 'all' && card.getAttribute('data-group') !== f;
+        });
+        section.querySelectorAll('.dw-apps-group').forEach(function (grp) {
+          grp.hidden = f !== 'all' && grp.getAttribute('data-group') !== f;
+        });
+      });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem('dwAppsOpen'); } catch (e) {}
+    setOpen(saved === '1', false);
+    return section;
+  }
+  function openFromDrawer() {
+    if (location.hash !== '#/digital-apps') return;
+    var tries = 0;
+    (function attempt() {
+      tries++;
+      if (!document.body.classList.contains('digital-open')) {
+        var clicked = false;
+        document.querySelectorAll('button,a').forEach(function (el) {
+          if (!clicked && el.textContent.indexOf('الدخول إلى العالم الرقمي') > -1) { el.click(); clicked = true; }
+        });
+        if (!clicked) {
+          window.__digitalOpen = true;
+          document.body.classList.add('digital-open');
+          var dw = document.getElementById('digital-world');
+          if (dw) dw.style.display = 'block';
+        }
+      }
+      var sec = setup();
+      if (sec) {
+        setOpen(true, true);
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (tries < 3) setTimeout(attempt, 450);
+    })();
+  }
+  setup();
+  if (window.MutationObserver) {
+    new MutationObserver(function () { setup(); }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.addEventListener('hashchange', openFromDrawer);
+  openFromDrawer();
+})();
