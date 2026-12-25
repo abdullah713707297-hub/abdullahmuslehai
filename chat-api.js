@@ -56,7 +56,7 @@ async function gemini(key, contents, useSearch) {
   }
   return { reply: text, sources: sources.slice(0, 8), grounded: sources.length > 0 };
 }
-function stripTags(s) { return s.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
+function stripTags(s) { return s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
 async function webSearch(q) {
   // Free fallback search (no key): DuckDuckGo HTML results.
   const ctl = new AbortController();
